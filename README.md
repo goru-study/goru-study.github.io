@@ -11,3 +11,7 @@
 만든 사람: 고루
 
 사이트 주소: https://goru-study.github.io/
+
+## 저작권
+
+© 2026 고루. 허락 없이 복제하거나 다시 배포할 수 없습니다. 자세한 내용은 [COPYRIGHT.md](COPYRIGHT.md)에 있습니다.

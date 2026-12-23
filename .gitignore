@@ -1,0 +1,12 @@
+# 공개하지 않는 것
+.env*
+*.key
+*.pem
+private/
+server/
+models/
+*.gguf
+*.onnx
+*.safetensors
+*.pdf
+*.zip
