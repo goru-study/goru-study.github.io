@@ -1,9 +1,9 @@
 {
-  "name": "고루 — 정보를 골고루",
+  "name": "고루 — 공부·탐구·진로·입시",
   "short_name": "고루",
-  "description": "학생을 위한 도구·탐구 주제·진로 정보 추천",
+  "description": "공부·탐구·진로·입시를 한곳에 모은 중고등학생용 사이트",
   "lang": "ko",
-  "start_url": "./#recommend",
+  "start_url": "./#today",
   "scope": "./",
   "display": "standalone",
   "background_color": "#1a1817",
