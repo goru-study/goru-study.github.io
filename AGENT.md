@@ -87,3 +87,6 @@
 - 저장소는 goru-study/goru-study.github.io, 사이트는 https://goru-study.github.io/ 이에요.
 - 커밋 작성자는 `goru-study <goru-study@users.noreply.github.com>`로 해요. 주인의 개인 깃허브 이름, 본명, 학교, 이메일을 코드·문서·커밋·PR에 쓰지 않아요.
 - PR은 열지 않아요(연 사람의 계정 이름이 공개돼요). 브랜치만 올리고 https://github.com/goru-study/goru-study.github.io/compare/main...<브랜치> 링크를 주인에게 알려요. 합친 뒤에는 브랜치를 지워요.
+
+- 첫 화면은 #home이에요. 공개용 파일에는 외부 접속 제한(CSP)이 들어가요. 새 외부 주소를 쓰는 기능을 넣으면 허용 목록에도 더해야 해요.
+- AI 비밀 키를 코드·문서·커밋에 절대 넣지 않아요. 사용자가 연결한 키는 그 사람 브라우저에만 둬요.
