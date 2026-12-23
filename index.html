@@ -1231,7 +1231,7 @@ body.xmon{overflow:hidden}
 <div id="wprint" class="wprint" aria-hidden="true"></div>
 <section class="band panel" id="tab-policy"><div class="wrap policy">
   <h2>개인정보처리방침</h2>
-  <p class="note">시행일: 2026년 12월 21일 · 고루(정보를 골고루)</p>
+  <p class="note">시행일: 2026년 12월 23일 · 고루(정보를 골고루)</p>
   <p>고루는 학생이 꿈을 찾고 공부를 이어 가도록 돕는 무료 사이트예요. 필요한 만큼만 모으고, 모은 정보는 그 학생을 돕는 데만 써요.</p>
 
   <h3>1. 어떤 정보를 모으나요?</h3>
@@ -1241,6 +1241,7 @@ body.xmon{overflow:hidden}
     <li><b>Claude 안에서 쓰면:</b> Claude 계정으로 로그인되고, 기록은 내 Claude 계정의 저장 공간에 저장돼요.</li>
     <li><b>친구 그룹에 들어가면:</b> 내가 정한 별명, 이번 주 공부 시간, 지금 공부 중인 과목만 같은 그룹 친구에게 보여요.</li>
     <li><b>방문 통계 (공개 주소):</b> 날짜별 방문 기기 수(숫자만)와 Google Analytics 정보(쿠키, 기기·브라우저 종류, 대략적인 지역, 본 화면). IP는 익명으로 처리하고, 이름·이메일·기록은 들어가지 않아요.</li>
+    <li><b>의견이나 신고를 보내면:</b> 내가 쓴 글과, 같이 보내기로 고른 화면·기기 정보를 이름과 계정 없이 저장해요. 고루 운영자만 읽을 수 있어요.</li>
   </ul>
 
   <h3>2. 왜 모으나요?</h3>
@@ -1251,7 +1252,7 @@ body.xmon{overflow:hidden}
   <ul><li>Google Firebase: 로그인과 기록 저장 (서버 위치: 서울)</li><li>Google Analytics: 방문 통계 (데이터 공유 설정은 모두 껐어요)</li><li>Anthropic(Claude): Claude 안에서 쓸 때의 로그인·저장</li><li>내가 연결한 AI: 'AI로 정리하기' 같은 AI 버튼을 누를 때만 그 내용이 보내져요</li></ul>
 
   <h3>4. 얼마나 보관하나요?</h3>
-  <p>내 계정 기록은 내가 지울 때까지 보관하고, 지우면 바로 없어져요. Google Analytics 정보는 2개월이 지나면 자동으로 지워져요.</p>
+  <p>내 계정 기록은 내가 지울 때까지 보관하고, 지우면 바로 없어져요. 보낸 의견은 확인하고 고친 뒤 지워요. Google Analytics 정보는 2개월이 지나면 자동으로 지워져요.</p>
 
   <h3>5. 만 14세 미만 학생</h3>
   <p>개인정보 보호법에 따라 만 14세 미만은 보호자 동의 없이 개인정보를 모을 수 없어요. 그래서 고루는 만 14세 미만 학생에게 <b>로그인과 방문 통계를 끄고</b>, 모든 기록을 그 기기에만 저장하는 방식으로 서비스해요. 기능은 똑같이 쓸 수 있어요.</p>
@@ -1469,10 +1470,11 @@ body.xmon{overflow:hidden}
   <h2>내 보관함</h2>
   <p class="lead2">저장한 도구, 고른 탐구 주제, 모아둔 자료, 다가오는 일정을 한곳에서 봐요. <span id="bxstore"></span></p>
   <details class="adm" id="adm" hidden open><summary><b>🔧 관리자</b> <small>나만 보여요</small></summary>
+    <div id="admfb"></div>
     <div id="ownstats"></div>
     <p class="note" id="admgh" aria-live="polite"></p>
     <h3>바로가기</h3>
-    <div class="admg"><a href="https://analytics.google.com/" target="_blank" rel="noopener"><b>방문 분석 ↗</b><small>구글 애널리틱스 · 어디서 들어왔는지</small></a><a href="https://console.firebase.google.com/project/goru-ae81a/authentication/users" target="_blank" rel="noopener"><b>가입한 사람 ↗</b><small>파이어베이스 · 로그인 계정 목록</small></a><a href="https://console.firebase.google.com/project/goru-ae81a/firestore/databases/-default-/usage" target="_blank" rel="noopener"><b>서버 사용량 ↗</b><small>무료 한도를 얼마나 썼는지</small></a><a href="https://github.com/goru-study/goru-study.github.io/branches" target="_blank" rel="noopener"><b>확인할 수정안 ↗</b><small>검수·트렌드 브랜치 · 아직 안 합친 것</small></a><a href="https://github.com/goru-study/goru-study.github.io/issues" target="_blank" rel="noopener"><b>받은 신고 ↗</b><small>깃허브로 들어온 정보 신고</small></a><a href="https://github.com/goru-study/goru-study.github.io/commits/main" target="_blank" rel="noopener"><b>수정 기록 ↗</b><small>언제 무엇을 고쳤는지</small></a><a href="https://goru-study.github.io/" target="_blank" rel="noopener"><b>공개 사이트 ↗</b><small>다른 사람이 보는 고루</small></a></div>
+    <div class="admg"><a href="https://analytics.google.com/" target="_blank" rel="noopener"><b>방문 분석 ↗</b><small>구글 애널리틱스 · 어디서 들어왔는지</small></a><a href="https://console.firebase.google.com/project/goru-ae81a/authentication/users" target="_blank" rel="noopener"><b>가입한 사람 ↗</b><small>파이어베이스 · 로그인 계정 목록</small></a><a href="https://console.firebase.google.com/project/goru-ae81a/firestore/databases/-default-/usage" target="_blank" rel="noopener"><b>서버 사용량 ↗</b><small>무료 한도를 얼마나 썼는지</small></a><a href="https://github.com/goru-study/goru-study.github.io/branches" target="_blank" rel="noopener"><b>확인할 수정안 ↗</b><small>검수·트렌드 브랜치 · 아직 안 합친 것</small></a><a href="https://github.com/goru-study/goru-study.github.io/issues" target="_blank" rel="noopener"><b>받은 신고 ↗</b><small>깃허브에 직접 남긴 신고</small></a><a href="https://github.com/goru-study/goru-study.github.io/commits/main" target="_blank" rel="noopener"><b>수정 기록 ↗</b><small>언제 무엇을 고쳤는지</small></a><a href="https://goru-study.github.io/" target="_blank" rel="noopener"><b>공개 사이트 ↗</b><small>다른 사람이 보는 고루</small></a></div>
     
   </details>
   <nav class="bxjump" aria-label="보관함 바로가기"><a href="#box" data-go="bx-tools">도구 <b id="bxn-tools">0</b></a><a href="#box" data-go="bx-topics">주제 <b id="bxn-topics">0</b></a><a href="#box" data-go="bx-files">파일 <b id="bxn-files">0</b></a><a href="#box" data-go="bx-links">자료 <b id="bxn-links">0</b></a><a href="#box" data-go="bx-sheets">문제지 <b id="bxn-sheets">0</b></a><a href="#box" data-go="bx-dday">일정</a></nav>
@@ -1694,7 +1696,7 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
 <button type="button" class="fbpill fbopen" aria-label="고루에 의견 보내기">의견</button>
 <dialog id="fbdlg" aria-labelledby="fbh"><form method="dialog" id="fbform">
   <h3 id="fbh" style="margin:0 0 6px">고루에 의견 보내기</h3>
-  <p class="note" style="margin:0 0 12px">써 주신 내용은 서버에 올라가지 않아요. "보내기"를 누르면 카톡 등 공유 창이 열리니 만든 사람에게 보내 주세요.</p>
+  <p class="note" style="margin:0 0 12px">보내면 고루를 만든 학생이 직접 읽어요. 이름은 저장하지 않으니, 연락처나 학교처럼 나를 알 수 있는 내용은 적지 마세요.</p>
   <div class="seg" id="fbkind" role="group" aria-label="의견 종류"><button type="button" data-k="오류" aria-pressed="true">오류가 있어요</button><button type="button" data-k="불편" aria-pressed="false">불편해요</button><button type="button" data-k="기능 제안" aria-pressed="false">이런 기능 있으면</button><button type="button" data-k="좋았던 점" aria-pressed="false">좋았어요</button></div>
   <label style="display:block;margin-top:10px"><span class="note">어디서, 무엇을 했을 때인지 적어 주면 빨리 고칠 수 있어요</span><textarea id="fbtext" rows="5" maxlength="2000" style="width:100%;margin-top:4px" placeholder="예: 수능 대비에서 채점 누르니까 화면이 멈춰요"></textarea></label>
   <label class="sw" style="margin-top:8px"><input type="checkbox" id="fbinfo" checked><span>지금 보던 화면과 기기 정보 같이 보내기 (이름·기록은 안 들어가요)</span></label>
@@ -1736,7 +1738,7 @@ select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;backg
 .hmh{margin:64px 0 0;font-size:clamp(25px,3vw,34px);letter-spacing:-.03em}.hms{color:var(--mute);margin:6px 0 0}
 .hmq{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}#tab-home .hmq a{display:block;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);height:100%}.hmq b{display:block;font-weight:800;font-size:18px;line-height:1.4}.hmq span{display:block;font-weight:400;margin-top:3px;font-size:15px;color:var(--mute)}#tab-home .hmq a:hover b{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .hmf{list-style:none;padding:0;margin:18px 0 12px;display:flex;flex-wrap:wrap;gap:10px 0}.hmf li{display:flex;align-items:center}.hmf li:not(:last-child)::after{content:"";width:26px;height:2px;background:var(--line)}#tab-home .hmf a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}#tab-home .hmf a:hover{border-color:var(--teal);color:var(--teal)}
-.twarn{border:1.5px solid var(--claret);border-radius:10px;padding:12px 16px;margin-top:10px}.twarn ul{margin:6px 0 0;padding-left:20px;line-height:1.6}.beta.exp{background:none;color:var(--claret);box-shadow:inset 0 0 0 1.5px var(--claret)}
+.twarn{border:1.5px solid var(--claret);border-radius:10px;padding:12px 16px;margin-top:10px}.twarn ul{margin:6px 0 0;padding-left:20px;line-height:1.6}.admfb{list-style:none;padding:0;margin:0;max-height:420px;overflow:auto}.admfb li{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.admfb div{min-width:0}.admfb p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.admfb .rm{flex:none}.beta.exp{background:none;color:var(--claret);box-shadow:inset 0 0 0 1.5px var(--claret)}
 @media(max-width:860px){.hmw{grid-template-columns:minmax(0,1fr);gap:24px}.hmc{min-height:260px}.hmn{top:28%}.hmq{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.hmh{margin-top:48px}}@media(max-width:560px){.hmq{grid-template-columns:minmax(0,1fr)}#tab-home .hmq a{padding:14px 0}.hmf li:not(:last-child)::after{width:12px}#tab-home .hmf a{padding:0 14px;font-size:15px}}
 </style>
 <script>
@@ -2317,10 +2319,20 @@ window.GORU_ADM=()=>{const a=document.getElementById('adm');if(!a||!a.hidden)ret
   const l=document.querySelector('#dlist .dgrp:last-of-type');if(l&&!document.getElementById('admlink'))l.insertAdjacentHTML('beforeend','<a href="#box" id="admlink"><b>🔧 관리자</b><small>방문 수 · 신고 · 수정안</small></a>');
   (async()=>{const m=document.getElementById('admgh'),g=async u=>{const r=await fetch('https://api.github.com/repos/goru-study/goru-study.github.io/'+u);if(!r.ok)throw 0;return r.json()};try{const [c,p]=await Promise.all([g('commits?per_page=1'),g('branches?per_page=50')]);const d=new Date(c[0].commit.committer.date);m.innerHTML=`마지막으로 고친 때: <b>${d.toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}</b> · ${esc(String(c[0].commit.message).split('\n')[0].slice(0,80))}<br>확인할 수정안: <b>${p.filter(b=>b.name!=='main').length}개</b>`}catch(_){m.textContent=''}})()};
 document.addEventListener('click',e=>{if(e.target.closest('#admlink')){const a=document.getElementById('adm');a.open=true;closeDrawer();setTimeout(()=>window.scrollTo(0,0),30)}});
+/* 의견함: 누구나 보내기만 할 수 있다. 읽고 지우는 권한은 보안 규칙이 운영자 계정에만 준다 */
+window.GORU_SEND=async(k,m,i)=>{const K='goru-fb-day',d=new Date().toLocaleDateString('sv');let v={d,n:0};try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x&&x.d===d)v=x}catch(_){}if(v.n>=8)throw new Error('limit');m=String(m).slice(0,2000);i=String(i||'').slice(0,1000);
+  if(FB_ON){await fbLoad();await Promise.race([FBS.collection('feedback').add({k,m,i,at:firebase.firestore.FieldValue.serverTimestamp()}),new Promise((_,no)=>setTimeout(()=>no(new Error('time')),12000))])}
+  else{const db=window.claude&&claude.use?await claude.use('db'):null;if(!db)throw new Error('off');const rec={name:'의견',kind:k,detail:m+(i?'\n'+i:''),date:d};db.collection('reports').add?await db.collection('reports').add(rec):await db.doc('reports/r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set(rec)}
+  v.n++;try{localStorage.setItem(K,JSON.stringify(v))}catch(_){}};
+const FBK={bug:'오류',bad:'불편',idea:'기능 제안',good:'좋았던 점',info:'정보'};
+window.GORU_OWNFB=async()=>{const box=document.getElementById('admfb');if(!box||!FB_ON||!FBS)return;try{const q=await FBS.collection('feedback').orderBy('at','desc').limit(50).get();let seen=0;try{seen=+localStorage.getItem('goru-fb-seen')||0}catch(_){}let top=seen,nw=0;
+  const L=q.docs.map(x=>{const v=x.data(),t=v.at&&v.at.toMillis?v.at.toMillis():0;if(t>seen)nw++;top=Math.max(top,t);return `<li class="${t>seen?'nw':''}"><div><b>${esc(FBK[v.k]||'의견')}</b> <small class="note">${t?new Date(t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):''}</small><p>${esc(v.m||'')}</p>${v.i?`<details><summary class="note">기기 정보</summary><small class="note">${esc(v.i)}</small></details>`:''}</div><button type="button" class="rm" data-fbdel="${esc(x.id)}">지우기</button></li>`});
+  box.innerHTML=`<h3>받은 의견 ${L.length}개${nw?` <span class="beta">새 글 ${nw}</span>`:''}</h3>${L.length?`<ul class="admfb">${L.join('')}</ul>`:'<p class="note">아직 받은 의견이 없어요.</p>'}`;if(location.hash==='#box')try{localStorage.setItem('goru-fb-seen',String(top))}catch(_){}}catch(_){box.innerHTML='<p class="note">의견함을 불러오지 못했어요.</p>'}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fbdel]');if(!b)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요?';return}b.disabled=true;try{await FBS.collection('feedback').doc(b.dataset.fbdel).delete();b.closest('li').remove()}catch(_){b.disabled=false;b.textContent='지우지 못했어요'}});
 /* 운영자만: 최근 14일 방문 수 (보안 규칙이 운영자 계정만 읽게 막아요) */
 window.GORU_OWNSTATS=async()=>{const box=document.getElementById('ownstats');if(!FB_ON||!box||!FBS)return;const days=[];for(let i=13;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);days.push(`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`)}
   try{const first=await FBS.collection('stats').doc(days[13]).get();const v=[];for(const d of days){const x=d===days[13]?first:await FBS.collection('stats').doc(d).get();v.push(x.exists?(x.data().n||0):0)}const mx=Math.max(1,...v);
-    GORU_ADM();box.innerHTML=`<h3>최근 14일 방문 (기기 수)</h3><div class="ostat">${v.map((n,i)=>`<div title="${days[i]} ${n}"><span style="height:${Math.round(n/mx*80)+2}px"></span><small>${n}</small><small>${days[i].slice(8)}</small></div>`).join('')}</div><p class="note">합계 ${v.reduce((a,c)=>a+c,0)} · 로그인 없이 온 사람도 포함해요.</p>`}catch(_){box.innerHTML=''}};
+    GORU_ADM();box.innerHTML=`<h3>최근 14일 방문 (기기 수)</h3><div class="ostat">${v.map((n,i)=>`<div title="${days[i]} ${n}"><span style="height:${Math.round(n/mx*80)+2}px"></span><small>${n}</small><small>${days[i].slice(8)}</small></div>`).join('')}</div><p class="note">합계 ${v.reduce((a,c)=>a+c,0)} · 로그인 없이 온 사람도 포함해요.</p>`;GORU_OWNFB()}catch(_){box.innerHTML=''}};
 
 function fbWrap(fs){const pack=o=>({j:JSON.stringify(o),t:Date.now()}),un=x=>{const v=x.data();if(v&&typeof v.j==='string'){try{return JSON.parse(v.j)}catch(_){return null}}return v};
   return {doc:p=>{const r=fs.doc(p);return {get:async()=>{const x=await r.get();return {exists:x.exists,id:x.id,data:()=>un(x)}},set:o=>r.set(pack(o)),delete:()=>r.delete()}},
@@ -2765,7 +2777,7 @@ $('#rpf').addEventListener('submit',async e=>{e.preventDefault();
   if(!n){$('#rpmsg').textContent='어떤 정보인지 적어 주세요.';return}
   const rec={name:n,kind:k,detail:d,date:new Date().toISOString().slice(0,10)};
   let sent=false;
-  try{if(window.claude&&claude.use){const db=await claude.use('db');if(db){await db.collection('reports').add?await db.collection('reports').add(rec):await db.doc('reports/r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set(rec);sent=true}}}catch(_){}
+  try{await GORU_SEND('info',`[정보 신고] ${n}\n${k}${d?'\n'+d:''}`,'');sent=true}catch(_){}
   try{const v=JSON.parse(localStorage.getItem('goru-reports')||'[]');v.push(rec);localStorage.setItem('goru-reports',JSON.stringify(v.slice(-50)))}catch(_){}
   const issue=`https://github.com/goru-study/goru-study.github.io/issues/new?title=${encodeURIComponent('[정보 신고] '+n+' - '+k)}&body=${encodeURIComponent(`정보: ${n}\n무엇이 다른가요: ${k}\n자세히: ${d||'-'}`)}`;
   $('#rpmsg').innerHTML=sent?'신고가 고루 운영자에게 전달됐어요. 고마워요! 검수 뒤에 고칠게요.':`고마워요! 이 기기에 기록했어요. 운영자에게 바로 보내려면 <a href="${issue}" target="_blank" rel="noopener">GitHub에 신고 글 남기기</a>를 눌러 주세요 (GitHub 계정 필요).`;
@@ -2794,9 +2806,9 @@ const AG=[['지원사업 에이전트',14],['AI·디지털 도구 에이전트',
 $('#agents').innerHTML=AG.map(a=>`<div class="agent"><span class="dot"></span><span>${a[0]}<br><span class="note">오늘 새 정보 ${a[1]}건 수집 (예시)</span></span></div>`).join('');
 
 /* ---------- 등록 ---------- */
-$('#sf').addEventListener('submit',e=>{e.preventDefault();
-  $('#sd').textContent=`'${$('#sn').value.trim()}' 등록 요청을 받았어요. 검수 에이전트 확인 뒤 공개돼요. (예시 사이트라 실제로 저장되지는 않아요)`;
-  e.target.reset()});
+$('#sf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,D=$('#sd');D.textContent='보내는 중이에요…';
+  try{await GORU_SEND('info',`[정보 등록] ${$('#sn').value.trim()}\n분야: ${$('#sc').value} · 지역: ${$('#sr').value} · 비용: ${$('#sp').value||'-'}원\n링크: ${$('#su').value.trim()||'-'}`,'');D.textContent='등록 요청을 보냈어요. 공식 페이지를 확인한 뒤 올릴게요.';f.reset()}
+  catch(x){D.textContent=x&&x.message==='limit'?'오늘은 많이 보내 주셨어요. 내일 다시 보내 주세요.':'지금은 보내지 못했어요. 잠시 뒤 다시 눌러 주세요.'}});
 /* ---------- 친구에게 공유 (항상 공개 주소로 공유) ---------- */
 const GH='https://goru-study.github.io/';
 const qs=o=>Object.entries(o).filter(([,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
@@ -4837,7 +4849,7 @@ window.drawStudy=drawStudy;})();
 
 
 if(!AUTH.can)document.querySelectorAll('.inclaude-only').forEach(e=>e.remove());
-/* ---------- 베타 의견 보내기 (서버 없이 공유·복사) ---------- */
+/* ---------- 의견 보내기 (의견함에 저장, 읽기는 운영자만) ---------- */
 (()=>{const ERR=[];addEventListener('error',e=>{ERR.push(String(e.message||'').slice(0,160)+(e.lineno?' @'+e.lineno:''));if(ERR.length>5)ERR.shift()});addEventListener('unhandledrejection',e=>{ERR.push('promise: '+String(e.reason&&e.reason.message||e.reason).slice(0,160));if(ERR.length>5)ERR.shift()});
   let kind='오류';const dlg=$('#fbdlg');
   const info=()=>{const tab=(location.hash||'#home').slice(1),nm=(typeof TABNAME!=='undefined'&&TABNAME[tab])||tab;const ua=navigator.userAgent;const dev=/Android/i.test(ua)?'안드로이드':/iPhone|iPad/i.test(ua)?'iPhone/iPad':/Windows/i.test(ua)?'Windows':/Mac/i.test(ua)?'Mac':'기타';const br=/SamsungBrowser/i.test(ua)?'삼성 인터넷':/KAKAOTALK/i.test(ua)?'카톡 브라우저':/Edg\//.test(ua)?'Edge':/Chrome/i.test(ua)?'Chrome':/Safari/i.test(ua)?'Safari':'기타';
@@ -4848,11 +4860,12 @@ if(!AUTH.can)document.querySelectorAll('.inclaude-only').forEach(e=>e.remove());
   $('#fbkind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;document.querySelectorAll('#fbkind button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   const copy=async()=>{const t=text();try{await navigator.clipboard.writeText(t);return true}catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}};
   const empty=()=>{if(!$('#fbtext').value.trim()){$('#fbmsg').textContent='내용을 한 줄이라도 적어 주세요.';$('#fbtext').focus();return true}return false};
-  $('#fbsend').addEventListener('click',async()=>{if(empty())return;const t=text();
-    try{const v=JSON.parse(localStorage.getItem('goru-feedback')||'[]');v.push({d:new Date().toISOString(),kind,t:$('#fbtext').value.trim().slice(0,2000)});localStorage.setItem('goru-feedback',JSON.stringify(v.slice(-30)))}catch(_){}
-    if(navigator.share){try{await navigator.share({title:'고루 의견',text:t});$('#fbmsg').textContent='고마워요! 보낸 내용으로 고칠게요.';$('#fbtext').value='';return}catch(e){if(e&&e.name==='AbortError'){$('#fbmsg').textContent='보내기를 취소했어요. 글은 그대로 남아 있어요.';return}}}
-    const ok=await copy();$('#fbmsg').textContent=ok?'이 기기는 공유 창이 없어서 복사해 뒀어요. 카톡 대화창에 붙여넣기 해서 보내 주세요.':'복사가 안 돼요. 글을 길게 눌러 직접 복사해 주세요.'});
-  $('#fbcopy').addEventListener('click',async()=>{if(empty())return;$('#fbmsg').textContent=(await copy())?'복사했어요. 카톡에 붙여넣기 해서 보내 주세요.':'복사가 안 돼요. 글을 길게 눌러 직접 복사해 주세요.'});
+  const KC={'오류':'bug','불편':'bad','기능 제안':'idea','좋았던 점':'good'};
+  $('#fbsend').addEventListener('click',async e=>{if(empty())return;const b=e.currentTarget,M=$('#fbmsg');b.disabled=true;M.textContent='보내는 중이에요…';
+    try{await GORU_SEND(KC[kind]||'info',$('#fbtext').value.trim(),$('#fbinfo').checked?info():'');M.textContent='보냈어요. 읽고 고치는 데 쓸게요. 고마워요!';$('#fbtext').value=''}
+    catch(x){if(x&&x.message==='limit')M.textContent='오늘은 의견을 많이 보내 줬어요. 내일 또 보내 주세요.';else M.textContent=(await copy())?'지금은 보내지 못해서 글을 복사해 뒀어요. 인스타 @goru_study 메시지로 붙여넣어 보내 주세요.':'지금은 보내지 못했어요. 글은 그대로 있으니 잠시 뒤 다시 눌러 주세요.'}
+    b.disabled=false});
+  $('#fbcopy').addEventListener('click',async()=>{if(empty())return;$('#fbmsg').textContent=(await copy())?'복사했어요.':'복사가 안 돼요. 글을 길게 눌러 직접 복사해 주세요.'});
   $('#fbclose').addEventListener('click',()=>dlg.close());
 })();
 
