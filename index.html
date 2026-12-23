@@ -1237,7 +1237,7 @@ body.xmon{overflow:hidden}
   <h3>1. 어떤 정보를 모으나요?</h3>
   <ul>
     <li><b>로그인하지 않으면:</b> 공부 기록·메모·성적 등 내가 넣은 모든 내용이 <b>이 기기의 브라우저</b>에만 저장되고 고루로 보내지지 않아요.</li>
-    <li><b>구글로 로그인하면 (공개 주소):</b> 구글 계정의 이름·이메일·고유 번호와, 내가 넣은 기록(공부 시간, 오답 글, 성적, 메모, 시간표, 수행평가 등)을 내 계정 칸에 저장해요. 오답 사진과 보관함에 올린 파일 원본은 저장하지 않아요.</li>
+    <li><b>구글로 로그인하면 (공개 주소):</b> 구글 계정의 이름·이메일·고유 번호와, 내가 넣은 기록(공부 시간, 오답 글, 성적, 메모, 시간표, 수행평가 등)을 내 계정 칸에 저장해요. 이 기록은 <b>내 기기에서 암호화한 뒤</b> 저장하고, 푸는 열쇠는 내 기기와 내 구글 드라이브의 고루 전용 칸에만 둬요. 오답 사진과 보관함에 올린 파일 원본은 저장하지 않아요.</li>
     <li><b>Claude 안에서 쓰면:</b> Claude 계정으로 로그인되고, 기록은 내 Claude 계정의 저장 공간에 저장돼요.</li>
     <li><b>친구 그룹에 들어가면:</b> 내가 정한 별명, 이번 주 공부 시간, 지금 공부 중인 과목만 같은 그룹 친구에게 보여요.</li>
     <li><b>방문 통계 (공개 주소):</b> 날짜별 방문 기기 수(숫자만)와 Google Analytics 정보(쿠키, 기기·브라우저 종류, 대략적인 지역, 본 화면). IP는 익명으로 처리하고, 이름·이메일·기록은 들어가지 않아요.</li>
@@ -1249,7 +1249,10 @@ body.xmon{overflow:hidden}
   <p>광고나 판매에 쓰지 않고, 다른 사람에게 팔거나 넘기지 않아요.</p>
 
   <h3>3. 누구의 서비스를 쓰나요? (처리 위탁)</h3>
-  <ul><li>Google Firebase: 로그인과 기록 저장 (서버 위치: 서울)</li><li>Google Analytics: 방문 통계 (데이터 공유 설정은 모두 껐어요)</li><li>Anthropic(Claude): Claude 안에서 쓸 때의 로그인·저장</li><li>내가 연결한 AI: 'AI로 정리하기' 같은 AI 버튼을 누를 때만 그 내용이 보내져요</li></ul>
+  <ul><li>Google Firebase: 로그인과 기록 저장 (서버 위치: 서울)</li><li>Google Drive: 내 기록을 푸는 열쇠 보관 (내 드라이브의 고루 전용 칸만 써요. 다른 파일은 볼 수 없어요)</li><li>Google Analytics: 방문 통계 (데이터 공유 설정은 모두 껐어요)</li><li>Anthropic(Claude): Claude 안에서 쓸 때의 로그인·저장</li><li>내가 연결한 AI: 'AI로 정리하기' 같은 AI 버튼을 누를 때만 그 내용이 보내져요</li></ul>
+
+  <h3>고루 운영자는 무엇을 볼 수 있나요?</h3>
+  <ul><li><b>볼 수 있는 것:</b> 로그인한 사람의 이름·이메일과 가입일, 친구 그룹의 별명·공부 시간·과목, 기록을 저장한 시각과 크기, 보내 준 의견.</li><li><b>볼 수 없는 것:</b> 암호화해서 저장한 성적·메모·오답·생기부 글·대화의 내용. 열쇠가 운영자에게 없어요.</li><li><b>아직 잠그지 않은 계정:</b> 2026년 12월 23일 이전에 로그인한 계정은 '기록 잠그기'를 누를 때까지 예전 방식으로 저장돼 있어서, 서버를 관리하는 운영자가 기술적으로는 볼 수 있는 상태예요.</li></ul>
 
   <h3>4. 얼마나 보관하나요?</h3>
   <p>내 계정 기록은 내가 지울 때까지 보관하고, 지우면 바로 없어져요. 보낸 의견은 확인하고 고친 뒤 지워요. Google Analytics 정보는 2개월이 지나면 자동으로 지워져요.</p>
@@ -1259,7 +1262,7 @@ body.xmon{overflow:hidden}
   <p>지금 나이 설정: <b id="agenow2"></b> <button type="button" class="sbtn" data-ageset="14+">만 14세 이상</button> <button type="button" class="sbtn" data-ageset="u14">만 14세 미만</button></p>
 
   <h3>6. 내 권리</h3>
-  <ul><li><b>보기·옮기기:</b> 내 보관함의 '내 데이터 백업'으로 언제든 파일로 받을 수 있어요.</li><li><b>지우기:</b> 이 기기 데이터는 '이 기기의 고루 데이터 전부 지우기', 계정 기록은 아래 버튼으로 지워요.</li><li><b>방문 통계 거부:</b> 내 보관함의 '이 기기에서는 방문 통계 보내지 않기'를 켜면 돼요.</li></ul>
+  <ul><li><b>보기·옮기기:</b> 내 보관함의 '내 데이터 백업'으로 언제든 파일로 받을 수 있어요.</li><li><b>지우기:</b> 이 기기 데이터는 '이 기기의 고루 데이터 전부 지우기', 계정 기록은 아래 버튼으로 지워요. 드라이브의 열쇠는 구글 드라이브 설정의 '앱 관리'에서 고루의 숨은 데이터를 지우면 돼요.</li><li><b>방문 통계 거부:</b> 내 보관함의 '이 기기에서는 방문 통계 보내지 않기'를 켜면 돼요.</li></ul>
   <div class="tbtns" id="delacctbox" hidden><button type="button" class="rm" id="delacct">내 계정과 저장된 기록 모두 지우기</button><span class="note" id="delacctmsg" aria-live="polite"></span></div>
 
   <h3>7. 문의</h3>
@@ -1600,6 +1603,7 @@ body.xmon{overflow:hidden}
     <li>개인 AI의 API 키는 이 기기에만 저장되고, 백업 파일에도 들어가지 않아요.</li>
     <li>내 보관함·내신 대비에 올린 <b>파일 원본</b>은 이 기기의 브라우저에만 저장되고, 백업 파일과 내 계정에는 들어가지 않아요. 내신 시험지 정보와 분석은 나만 볼 수 있어요.</li>
     <li>브라우저 기록을 지우면 이 기기에 저장된 고루 데이터도 지워질 수 있어요. 아래에서 미리 백업해 두세요.</li></ul>
+  <div id="vltbox" class="vltbox" hidden></div>
   <div class="tbtns"><button type="button" class="sbtn" id="bkexport">내 데이터 백업 (파일 저장)</button><label class="sbtn" style="display:inline-flex;align-items:center;cursor:pointer">백업 파일로 복원<input type="file" id="bkimport" accept=".json" hidden></label><button type="button" class="rm" id="bkwipe">이 기기의 고루 데이터 전부 지우기</button></div>
   <p class="note" id="bklast"></p><p class="note" id="bkmsg" aria-live="polite"></p>
   <p class="note"><a href="#policy">개인정보처리방침</a> · 나이 설정: <span id="agenow"></span> <button type="button" class="sbtn" id="agechg">바꾸기</button></p>
@@ -1731,7 +1735,7 @@ select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;backg
 .hmh{margin:64px 0 0;font-size:clamp(25px,3vw,34px);letter-spacing:-.03em}.hms{color:var(--mute);margin:6px 0 0}
 .hmq{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}#tab-home .hmq a{display:block;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);height:100%}.hmq b{display:block;font-weight:800;font-size:18px;line-height:1.4}.hmq span{display:block;font-weight:400;margin-top:3px;font-size:15px;color:var(--mute)}#tab-home .hmq a:hover b{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .hmf{list-style:none;padding:0;margin:18px 0 12px;display:flex;flex-wrap:wrap;gap:10px 0}.hmf li{display:flex;align-items:center}.hmf li:not(:last-child)::after{content:"";width:26px;height:2px;background:var(--line)}#tab-home .hmf a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}#tab-home .hmf a:hover{border-color:var(--teal);color:var(--teal)}
-.twarn{border:1.5px solid var(--claret);border-radius:10px;padding:12px 16px;margin-top:10px}.twarn ul{margin:6px 0 0;padding-left:20px;line-height:1.6}.beta.exp{background:none;color:var(--claret);box-shadow:inset 0 0 0 1.5px var(--claret)}
+.twarn{border:1.5px solid var(--claret);border-radius:10px;padding:12px 16px;margin-top:10px}.twarn ul{margin:6px 0 0;padding-left:20px;line-height:1.6}.vdlg{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:20px}.vdlg::backdrop{background:rgba(0,0,0,.5)}.vdlg h3{margin:0 0 10px;font-size:20px}.vdlg p,.vdlg li{line-height:1.6}.vdlg ul{padding-left:20px;margin:0 0 10px}.vdlg .tbtns{margin:12px 0}.vdlg .go{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--teal);color:var(--onteal);font:inherit;font-weight:700;cursor:pointer}.vdlg .go:disabled{opacity:.45;cursor:default}.vdlg details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.vdlg summary{cursor:pointer}.vcode{font:700 20px/1.7 ui-monospace,Consolas,monospace;letter-spacing:.04em;background:var(--paper);border:1.5px solid var(--teal);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere;user-select:all}.vin{display:grid;gap:6px;font-weight:700}.vin input{min-height:46px;font:16px ui-monospace,Consolas,monospace;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}.vbar{top:auto;bottom:84px;max-width:calc(100vw - 20px);width:max-content;border-radius:16px}.vbar button{flex:none;white-space:nowrap}.vltbox{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;background:var(--paper)}.vltbox p{margin:0 0 8px}.beta.exp{background:none;color:var(--claret);box-shadow:inset 0 0 0 1.5px var(--claret)}
 @media(max-width:860px){.hmw{grid-template-columns:minmax(0,1fr);gap:24px}.hmc{min-height:260px}.hmn{top:28%}.hmq{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.hmh{margin-top:48px}}@media(max-width:560px){.hmq{grid-template-columns:minmax(0,1fr)}#tab-home .hmq a{padding:14px 0}.hmf li:not(:last-child)::after{width:12px}#tab-home .hmf a{padding:0 14px;font-size:15px}}
 </style>
 <script>
@@ -2286,7 +2290,7 @@ $('#aioff').addEventListener('click',()=>{AI={mode:'basic'};try{localStorage.rem
 /* GitHub 주소에서는 Firebase(무료 Spark 요금제) 구글 로그인. 설정값은 공개돼도 되는 값이고, 데이터는 보안 규칙으로 본인만 읽고 써요 */
 const FB_CONFIG={apiKey:'AIzaSyC6tBKIsN3Yxdya9-X_009lWy4BygcBiFg',authDomain:'goru-ae81a.firebaseapp.com',projectId:'goru-ae81a',appId:'1:732959228067:web:8be7ac186cbacd79ca7f16'};
 const FB_ON=!IN_CLAUDE()&&!!FB_CONFIG.apiKey,FBWAS='goru-fb-was';
-if(FB_ON){const ps=document.getElementById('privsrv');if(ps)ps.innerHTML='고루가 직접 운영하는 서버는 없고, 구글의 <b>Firebase</b>(무료 요금제)를 빌려 써요. 로그인하지 않으면 모든 기록이 <b>이 기기의 브라우저</b>에만 저장돼요. 구글로 로그인하면 공부 기록·보관함 등이 <b>Firebase의 내 계정 칸</b>에 저장돼서 다른 기기에서도 보여요. 내 칸은 나만 읽고 쓸 수 있게 막아 뒀고, 친구 그룹에 들어가면 닉네임과 이번 주 공부 시간만 그룹원에게 보여요.'}let FBA=null,FBS=null;
+if(FB_ON){const ps=document.getElementById('privsrv');if(ps)ps.innerHTML='고루가 직접 운영하는 서버는 없고, 구글의 <b>Firebase</b>(무료 요금제)를 빌려 써요. 로그인하지 않으면 모든 기록이 <b>이 기기의 브라우저</b>에만 저장돼요. 구글로 로그인하면 공부 기록·보관함 등이 <b>Firebase의 내 계정 칸</b>에 <b>암호화해서</b> 저장돼요. 푸는 열쇠는 내 기기와 내 구글 드라이브에만 있어서 고루 운영자도 저장된 기록을 읽을 수 없어요. (예전에 로그인한 계정은 <b>기록 잠그기</b>를 눌러야 적용돼요.) 친구 그룹에 들어가면 닉네임과 이번 주 공부 시간만 그룹원에게 보여요.'}let FBA=null,FBS=null;
 let FBREADY=null;const fbReady=()=>FBREADY||(FBREADY=new Promise(r=>{const un=FBA.onAuthStateChanged(x=>{un();r(x)})}));
 async function fbLoad(){if(FBA)return;const base='https://www.gstatic.com/firebasejs/10.14.1/';
   for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=base+f;sc.onload=ok;sc.onerror=()=>no(new Error('로그인 도구를 불러오지 못했어요'));document.head.appendChild(sc)});
@@ -2316,12 +2320,97 @@ window.GORU_SEND=async(k,m,i)=>{const K='goru-fb-day',d=new Date().toLocaleDateS
 function fbWrap(fs){const pack=o=>({j:JSON.stringify(o),t:Date.now()}),un=x=>{const v=x.data();if(v&&typeof v.j==='string'){try{return JSON.parse(v.j)}catch(_){return null}}return v};
   return {doc:p=>{const r=fs.doc(p);return {get:async()=>{const x=await r.get();return {exists:x.exists,id:x.id,data:()=>un(x)}},set:o=>r.set(pack(o)),delete:()=>r.delete()}},
     collection:p=>({get:async()=>{const q=await fs.collection(p).get();return {docs:q.docs.map(x=>({id:x.id,exists:true,data:()=>un(x)}))}}})}}
+/* ---------- 기록 잠금 (공개 주소): 기록을 이 기기에서 암호화한 뒤에만 서버로 보내요. 열쇠는 이 기기와 내 구글 드라이브의 고루 전용 칸에만 있어요 ---------- */
+const VLT=(()=>{
+  const EK='goru-ek-v1',SC='https://www.googleapis.com/auth/drive.appdata',DV='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files';
+  const MAINS=['drafts','log','csatbank','sheets','results','exams','nsteach','csat','dday','exam','profile','study','tools','strategy'],COLS=['picks','chats','wrong'];
+  const te=new TextEncoder(),td=new TextDecoder(),AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const all=()=>{try{return JSON.parse(localStorage.getItem(EK)||'{}')||{}}catch(_){return {}}};
+  const mine=uid=>{const x=all()[uid];try{return x&&x.k?{raw:ub(x.k),dr:!!x.dr}:null}catch(_){return null}};
+  const keep=(uid,raw,dr)=>{const a=all();a[uid]={k:b64(raw),dr:dr?1:0};localStorage.setItem(EK,JSON.stringify(a));if((mine(uid)||{raw:[]}).raw.length!==16)throw new Error('이 기기에 열쇠를 저장하지 못했어요')};
+  const forget=uid=>{try{const a=all();delete a[uid];localStorage.setItem(EK,JSON.stringify(a))}catch(_){}};
+  const imp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+  const pipe=async(u,st)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(st)).arrayBuffer());
+  /* 복구 코드: 열쇠 16바이트를 26글자로 바꾸고, 잘못 적은 걸 알아채도록 확인 글자 2개를 붙여요 */
+  async function chk(raw){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',raw));return AB[h[0]&31]+AB[h[1]&31]}
+  async function code(raw){let n=0n;for(const b of raw)n=n<<8n|BigInt(b);n<<=2n;let s='';for(let i=0;i<26;i++){s=AB[Number(n&31n)]+s;n>>=5n}s+=await chk(raw);return s.match(/.{4}/g).join('-')}
+  async function parse(t){const s=String(t).toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');if(s.length!==28)return null;let n=0n;for(const c of s.slice(0,26)){const i=AB.indexOf(c);if(i<0)return null;n=n<<5n|BigInt(i)}n>>=2n;const raw=new Uint8Array(16);for(let i=15;i>=0;i--){raw[i]=Number(n&255n);n>>=8n}return (await chk(raw))===s.slice(26)?raw:null}
+  /* 암호화: 저장 위치까지 함께 묶어서, 다른 칸의 내용과 바꿔치기할 수 없어요 */
+  async function enc(key,path,json){let u=te.encode(json),z=0;if(u.length>200000&&window.CompressionStream){u=await pipe(u,new CompressionStream('gzip'));z=1}
+    const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(path)},key,u));return {j:JSON.stringify({e:1,z,i:b64(iv),c:b64(c)}),t:Date.now()}}
+  async function dec(key,path,v){const o=JSON.parse(v.j);if(!o||o.e!==1)throw new Error('잠긴 기록이 아니에요');let u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.i),additionalData:te.encode(path)},key,ub(o.c)));if(o.z)u=await pipe(u,new DecompressionStream('gzip'));return td.decode(u)}
+  /* 화면 코드가 쓰는 저장소: 저장 순서를 지키고, 풀지 못하면 빈 기록으로 착각하지 않게 오류를 내요 */
+  const vp=p=>p.replace('/lists/','/v/');
+  function wrap(fs,key){const q=new Map(),line=(p,f)=>{const n=(q.get(p)||Promise.resolve()).catch(()=>{}).then(f);q.set(p,n);return n};
+    return {doc:p0=>{const p=vp(p0),r=fs.doc(p);return {
+        get:()=>line(p,async()=>{const x=await r.get();const v=x.exists?JSON.parse(await dec(key,p,x.data())):undefined;return {exists:x.exists,id:x.id,data:()=>v}}),
+        set:o=>{const j=JSON.stringify(o);return line(p,async()=>r.set(await enc(key,p,j)))},delete:()=>line(p,()=>r.delete())}},
+      collection:p0=>({get:async()=>{const p=vp(p0),s=await fs.collection(p).get(),docs=[];for(const x of s.docs){const v=JSON.parse(await dec(key,p+'/'+x.id,x.data()));docs.push({id:x.id,exists:true,data:()=>v})}return {docs}}})}}
+  /* 구글 드라이브의 고루 전용 숨은 칸 */
+  async function gd(tok,url,o){const r=await fetch(url,{...o,headers:{Authorization:'Bearer '+tok,...((o&&o.headers)||{})}});if(!r.ok)throw new Error('drive '+r.status);return r.json()}
+  async function drList(tok,uid){const l=await gd(tok,DV+'?spaces=appDataFolder&pageSize=50&fields=files(id,name)'),out=[];for(const f of (l.files||[]).filter(f=>f.name==='goru-key.json')){const x=await gd(tok,DV+'/'+f.id+'?alt=media');try{if(x.u===uid&&ub(x.k).length===16)out.push(ub(x.k))}catch(_){}}return out}
+  async function drPut(tok,uid,raw){const B='goru'+Math.random().toString(36).slice(2);const f=await gd(tok,UP+'?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+B},body:`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:'goru-key.json',parents:['appDataFolder']})}\r\n--${B}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({v:1,u:uid,k:b64(raw)})}\r\n--${B}--`});
+    const x=await gd(tok,DV+'/'+f.id+'?alt=media');if(x.k!==b64(raw))throw new Error('drive verify')}
+  const prov=()=>{const p=new firebase.auth.GoogleAuthProvider();p.addScope(SC);return p};
+  const tokOf=r=>(r&&r.credential&&r.credential.accessToken)||'';
+  const again=async()=>{const p=prov();if(FBA.currentUser.email)p.setCustomParameters({login_hint:FBA.currentUser.email});return tokOf(await FBA.currentUser.reauthenticateWithPopup(p))};
+  /* 안내 창 */
+  function box(html,wire){return new Promise(ok=>{const d=document.createElement('dialog');d.className='vdlg';d.innerHTML=html;document.body.appendChild(d);let done=false;const end=v=>{if(done)return;done=true;try{d.close()}catch(_){}d.remove();ok(v)};d.addEventListener('cancel',e=>{e.preventDefault();end(null)});d.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>end(null)));wire(d,end);d.showModal()})}
+  const intro=()=>box(`<h3>로그인하면 이렇게 저장돼요</h3><ul><li>내 기록은 <b>이 기기에서 암호로 바뀐 뒤</b> 저장돼요. 저장된 기록은 고루 운영자도 읽을 수 없어요.</li><li>암호를 푸는 열쇠는 <b>내 구글 드라이브</b>에 넣어 둬요. 그래서 다음 창에서 드라이브 권한을 물어봐요.</li><li>고루는 드라이브에 있는 <b>다른 파일은 볼 수 없어요.</b></li></ul><p class="note">권한을 허용하지 않아도 복구 코드로 쓸 수 있어요.</p><div class="tbtns"><button type="button" class="go" data-ok>구글로 계속하기</button><button type="button" class="sbtn" data-x>닫기</button></div>`,(d,end)=>d.querySelector('[data-ok]').addEventListener('click',()=>end(true)));
+  async function show(raw,must){const c=await code(raw);return box(`<h3>${must?'복구 코드를 꼭 적어 두세요':'내 복구 코드'}</h3><p>${must?'드라이브에 열쇠를 넣지 못했어요. 다른 기기에서 기록을 열려면 <b>이 코드가 꼭 있어야 해요.</b>':'드라이브의 열쇠를 못 쓰게 됐을 때 이 코드로 기록을 열 수 있어요.'}</p><p class="vcode">${c}</p><p class="note">이 코드를 잃어버리면 고루 운영자도 찾아 줄 수 없어요. 다른 사람에게 보여 주지 마세요.</p>${must?'<label class="ck"><input type="checkbox" data-c> 안전한 곳에 적어 뒀어요</label>':''}<div class="tbtns"><button type="button" class="sbtn" data-cp>복사</button><button type="button" class="go" data-ok ${must?'disabled':''}>${must?'시작하기':'확인'}</button>${must?'<button type="button" class="sbtn" data-x>나중에</button>':''}</div>`,(d,end)=>{const k=d.querySelector('[data-ok]'),cb=d.querySelector('[data-c]');if(cb)cb.addEventListener('change',()=>k.disabled=!cb.checked);k.addEventListener('click',()=>end(true));d.querySelector('[data-cp]').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(c);b.textContent='복사했어요'}catch(_){b.textContent='길게 눌러 복사해 주세요'}})})}
+  const ask=test=>box(`<h3>잠긴 기록 열기</h3><p>이 계정의 기록은 잠겨 있어요. 드라이브에 있는 열쇠나 복구 코드로 열 수 있어요.</p><div class="tbtns"><button type="button" class="go" data-dr>구글 드라이브로 열기</button></div><label class="vin">복구 코드<input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-…"></label><div class="tbtns"><button type="button" class="sbtn" data-cd>코드로 열기</button><button type="button" class="sbtn" data-x>나중에</button></div><p class="note" data-m aria-live="polite"></p><details><summary>열쇠도 코드도 없어요</summary><p>잠긴 기록은 누구도 열 수 없어요. 계정에 저장된 기록을 지우고 새로 시작할 수는 있어요. 이 기기에 남아 있는 기록은 그대로예요.</p><button type="button" class="rm" data-new>저장된 기록 지우고 새로 시작</button></details>`,(d,end)=>{const M=d.querySelector('[data-m]'),inp=d.querySelector('input');
+      d.querySelector('[data-dr]').addEventListener('click',async()=>{M.textContent='드라이브에서 열쇠를 찾는 중이에요…';try{const t=await again();const ks=await drList(t,FBA.currentUser.uid);for(const r of ks)if(await test(r)){end({raw:r,dr:1});return}M.textContent='이 드라이브에서 맞는 열쇠를 찾지 못했어요. 복구 코드를 넣어 주세요.'}catch(e){M.textContent=/popup/.test((e&&e.code)||'')?'구글 창이 닫혔어요. 다시 눌러 주세요.':(e&&e.code)==='auth/user-mismatch'?'지금 로그인한 계정과 다른 계정이에요.':'드라이브를 열지 못했어요. 드라이브 권한에 체크했는지 확인하거나 복구 코드를 넣어 주세요.'}});
+      d.querySelector('[data-cd]').addEventListener('click',async()=>{const r=await parse(inp.value);if(!r){M.textContent='코드를 잘못 적었어요. 28글자를 다시 확인해 주세요.';return}if(await test(r))end({raw:r,dr:0});else M.textContent='이 계정의 코드가 아니에요.'});
+      d.querySelector('[data-new]').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='정말 지울까요? 되돌릴 수 없어요';return}end({wipe:1})})});
+  function bar(txt,btn,fn){const o=document.getElementById('vbar');if(o)o.remove();const b=document.createElement('div');b.className='upbar vbar';b.id='vbar';b.setAttribute('role','status');b.innerHTML=`<span>${txt}</span><button type="button">${btn}</button><button type="button" class="x" aria-label="닫기">×</button>`;b.children[1].addEventListener('click',()=>{b.remove();fn()});b.children[2].addEventListener('click',()=>{b.remove();try{sessionStorage.setItem('goru-vbar','1')}catch(_){}});let s='';try{s=sessionStorage.getItem('goru-vbar')||''}catch(_){}if(!s)document.body.appendChild(b)}
+  const drop=async(fs,uid,dir)=>{for(const k of MAINS)await fs.doc(`data/users/${uid}/${dir}/${k}/main`).delete();for(const c of COLS){const q=await fs.collection(`data/users/${uid}/${dir}/${c}`).get();for(const x of q.docs)await fs.doc(`data/users/${uid}/${dir}/${c}/${x.id}`).delete()}};
+  /* 예전 기록 옮기기: 잠가서 저장 → 다시 읽어 같은지 확인 → 맞을 때만 잠그지 않은 원본을 지워요 */
+  async function move(fs,uid,key){let ok=true;const one=async(p,x,col)=>{const v=x.data();if(!v||typeof v.j!=='string'){ok=false;return}const q=vp(p),r=fs.doc(q),h=await r.get();
+      if(!h.exists||(col&&(v.t||0)>(h.data().t||0))){await r.set({...(await enc(key,q,v.j)),t:v.t||Date.now()});const b=await r.get();if(!b.exists||(await dec(key,q,b.data()))!==v.j){ok=false;return}}await fs.doc(p).delete()};
+    for(const k of MAINS){const p=`data/users/${uid}/lists/${k}/main`;try{const x=await fs.doc(p).get();if(x.exists)await one(p,x,false)}catch(_){ok=false}}
+    for(const c of COLS){try{const q=await fs.collection(`data/users/${uid}/lists/${c}`).get();for(const x of q.docs)try{await one(`data/users/${uid}/lists/${c}/${x.id}`,x,true)}catch(_){ok=false}}catch(_){ok=false}}return ok}
+  /* 로그인한 뒤 저장소 열기. 돌려주는 값이 없으면 계정 저장을 켜지 않고 이 기기에만 저장해요 */
+  async function open(fs,u,tok,inter){const uid=u.uid,M=`data/users/${uid}/v/key/main`,ref=fs.doc(M);let m=await ref.get(),me=mine(uid),raw=null,dr=false;
+    if(!(window.crypto&&crypto.subtle))return m.exists?null:fbWrap(fs);
+    const test=async r=>{try{return JSON.parse(await dec(await imp(r),M,m.data())).ok==='goru'}catch(_){return false}};
+    if(m.exists){
+      if(me&&await test(me.raw)){raw=me.raw;dr=me.dr}
+      if(!raw&&tok){try{for(const r of await drList(tok,uid))if(await test(r)){raw=r;dr=true;break}}catch(_){}}
+      if(!raw){if(!inter){bar('이 기기에서 기록을 열어야 이어져요','열기',()=>{unlock(fs)});return null}
+        const a=await ask(test);if(!a)return null;if(a.wipe){await drop(fs,uid,'v');await ref.delete();forget(uid);return open(fs,u,tok,true)}raw=a.raw;dr=!!a.dr}
+      keep(uid,raw,dr);
+    }else{
+      if(!inter&&!me){bar('내 기록을 나만 볼 수 있게 잠글 수 있어요','잠그기',()=>{unlock(fs)});return fbWrap(fs)}
+      raw=me?me.raw:null;dr=!!(me&&me.dr);
+      if(inter){let l=null;if(tok)try{l=await drList(tok,uid)}catch(_){}if(l){if(l.length){raw=l[0];dr=true}else{raw=raw||crypto.getRandomValues(new Uint8Array(16));try{await drPut(tok,uid,raw);dr=true}catch(_){dr=false}}}
+        raw=raw||crypto.getRandomValues(new Uint8Array(16));if(!dr&&!(await show(raw,true)))return null}
+      const mk=await enc(await imp(raw),M,JSON.stringify({ok:'goru',m:0}));keep(uid,raw,dr);
+      let raced=false;await fs.runTransaction(async tx=>{const s=await tx.get(ref);raced=s.exists;if(!raced)tx.set(ref,mk)});
+      if(raced)return open(fs,u,tok,inter);m=await ref.get();if(!(await test(raw)))throw new Error('열쇠를 확인하지 못했어요');
+      try{sessionStorage.setItem('goru-vnew',dr?'1':'2')}catch(_){}}
+    const key=await imp(raw),st=JSON.parse(await dec(key,M,m.data())),SW='goru-vsweep',day=todayStr();
+    if(!st.m){loginMsg('기록을 잠그는 중이에요. 잠깐만 기다려 주세요…');if(await move(fs,uid,key))await ref.set(await enc(key,M,JSON.stringify({ok:'goru',m:1})))}
+    else{let d='';try{d=localStorage.getItem(SW)||''}catch(_){}if(d!==day)setTimeout(()=>move(fs,uid,key).then(()=>{try{localStorage.setItem(SW,day)}catch(_){}}).catch(()=>{}),9000)}
+    return wrap(fs,key)}
+  const todayStr=()=>new Date().toLocaleDateString('sv');
+  /* 이미 로그인된 기기에서 잠그기·열기 */
+  async function unlock(fs){let t='';try{t=await again()}catch(e){const c=(e&&e.code)||'';loginMsg(/popup/.test(c)?'구글 창이 닫혔어요. 다시 눌러 주세요.':c==='auth/user-mismatch'?'지금 로그인한 계정과 다른 계정이에요.':'구글 계정을 확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.');return}
+    try{if(await open(fs,FBA.currentUser,t,true))location.reload()}catch(_){loginMsg('기록을 잠그지 못했어요. 기록은 그대로 있으니 잠시 뒤 다시 해 주세요.')}}
+  async function wipe(fs,uid){for(const d of ['lists','v'])try{await drop(fs,uid,d)}catch(_){}try{await fs.doc(`data/users/${uid}/v/key/main`).delete()}catch(_){}forget(uid)}
+  function draw(){const e=document.getElementById('vltbox');if(!e||!FB_ON)return;const u=FBA&&FBA.currentUser,k=u&&mine(u.uid);if(!u){e.hidden=true;return}e.hidden=false;
+    e.innerHTML=k?`<p><b>🔒 내 기록이 잠겨 있어요.</b> 저장된 기록은 고루 운영자도 읽을 수 없어요. ${k.dr?'열쇠는 내 구글 드라이브에 있어요.':'열쇠가 드라이브에 없어요. 다른 기기에서 쓰려면 복구 코드가 필요해요.'}</p><div class="tbtns"><button type="button" class="sbtn" data-vl="code">복구 코드 보기</button>${k.dr?'':'<button type="button" class="sbtn" data-vl="drive">드라이브에 열쇠 넣기</button>'}</div>`:`<p><b>아직 기록을 잠그지 않았어요.</b> 잠그면 저장된 기록을 고루 운영자도 읽을 수 없어요.</p><div class="tbtns"><button type="button" class="sbtn" data-vl="lock">기록 잠그기</button></div>`}
+  document.addEventListener('click',async e=>{const b=e.target.closest('[data-vl]');if(!b)return;const u=FBA&&FBA.currentUser;if(!u)return;const k=mine(u.uid);if(b.dataset.vl==='code'&&k)show(k.raw,false);else if(b.dataset.vl==='lock')unlock(FBS);else if(b.dataset.vl==='drive'&&k){b.disabled=true;try{await drPut(await again(),u.uid,k.raw);keep(u.uid,k.raw,true);draw()}catch(_){b.disabled=false;b.textContent='넣지 못했어요. 다시 누르기'}}});
+  if(FB_ON){addEventListener('goru-auth',()=>setTimeout(draw,50));addEventListener('hashchange',draw);setTimeout(draw,4000);
+    addEventListener('load',()=>{let n='';try{n=sessionStorage.getItem('goru-vnew')||'';sessionStorage.removeItem('goru-vnew')}catch(_){}if(n==='1')setTimeout(()=>bar('🔒 기록을 잠갔어요. 복구 코드도 적어 두세요','코드 보기',()=>{const u=FBA&&FBA.currentUser,k=u&&mine(u.uid);if(k)show(k.raw,false)}),1500)})}
+  const seen=()=>{try{return localStorage.getItem('goru-vintro')==='1'}catch(_){return false}},introOnce=async()=>{if(seen())return true;const r=await intro();if(r)try{localStorage.setItem('goru-vintro','1')}catch(_){}return !!r};
+  return {open,prov,tokOf,introOnce,seen,wipe,driveless:()=>{const u=FBA&&FBA.currentUser,k=u&&mine(u.uid);return !!(k&&!k.dr)},EK}})();
 const INAPP=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(navigator.userAgent);
 const AUTH={can:IN_CLAUDE()||FB_ON,on:false,name:''},LOKEY='goru-loggedout';
 const ACC=()=>IN_CLAUDE()?'내 Claude 계정':'내 고루 계정';
 const LNOTE_C='로그인하면 고루 문제은행과 AI 문제지를 쓸 수 있고, 대화·보관함이 내 Claude 계정에 저장돼서 다른 기기에서도 이어져요.';
 const LNOTE_G='지금은 로그인할 수 없어서 기록이 이 기기에만 저장돼요. 잠시 뒤 다시 열어 주세요.';
-const LNOTE_F='구글 계정으로 로그인하면 공부 기록·D-day·대화·설정이 내 계정에 저장돼서 다른 기기에서도 이어져요. 나만 볼 수 있어요. (오답 노트도 이어지지만, 오답 사진과 보관함에 올린 파일은 크기 때문에 이 기기에만 남아요)';
+const LNOTE_F='구글 계정으로 로그인하면 공부 기록·D-day·대화·설정이 내 계정에 저장돼서 다른 기기에서도 이어져요. 기록은 암호화해서 저장해요. (오답 노트도 이어지지만, 오답 사진과 보관함에 올린 파일은 크기 때문에 이 기기에만 남아요)';
 function drawWho(){const w=$('#who'),da=$('#dacct');w.innerHTML='';da.innerHTML='';
   const sp=document.createElement('span');
   if(AUTH.on){const me=document.createElement('span');me.className='me';me.textContent=(AUTH.name||'내 계정')+' · 로그인됨';const b=document.createElement('button');b.type='button';b.className='logout';b.textContent='로그아웃';w.append(me,b);
@@ -2339,17 +2428,20 @@ async function doLogin(interactive){try{
   if(FB_ON){
     if(interactive&&INAPP){const u=location.href;loginMsg(`카톡·인스타 안의 브라우저에서는 구글 로그인이 막혀 있어요. <a href="${/Android/i.test(navigator.userAgent)?'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end':'kakaotalk://web/openExternal?url='+encodeURIComponent(u)}">크롬(기본 브라우저)으로 열기</a> 를 누른 뒤 다시 로그인해 주세요.`);return}
     // 팝업은 누른 직후에 열어야 휴대폰에서 막히지 않아요: 도구가 미리 받아져 있으면 기다리지 않고 바로 열어요
-    let pop=null;if(interactive&&FBA&&!FBA.currentUser){try{pop=FBA.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){pop=Promise.reject(e)}}
+    if(interactive&&!(await VLT.introOnce()))return;
+    let pop=null,tok='';if(interactive&&FBA&&!FBA.currentUser){try{pop=FBA.signInWithPopup(VLT.prov())}catch(e){pop=Promise.reject(e)}}
     await fbLoad();
     let fu=pop?null:await fbReady();
-    if(!fu&&interactive){try{fu=(await (pop||FBA.signInWithPopup(new firebase.auth.GoogleAuthProvider()))).user}catch(e){const c=(e&&e.code)||'';
+    if(!fu&&interactive){try{const rs=await (pop||FBA.signInWithPopup(VLT.prov()));fu=rs.user;tok=VLT.tokOf(rs)}catch(e){const c=(e&&e.code)||'';
       if(/popup-closed|cancelled-popup/.test(c))return;
       loginMsg(c==='auth/popup-blocked'?'로그인 창(팝업)이 막혔어요. 로그인 버튼을 한 번 더 눌러 주세요. 그래도 안 되면 주소창 옆의 팝업 허용을 눌러 주세요.':c==='auth/network-request-failed'?'인터넷 연결이 불안정해서 로그인하지 못했어요. 잠시 뒤 다시 눌러 주세요.':c==='auth/unauthorized-domain'?'이 주소에서는 로그인이 허용되지 않았어요. https://goru-study.github.io/ 에서 열어 주세요.':'로그인하지 못했어요: '+esc(c||e.message||'오류'));return}}
     if(!fu)return;
     try{localStorage.setItem(FBWAS,'1')}catch(_){}
     id=fu.uid;name=fu.displayName||'';AUTH.on=true;AUTH.name=name;drawWho();
-    $('#cstore').textContent='대화는 내 구글 계정으로 저장돼서 다른 기기에서도 이어져요. 나만 볼 수 있어요.';
-    d=fbWrap(FBS);
+    try{d=await VLT.open(FBS,fu,tok,interactive)}catch(_){d=null;loginMsg('계정에 저장된 기록을 불러오지 못했어요. 지금은 이 기기에만 저장해요. 잠시 뒤 새로 고쳐 주세요.')}
+    if(!d||!AUTH.on){if(interactive)loginMsg('로그인은 됐지만 계정 저장은 아직 꺼져 있어요. 기록은 이 기기에만 저장돼요.');return}
+    if(interactive){location.reload();return}
+    $('#cstore').textContent='대화는 내 고루 계정에 저장돼서 다른 기기에서도 이어져요.';
   }else{
   const u=await claude.use('user');if(!u)return;
   id=await u.id();if(!id)return;
@@ -3176,7 +3268,7 @@ const BKL='goru-bk-last';function bkAge(){try{const v=+localStorage.getItem(BKL)
 function bkDone(){try{localStorage.setItem(BKL,String(Date.now()))}catch(_){}bkDraw()}
 function bkDraw(){const a=bkAge(),el=$('#bklast'),b=$('#td-bk');if(el)el.textContent=a<0?'마지막 백업: 아직 한 적 없어요.':'마지막 백업: '+(a===0?'오늘':a+'일 전');if(!b)return;let n=0;try{n=(JSON.parse(localStorage.getItem('goru-study-v1')||'{}').sess||[]).length}catch(_){}b.hidden=!!UID||n<5||(a>=0&&a<14)}
 addEventListener('hashchange',()=>setTimeout(bkDraw,0));setTimeout(bkDraw,3500);
-const bkKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('goru-')&&k!=='goru-ai-v1');
+const bkKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('goru-')&&k!=='goru-ai-v1'&&k!==VLT.EK);
 $('#bkexport').addEventListener('click',async()=>{const data={};for(const k of bkKeys())data[k]=localStorage.getItem(k);
   const json=JSON.stringify({app:'goru',v:1,exported:new Date().toISOString(),data},null,1);
   const fn=`goru-backup-${todayS()}.json`;
@@ -3185,11 +3277,11 @@ $('#bkexport').addEventListener('click',async()=>{const data={};for(const k of b
   catch(_){$('#bkmsg').textContent='이 화면에서는 파일을 저장할 수 없어요.'}});
 $('#bkimport').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const j=JSON.parse(await f.text());if(!j||j.app!=='goru'||typeof j.data!=='object')throw 0;
-    const keys=Object.keys(j.data).filter(k=>k.startsWith('goru-')&&k!=='goru-ai-v1'&&typeof j.data[k]==='string');
+    const keys=Object.keys(j.data).filter(k=>k.startsWith('goru-')&&k!=='goru-ai-v1'&&k!==VLT.EK&&typeof j.data[k]==='string');
     for(const k of keys){JSON.parse(j.data[k]);localStorage.setItem(k,j.data[k])}
     $('#bkmsg').textContent=`${keys.length}개 항목을 복원했어요. 잠시 뒤 새로 고칠게요.`;setTimeout(()=>location.reload(),1200)}
   catch(_){$('#bkmsg').textContent='고루 백업 파일이 아니거나 내용이 깨졌어요.'}});
-$('#bkwipe').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='정말 지울까요? 한 번 더 누르면 지워져요';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='이 기기의 고루 데이터 전부 지우기'}},4000);return}
+$('#bkwipe').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent=VLT.driveless()?'복구 코드를 적어 뒀나요? 한 번 더 누르면 지워져요':'정말 지울까요? 한 번 더 누르면 지워져요';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='이 기기의 고루 데이터 전부 지우기'}},4000);return}
   Object.keys(localStorage).filter(k=>k.startsWith('goru-')).forEach(k=>localStorage.removeItem(k));try{indexedDB.deleteDatabase('goru-files');indexedDB.deleteDatabase('goru-plans');indexedDB.deleteDatabase('goru-look')}catch(_){}
   $('#bkmsg').textContent=(UDB&&UID?`이 기기의 데이터를 지웠어요. ${ACC()}에 저장된 기록은 그대로예요. `:'이 기기의 데이터를 지웠어요. ')+'잠시 뒤 새로 고칠게요.';setTimeout(()=>location.reload(),1500)});
 
@@ -5668,9 +5760,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#qfbtn')){e.preventDe
 
 /* ===== 계정 데이터 지우기 (공개 주소) ===== */
 window.GORU_DELACCT=async()=>{if(!FB_ON||!FBA||!FBA.currentUser)return '로그인한 상태에서만 지울 수 있어요.';const uid=FBA.currentUser.uid,fs=firebase.firestore();
-  const mains=['drafts','log','csatbank','sheets','results','exams','nsteach','csat','dday','exam','profile','study','tools','strategy'];
-  for(const k of mains){try{await fs.doc(`data/users/${uid}/lists/${k}/main`).delete()}catch(_){}}
-  for(const c of ['picks','chats','wrong']){try{const q=await fs.collection(`data/users/${uid}/lists/${c}`).get();for(const x of q.docs)await x.ref.delete()}catch(_){}}
+  await VLT.wipe(fs,uid);
   try{for(const g of (SD.groups||[])){try{await fs.doc(`groups/${g.code}/m/${uid}`).delete()}catch(_){}}}catch(_){}
   try{await FBA.currentUser.delete();return '계정과 저장된 기록을 모두 지웠어요.'}catch(e){return e&&e.code==='auth/requires-recent-login'?'기록은 지웠어요. 계정까지 지우려면 로그아웃 후 다시 로그인하고 한 번 더 눌러 주세요.':'기록은 지웠지만 계정 삭제는 실패했어요.'}};
 /* 나이 설정 표시·변경, 계정 삭제 버튼, AI 도구 고르기 바로가기 */
