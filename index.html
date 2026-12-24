@@ -92,7 +92,7 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#home" id="logo" aria-label="고루 홈으로">고루<span>정보를 골고루</span></a>
-  <nav class="tabs" aria-label="주요 메뉴"><a href="#today" data-grp="today"><span aria-hidden="true">☀️</span>오늘</a><a href="#study" data-grp="study"><span aria-hidden="true">✏️</span>공부</a><a href="#lab" data-grp="lab"><span aria-hidden="true">🔬</span>탐구</a><a href="#dream" data-grp="dream"><span aria-hidden="true">🧭</span>진로·입시</a><a href="#recommend" data-grp="recommend"><span aria-hidden="true">🧰</span>도구·정보</a><a href="#look" data-grp="look"><span aria-hidden="true">🎨</span>내 고루</a></nav>
+  <nav class="tabs" aria-label="주요 메뉴"><a href="#today" data-grp="today"><span aria-hidden="true">☀️</span>오늘</a><a href="#study" data-grp="study"><span aria-hidden="true">✏️</span>공부</a><a href="#project" data-grp="lab"><span aria-hidden="true">🔬</span>탐구</a><a href="#dream" data-grp="dream"><span aria-hidden="true">🧭</span>진로·입시</a><a href="#recommend" data-grp="recommend"><span aria-hidden="true">🧰</span>도구·정보</a><a href="#look" data-grp="look"><span aria-hidden="true">🎨</span>내 고루</a></nav>
   <span class="curtab" id="curtab"></span>
   <button type="button" class="qfbtn" id="qfbtn" aria-label="빠른 찾기 (Ctrl+K)" title="빠른 찾기 (Ctrl+K)">🔍</button>
   <button type="button" class="burger" id="burger" aria-label="전체 메뉴" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -100,11 +100,11 @@ details.more summary::-webkit-details-marker{display:none}details.more[open] sum
 </div>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴" hidden>
   <div class="dhead"><b>전체 메뉴</b><button type="button" id="dclose">닫기 <span aria-hidden="true">✕</span></button></div>
-  <div class="dlist" id="dlist"><section class="dgrp"><p class="dgt"><span aria-hidden="true">☀️</span> 오늘</p><a href="#today"><b>오늘</b><small>할 일과 이번 주 공부</small></a><a href="#coach"><b>고루 코치</b><small>한마디 · 쉼표 · 타임라인</small></a><a href="#dday"><b>D-day·마감</b><small>시험과 신청 마감 알림</small></a><a href="#memo"><b>메모장</b><small>떠오른 걸 바로 적기</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">✏️</span> 공부</p><a href="#study"><b>공부 기록</b><small>스톱워치 · 타이머 · 음악 · 오답</small></a><a href="#quest"><b>한 판 공부</b><small>지난번의 나와 겨루기 · 리매치</small></a><a href="#csat"><b>수능 대비</b><small>기출 · 실모 · 단원 연습</small></a><a href="#naesin"><b>내신 대비</b><small>시험지 분석과 범위 정리</small></a><a href="#school"><b>학교 생활</b><small>시간표 · 수행평가 · 급식</small></a><a href="#perfect"><b>만점자 공부법</b><small>수능 만점자 인터뷰 모음</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">🔬</span> 탐구</p><a href="#lab"><b>탐구 도구</b><small>실험 타이머 · 통계 · 설문</small></a><a href="#research"><b>탐구·논문</b><small>논문 찾기 · 탐구 프로젝트</small></a><a href="#topics"><b>주제 추천</b><small>과목과 진로에 맞는 주제</small></a><a href="#record"><b>세특 초안 도우미</b><small>활동을 문장으로 정리</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">🧭</span> 진로·입시</p><a href="#dream"><b>꿈 찾기</b><small>관심 알아보기 · 꿈 지도</small></a><a href="#roadmap"><b>진로별 시작 가이드</b><small>계열별로 뭐부터 할지</small></a><a href="#strategy"><b>정시·수시 전략</b><small>내 성적으로 방향 잡기</small></a><a href="#grades"><b>내신 성적·수시</b><small>성적 추이와 추천</small></a><a href="#interview"><b>면접 준비</b><small>예상 질문과 연습</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">🧰</span> 도구·정보</p><a href="#recommend"><b>도구 추천</b><small>예산과 목적에 맞는 도구</small></a><a href="#browse"><b>정보 목록</b><small>모아 둔 정보 전체 보기</small></a><a href="#submit"><b>정보 등록</b><small>아는 정보 나누기</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">🎨</span> 내 고루</p><a href="#look"><b>꾸미기</b><small>시계 · 배경 · 색 · 글꼴</small></a><a href="#myinfo"><b>내 학년·과목</b><small>추천에 쓰이는 정보</small></a><a href="#box"><b>내 보관함</b><small>담아 둔 것 모아 보기</small></a><a href="#timeline"><b>내 활동 기록</b><small>생기부에 쓸 활동 모으기</small></a><a href="#pricing"><b>요금제·내 데이터</b><small>백업과 계정</small></a></section><div class="dfoot"><a href="#recommend" data-gopick>AI 도구 고르기</a><a href="#" class="fbopen">의견 보내기 (베타)</a><a href="#how">업데이트 구조·신고</a><a href="#policy">개인정보처리방침</a></div><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
+  <div class="dlist" id="dlist"><section class="dgrp"><p class="dgt"><span aria-hidden="true">☀️</span> 오늘</p><a href="#today"><b>오늘</b><small>할 일과 이번 주 공부</small></a><a href="#coach"><b>고루 코치</b><small>한마디 · 쉼표 · 타임라인</small></a><a href="#dday"><b>D-day·마감</b><small>시험과 신청 마감 알림</small></a><a href="#memo"><b>메모장</b><small>떠오른 걸 바로 적기</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">✏️</span> 공부</p><a href="#study"><b>공부 기록</b><small>스톱워치 · 타이머 · 음악 · 오답</small></a><a href="#quest"><b>한 판 공부</b><small>지난번의 나와 겨루기 · 리매치</small></a><a href="#csat"><b>수능 대비</b><small>기출 · 실모 · 단원 연습</small></a><a href="#naesin"><b>내신 대비</b><small>시험지 분석과 범위 정리</small></a><a href="#school"><b>학교 생활</b><small>시간표 · 수행평가 · 급식</small></a><a href="#perfect"><b>만점자 공부법</b><small>수능 만점자 인터뷰 모음</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">🔬</span> 탐구</p><a href="#project"><b>내 탐구</b><small>주제부터 면접까지 한 줄로</small></a><a href="#topics"><b>주제 추천</b><small>과목과 진로에 맞는 주제</small></a><a href="#research"><b>논문 찾기</b><small>검색어 · 참고문헌</small></a><a href="#lab"><b>탐구 도구</b><small>실험 타이머 · 그래프 · 설문</small></a><a href="#record"><b>세특 초안 도우미</b><small>활동을 문장으로 정리</small></a><a href="#interview"><b>면접 준비</b><small>예상 질문과 연습</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">🧭</span> 진로·입시</p><a href="#dream"><b>꿈 찾기</b><small>관심 알아보기 · 꿈 지도</small></a><a href="#roadmap"><b>진로별 시작 가이드</b><small>계열별로 뭐부터 할지</small></a><a href="#strategy"><b>정시·수시 전략</b><small>내 성적으로 방향 잡기</small></a><a href="#grades"><b>내신 성적·수시</b><small>성적 추이와 추천</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">🧰</span> 도구·정보</p><a href="#recommend"><b>도구 추천</b><small>예산과 목적에 맞는 도구</small></a><a href="#browse"><b>정보 목록</b><small>모아 둔 정보 전체 보기</small></a><a href="#submit"><b>정보 등록</b><small>아는 정보 나누기</small></a></section><section class="dgrp"><p class="dgt"><span aria-hidden="true">🎨</span> 내 고루</p><a href="#look"><b>꾸미기</b><small>시계 · 배경 · 색 · 글꼴</small></a><a href="#myinfo"><b>내 학년·과목</b><small>추천에 쓰이는 정보</small></a><a href="#box"><b>내 보관함</b><small>담아 둔 것 모아 보기</small></a><a href="#timeline"><b>내 활동 기록</b><small>생기부에 쓸 활동 모으기</small></a><a href="#pricing"><b>요금제·내 데이터</b><small>백업과 계정</small></a></section><div class="dfoot"><a href="#recommend" data-gopick>AI 도구 고르기</a><a href="#" class="fbopen">의견 보내기 (베타)</a><a href="#how">업데이트 구조·신고</a><a href="#policy">개인정보처리방침</a></div><hr><a href="#" id="installApp">홈 화면에 추가 (앱처럼 쓰기)</a></div>
   <div class="dacct" id="dacct"></div>
 </nav></header>
 <nav class="subnav" id="subnav" aria-label="이 묶음의 다른 화면"></nav>
-<nav class="btab" id="btab" aria-label="아래 메뉴"><a href="#today" data-grp="today"><span aria-hidden="true">☀️</span>오늘</a><a href="#study" data-grp="study"><span aria-hidden="true">✏️</span>공부</a><a href="#lab" data-grp="lab"><span aria-hidden="true">🔬</span>탐구</a><a href="#dream" data-grp="dream"><span aria-hidden="true">🧭</span>진로·입시</a><button type="button" id="btmore"><span aria-hidden="true">☰</span>전체</button></nav>
+<nav class="btab" id="btab" aria-label="아래 메뉴"><a href="#today" data-grp="today"><span aria-hidden="true">☀️</span>오늘</a><a href="#study" data-grp="study"><span aria-hidden="true">✏️</span>공부</a><a href="#project" data-grp="lab"><span aria-hidden="true">🔬</span>탐구</a><a href="#dream" data-grp="dream"><span aria-hidden="true">🧭</span>진로·입시</a><button type="button" id="btmore"><span aria-hidden="true">☰</span>전체</button></nav>
 
 <style>
 .hero h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
@@ -211,7 +211,8 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
   <ul class="hmq"><li><a href="#study"><b>공부가 손에 안 잡혀요</b><span>스톱워치를 켜고 한 문제만</span></a></li><li><a href="#topics"><b>탐구 주제를 못 정하겠어요</b><span>과목과 진로로 주제 찾기</span></a></li><li><a href="#research"><b>논문이 안 나와요</b><span>평소 말을 검색어로 바꾸기</span></a></li><li><a href="#lab"><b>실험은 했는데 그래프가 막막해요</b><span>표를 붙여 넣고 그래프 고르기</span></a></li><li><a href="#record"><b>세특에 뭘 써야 할지 모르겠어요</b><span>한 일을 문장으로 정리하기</span></a></li><li><a href="#dream"><b>하고 싶은 게 없어요</b><span>관심에서 직업, 과목까지 찾아보기</span></a></li><li><a href="#csat"><b>수능까지 뭘 해야 할지 모르겠어요</b><span>단원 분석과 연습 문제</span></a></li><li><a href="#recommend"><b>AI가 너무 많아서 못 고르겠어요</b><span>할 일에 맞는 도구 3~5개</span></a></li><li><a href="#coach"><b>오늘은 좀 지쳤어요</b><span>고루 코치와 쉼표</span></a></li></ul>
   <h2 class="hmh">탐구 하나로 면접까지 이어 가요</h2>
   <p class="hms">한 단계에서 적고 담은 내용이 다음 단계에 채워져요.</p>
-  <ol class="hmf"><li><a href="#topics">주제</a></li><li><a href="#research">논문</a></li><li><a href="#lab">실험·그래프</a></li><li><a href="#research" data-rsgo="proj">탐구 관리</a></li><li><a href="#record">세특</a></li><li><a href="#interview">면접</a></li></ol>
+  <ol class="hmf"><li><a href="#topics">주제</a></li><li><a href="#research">논문</a></li><li><a href="#lab">실험·그래프</a></li><li><a href="#project">보고서</a></li><li><a href="#record">세특</a></li><li><a href="#interview">면접</a></li></ol>
+  <div class="tbtns"><a class="go pjhg" href="#project">내 탐구 시작하기</a><a class="sbtn" href="#project?ex">예시 탐구 구경하기</a></div>
 </div></section>
 <section class="band hero panel" id="tab-recommend"><div class="wrap">
   <h1>예산과 목적만 말하면, 쓸 수 있는 조합 세 개</h1>
@@ -1327,7 +1328,8 @@ body.xmon{overflow:hidden}
 </div></section>
 <section class="band panel" id="tab-lab"><div class="wrap">
   <h2>탐구 도구</h2>
-  <p class="lead2">실험·관찰, 통계·그래프, 설문·보고서에 필요한 도구를 한곳에 모았어요. 표, 기록, 보고서는 이 기기에 저장되고, 로그인하면 내 계정에도 저장돼요. 사진은 이 기기에만 저장돼요.</p>
+  <p class="lead2">실험·관찰, 통계·그래프, 설문·보고서에 필요한 도구를 한곳에 모았어요. </p>
+  <details class="note wh"><summary>어디에 저장되나요?</summary>표, 기록, 보고서는 이 기기에 저장되고, 로그인하면 내 계정에도 저장돼요. 사진은 이 기기에만 저장돼요.</details>
   <p class="note" id="lbsync" role="status"></p>
   <div class="subtabs" role="tablist" aria-label="탐구 도구 메뉴"><button type="button" data-lb="exp" aria-selected="true">실험·관찰</button><button type="button" data-lb="stat">통계·그래프</button><button type="button" data-lb="doc">설문·보고서</button><button type="button" data-lb="links">외부 도구 모음</button><button type="button" data-lb="guide">사용 설명서</button></div>
 
@@ -1424,9 +1426,9 @@ body.xmon{overflow:hidden}
     </div>
     <div class="gbox">
       <h3>실험·탐구 보고서 틀</h3>
-      <p class="note">칸을 채우면 보고서 뼈대가 돼요. 복사해서 문서 프로그램에 붙여 넣거나 탐구 프로젝트로 보내요.</p>
+      <p class="note">칸을 채우면 보고서 뼈대가 돼요. 복사해서 문서 프로그램에 붙여 넣거나 내 탐구로 보내요.</p>
       <div id="lbrep" class="lbrep"></div>
-      <div class="tbtns"><button type="button" class="go" id="lbreppdf" style="padding:0 16px">PDF로 저장</button><button type="button" class="sbtn" id="lbrepcopy">전체 복사</button><a class="sbtn" href="#research" data-rsgo="proj">탐구 프로젝트로 가기</a></div>
+      <div class="tbtns"><button type="button" class="go" id="lbreppdf" style="padding:0 16px">PDF로 저장</button><button type="button" class="sbtn" id="lbrepcopy">전체 복사</button><a class="sbtn" href="#project">내 탐구로 가기</a></div>
       <p class="note">PDF는 인쇄 창이 열리면 프린터 대신 "PDF로 저장"을 골라요.</p>
       <p class="note" id="lbrepmsg" aria-live="polite"></p>
     </div>
@@ -1443,10 +1445,23 @@ body.xmon{overflow:hidden}
   <div class="lbpane" id="lb-links" hidden><div id="lblinks"></div></div>
   <div id="lbprint" class="lbprint" aria-hidden="true"></div>
 </div></section>
+<section class="band panel" id="tab-project"><div class="wrap">
+  <h2>내 탐구</h2>
+  <p class="lead2" id="pjlead">주제부터 면접까지 한 줄로 이어져요. 한 번 적은 내용이 보고서, 세특, 면접에 다시 채워져요.</p>
+  <div id="pjexv" hidden></div>
+  <div id="pjmain">
+    <div id="pjedit"></div>
+    <details id="pjnew"><summary>새 탐구 시작하기</summary>
+      <form class="form" id="pjf"><label>탐구 주제<input id="pjt" maxlength="120" required placeholder="예: 음악을 들으면 단어가 더 잘 외워질까"></label><label>관련 과목 (선택)<input id="pjsub" maxlength="20" list="ttsubs" placeholder="예: 생명과학"></label><button class="go" style="padding:0 18px;align-self:end">시작</button></form>
+      <div id="pjpk"></div>
+    </details>
+    <div id="pjboard"></div>
+    <div id="pjexc"></div>
+  </div>
+</div></section>
 <section class="band panel" id="tab-research"><div class="wrap">
-  <h2>탐구·논문</h2>
-  <p class="lead2">궁금한 걸 평소 말로 적으면 논문 검색어를 만들어 주고, 탐구 하나에 자료, 표, 보고서, 세특, 면접 준비를 차곡차곡 모아요.</p>
-  <div class="subtabs" role="tablist" aria-label="탐구·논문 메뉴"><button type="button" data-rs="paper" aria-selected="true">논문 찾기 도우미</button><button type="button" data-rs="proj">탐구 프로젝트</button></div>
+  <h2>논문 찾기</h2>
+  <p class="lead2">궁금한 걸 평소 말로 적으면 논문 검색어로 바꿔 줘요. 참고문헌도 여기서 만들어 내 탐구에 담아요.</p>
   <div class="rspane" id="rs-paper">
     <form class="form" id="kwf" style="grid-template-columns:1fr auto"><label>무엇이 궁금해요?<input id="kwq" maxlength="200" required placeholder="예: 미세플라스틱이 바다 생물한테 어떤 영향을 줄까?"></label><button class="go" style="padding:0 18px;align-self:end">검색어 만들기</button></form>
     <div id="kwout" aria-live="polite"></div>
@@ -1457,11 +1472,6 @@ body.xmon{overflow:hidden}
     <form class="form" id="citf" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><label>저자 (쉼표로 구분)<input id="ciau" maxlength="200" required placeholder="홍길동, 김철수"></label><label>연도<input id="ciy" maxlength="4" placeholder="2025"></label><label style="grid-column:span 2">논문 제목<input id="citi" maxlength="300" required></label><label>학술지<input id="cijo" maxlength="120"></label><label>권<input id="civo" maxlength="10"></label><label>호<input id="ciis" maxlength="10"></label><label>쪽<input id="cipg" maxlength="20" placeholder="12-25"></label><label>DOI<input id="cidoi" maxlength="120" placeholder="10.xxxx/xxxx"></label><button class="go" style="padding:0 18px;align-self:end">만들기</button></form>
     <div id="citout" aria-live="polite"></div>
     <p class="note">논문 문장을 그대로 옮기면 표절이에요. 내 말로 바꾸고 출처를 꼭 밝혀요. AI 도움을 받았다면 학교 규칙에 맞게 밝혀요.</p>
-  </div>
-  <div class="rspane" id="rs-proj" hidden>
-    <form class="form" id="pjf"><label>탐구 주제<input id="pjt" maxlength="120" required placeholder="예: 온도에 따른 아밀레이스 활성 비교"></label><label>관련 과목<input id="pjsub" maxlength="20" list="ttsubs" placeholder="예: 생명과학"></label><button class="go" style="padding:0 18px;align-self:end">새 탐구 시작</button></form>
-    <div id="pjboard"></div>
-    <div id="pjedit"></div>
   </div>
 </div></section>
 <section class="band panel" id="tab-today"><div class="wrap">
@@ -1709,7 +1719,7 @@ footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute)}
   </form>
 </div></section>
 <footer><div class="wrap">고루 베타 · 학생용 도구와 대회·진로 프로그램은 공식 페이지로 확인한 실제 정보예요. 가격은 바뀔 수 있으니 공식 사이트에서 꼭 다시 확인하세요. <a href="#" class="fbopen">불편한 점이나 오류 알려주기</a><br><span class="beta">베타</span> 쓸 수 있지만 아직 고치는 중이에요. <span class="beta exp">실험</span> 계산으로 짐작한 거라 틀릴 수 있어요. 표시가 없으면 정식 기능이에요.<br><small>© 2026 고루. 허락 없이 사이트의 코드·글·문항을 복제하거나 다시 배포할 수 없어요.</small></div></footer>
-<button type="button" class="fbpill fbopen" aria-label="고루에 의견 보내기">의견</button>
+<button type="button" class="fbpill fbopen" aria-label="고루에 의견 보내기">의견 보내기</button>
 <dialog id="fbdlg" aria-labelledby="fbh"><form method="dialog" id="fbform">
   <h3 id="fbh" style="margin:0 0 6px">고루에 의견 보내기</h3>
   <p class="note" style="margin:0 0 12px">보내면 고루를 만든 학생이 직접 읽어요. 이름은 저장하지 않으니, 연락처나 학교처럼 나를 알 수 있는 내용은 적지 마세요.</p>
@@ -1747,6 +1757,13 @@ select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;backg
 .qres p{margin:0}.qstars{font-size:52px;line-height:1;letter-spacing:6px}.qstars span{color:var(--line)}.qstars .on{color:var(--claret);display:inline-block;animation:qpop .45s ease both}.qstars .on:nth-child(2){animation-delay:.18s}.qstars .on:nth-child(3){animation-delay:.36s}@keyframes qpop{from{transform:scale(.2);opacity:0}70%{transform:scale(1.25)}}.qwhy{margin:0;padding:0;list-style:none;display:grid;gap:4px;color:var(--mute)}.qwhy li::before{content:"☆ "}.qwhy .on{color:var(--ink)}.qwhy .on::before{content:"★ ";color:var(--claret)}.go.qwin{min-height:38px;padding:0 14px;font-size:14px}
 .qmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.qtile{display:grid;gap:2px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}.qtile span{font-size:26px;line-height:1.2}.qtile small{color:var(--mute);font-size:13px}.qtile.l1{border-color:var(--teal)}.qtile.l2{background:var(--tealbg);border-color:var(--teal)}.qtile.fog{border-style:dashed}.qtile.fog span{opacity:.35;filter:grayscale(1)}
 .qbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:640px;margin:12px 0}.qbg>div{min-height:104px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper);display:grid;align-content:space-between;gap:6px}.qbg small{color:var(--mute);font-size:12.5px}.qbg .on{background:var(--tealbg);border-color:var(--teal)}.qbg .lit{background:var(--teal);color:var(--onteal)}.qbg .lit small{color:inherit}
+a.sbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}#pjexv{scroll-margin-top:84px}.pjnow{background:var(--tealbg);border-radius:12px;padding:14px 16px;margin:4px 0 18px}.pjnow small{display:block;color:var(--mute);font-size:13px;font-weight:700}.pjnow b{display:block;font-size:19px;line-height:1.4;margin:2px 0}.pjed .pjnow .tbtns{margin-top:8px}.pjnow .go,.pjnow .sbtn,#pjexv .go{min-height:44px;padding:0 18px}
+#pjnew{margin:18px 0}#pjnew>summary{cursor:pointer;font-weight:700;font-size:17px;padding:10px 0}#pjnew.solo>summary{display:none}#pjnew.solo{margin-top:0}#pjboard h3{margin:22px 0 0}
+.pjexb{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:inherit;font:inherit;padding:16px 18px;margin-top:18px;cursor:pointer}.pjexb small,.pjexb span{display:block;color:var(--mute);font-size:14.5px;line-height:1.5}.pjexb b{display:block;font-size:18px;margin:2px 0 4px;color:var(--teal)}
+.exbd{background:var(--tealbg);border-radius:10px;padding:8px 12px;margin:0 0 14px;font-size:14.5px}.exn{line-height:1.7;background:var(--bg);border-radius:10px;padding:14px 16px;margin:0 0 12px}.exb{display:grid;gap:8px;margin:14px 0}.exb div{display:grid;grid-template-columns:108px 1fr 40px;gap:8px;align-items:center;font-size:14px}.exb i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--teal)}.exb em{font-style:normal;font-weight:700}
+#pjmain[hidden],#pjexv[hidden]{display:none}.pjhg{display:inline-flex;align-items:center;padding:0 18px;text-decoration:none}.wh{margin:-6px 0 12px}.wh summary{cursor:pointer;padding:6px 0}.lbgrid+.gbox{margin-top:12px}
+@media(max-width:700px){.lbrow input[type=number]{flex:0 1 72px}.lbrow input[type=text],.lbrow input:not([type]){flex-basis:100%}
+.fbpill{position:static!important;display:block;margin:0 auto 12px}}
 </style>
 <style>
 .hmw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:stretch}.hmt h1{font-size:clamp(38px,5.2vw,64px);line-height:1.14;letter-spacing:-.045em;margin:0;text-wrap:balance}.hmt>p{font-size:18px;line-height:1.6;color:var(--mute);max-width:36ch;margin:18px 0 0}.hmt .stagebox{margin-top:22px}.hmt .stg{margin:0}
@@ -1760,11 +1777,11 @@ select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;backg
 <script>
 {
 /* ---------- 탭 ---------- */
-const TABS=['home','look','quest','lab','research','dream','coach','policy','school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
-const TABNAME={home:'처음 화면',look:'꾸미기',quest:'한 판 공부',lab:'탐구 도구',research:'탐구·논문',dream:'꿈 찾기',coach:'고루 코치',policy:'개인정보처리방침',school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
-const NAVG=[["today",[["today","오늘"],["coach","고루 코치"],["dday","D-day·마감"],["memo","메모장"],["home","처음 화면"]]],["study",[["study","공부 기록"],["quest","한 판 공부"],["csat","수능 대비"],["naesin","내신 대비"],["school","학교 생활"],["perfect","만점자 공부법"]]],["lab",[["lab","탐구 도구"],["research","탐구·논문"],["topics","주제 추천"],["record","세특 초안 도우미"]]],["dream",[["dream","꿈 찾기"],["roadmap","진로별 시작 가이드"],["strategy","정시·수시 전략"],["grades","내신 성적·수시"],["interview","면접 준비"]]],["recommend",[["recommend","도구 추천"],["browse","정보 목록"],["submit","정보 등록"]]],["look",[["look","꾸미기"],["myinfo","내 학년·과목"],["box","내 보관함"],["timeline","내 활동 기록"],["pricing","요금제·내 데이터"]]]];
+const TABS=['home','look','quest','project','lab','research','dream','coach','policy','school','grades','memo','perfect','today','pricing','recommend','topics','roadmap','strategy','study','interview','record','timeline','csat','naesin','box','dday','browse','myinfo','how','submit'];
+const TABNAME={home:'처음 화면',look:'꾸미기',quest:'한 판 공부',project:'내 탐구',lab:'탐구 도구',research:'논문 찾기',dream:'꿈 찾기',coach:'고루 코치',policy:'개인정보처리방침',school:'학교 생활',grades:'내신 성적·수시',memo:'메모장',perfect:'만점자 공부법',today:'오늘',pricing:'요금제',record:'세특 도우미',timeline:'내 활동 기록',roadmap:'진로 가이드',strategy:'입시 전략',study:'공부 기록',box:'내 보관함',dday:'D-day·마감',recommend:'도구 추천',topics:'주제 추천',interview:'면접 준비',csat:'수능 대비',browse:'정보 목록',myinfo:'내 학년·과목',how:'업데이트 구조',submit:'정보 등록'};
+const NAVG=[["today",[["today","오늘"],["coach","고루 코치"],["dday","D-day·마감"],["memo","메모장"],["home","처음 화면"]]],["study",[["study","공부 기록"],["quest","한 판 공부"],["csat","수능 대비"],["naesin","내신 대비"],["school","학교 생활"],["perfect","만점자 공부법"]]],["lab",[["project","내 탐구"],["topics","주제 추천"],["research","논문 찾기"],["lab","탐구 도구"],["record","세특 초안 도우미"],["interview","면접 준비"]]],["dream",[["dream","꿈 찾기"],["roadmap","진로별 시작 가이드"],["strategy","정시·수시 전략"],["grades","내신 성적·수시"]]],["recommend",[["recommend","도구 추천"],["browse","정보 목록"],["submit","정보 등록"]]],["look",[["look","꾸미기"],["myinfo","내 학년·과목"],["box","내 보관함"],["timeline","내 활동 기록"],["pricing","요금제·내 데이터"]]]];
 function drawNav(id){const g=NAVG.find(x=>x[1].some(y=>y[0]===id));document.querySelectorAll('[data-grp]').forEach(a=>{if(g&&a.dataset.grp===g[0])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const n=document.getElementById('subnav');n.hidden=!g;n.innerHTML=g?g[1].map(y=>`<a href="#${y[0]}"${y[0]===id?' aria-current="page"':''}>${y[1]}</a>`).join(''):'';const c=n.querySelector('[aria-current]');if(c)n.scrollLeft=Math.max(0,c.offsetLeft-60)}
-function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const def=(()=>{try{const s=JSON.parse(localStorage.getItem('goru-study-v1')||'{}'),d=JSON.parse(localStorage.getItem('goru-dday-v1')||'[]');return ((s.sess||[]).length||(s.plans||[]).length||(s.decks||[]).length||d.length)?'today':'home'}catch(_){return 'home'}})();const id=TABS.includes(h)?h:def;
+function showTab(){const h=(location.hash||'').slice(1).split('?')[0];const def=(()=>{try{const s=JSON.parse(localStorage.getItem('goru-study-v1')||'{}'),d=JSON.parse(localStorage.getItem('goru-dday-v1')||'[]');return ((s.sess||[]).length||(s.plans||[]).length||(s.decks||[]).length||(s.proj||[]).length||d.length)?'today':'home'}catch(_){return 'home'}})();const id=TABS.includes(h)?h:def;
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
   document.querySelectorAll('.tabs a,.drawer a').forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const ct=document.getElementById('curtab');if(ct)ct.textContent=TABNAME[id];const dr=document.getElementById('drawer');if(dr){dr.hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false')}
@@ -4063,8 +4080,8 @@ $('#hmc').addEventListener('click',()=>{const b=document.querySelector('#tab-stu
 /* ===== 학년별 시작 경로 ===== */
 (function(){const $=s=>document.querySelector(s);const K='goru-stage';const get=()=>{try{return localStorage.getItem(K)||''}catch(_){return ''}};
 const PATH={mid:['중학생',[['#dream','꿈 찾기 여정 시작','관심 알아보기 12문항부터'],['#dream','꿈 지도에서 관심 꿈 3개 고르기','직업 → 학과 → 고등학교 과목까지 이어 봐요'],['#study','공부 기록 켜기','스톱워치로 공부 습관 만들기'],['#coach','코치에게 한마디 듣기','매주 칭찬과 쓴소리'],['#recommend','AI 도구 고르기','숙제·발표에 맞는 도구 3~5개']]],
- h1:['고1',[['#dream','꿈 지도로 과목 고르기','고교학점제 과목 선택 전에 꼭 보기'],['#topics','탐구 주제 찾기','관심 꿈과 이어지는 주제'],['#school','학교 생활 정리','시간표·수업 기록·수행평가'],['#record','세특 도우미','수업 기록을 세특 문장으로'],['#grades','내신 성적 넣기','추이와 다음 시험 예상']]],
- h23:['고2·고3',[['#strategy','입시 전략 정하기','정시·수시 방향'],['#grades','내신 성적·수시 추천','전형과 학과 추천'],['#csat','수능 대비','실모·기출·실전 모드'],['#study','오답 노트·시험 계획','약점부터 채우기'],['#interview','면접 준비','학종 면접 연습']]]};
+ h1:['고1',[['#dream','꿈 지도로 과목 고르기','고교학점제 과목 선택 전에 꼭 보기'],['#topics','탐구 주제 찾기','관심 꿈과 이어지는 주제'],['#project','내 탐구 시작하기','예시 탐구를 먼저 구경해도 좋아요'],['#school','학교 생활 정리','시간표·수업 기록·수행평가'],['#record','세특 도우미','수업 기록을 세특 문장으로'],['#grades','내신 성적 넣기','추이와 다음 시험 예상']]],
+ h23:['고2·고3',[['#strategy','입시 전략 정하기','정시·수시 방향'],['#grades','내신 성적·수시 추천','전형과 학과 추천'],['#csat','수능 대비','실모·기출·실전 모드'],['#study','오답 노트·시험 계획','약점부터 채우기'],['#project','내 탐구 이어 가기','보고서에서 세특, 면접까지'],['#interview','면접 준비','학종 면접 연습']]]};
 function draw(){const st=get();document.querySelectorAll('.stagebox').forEach(box=>{if(!st){box.innerHTML=`<div class="stg"><b>처음 왔다면, 지금 학년을 골라 주세요</b> <span class="note">학년에 맞는 순서대로 안내해요</span><div class="tbtns"><button type="button" class="sbtn" data-stage="mid">중학생</button><button type="button" class="sbtn" data-stage="h1">고1 (예비 고1 포함)</button><button type="button" class="sbtn" data-stage="h23">고2·고3</button><button type="button" class="sbtn" data-stage="none">괜찮아요</button></div></div>`;return}
   if(st==='none'){box.innerHTML='';return}const P=PATH[st];box.innerHTML=`<div class="stg"><b>${P[0]} 추천 순서</b> <button type="button" class="linkbtn" data-stage="">학년 바꾸기</button><ol class="stgl">${P[1].map(x=>`<li><a href="${x[0]}">${esc(x[1])}</a> <small class="note">${esc(x[2])}</small></li>`).join('')}</ol></div>`})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(!b)return;try{b.dataset.stage?localStorage.setItem(K,b.dataset.stage):localStorage.removeItem(K)}catch(_){}draw()});
@@ -4074,8 +4091,7 @@ draw();addEventListener('hashchange',draw);
 
 /* ===== 탐구·논문: 논문 찾기 도우미 + 탐구 프로젝트 보드 ===== */
 (function(){const $=s=>document.querySelector(s);SD.proj=SD.proj||[];
-function rsShow(k){document.querySelectorAll('[data-rs]').forEach(b=>b.setAttribute('aria-selected',b.dataset.rs===k));document.querySelectorAll('.rspane').forEach(p=>p.hidden=p.id!=='rs-'+k)}
-document.querySelectorAll('[data-rs]').forEach(b=>b.addEventListener('click',()=>rsShow(b.dataset.rs)));window.GORU_RSSHOW=rsShow;
+const onPj=()=>location.hash.startsWith('#project');
 /* 검색어 만들기 */
 const STOP=/^(왜|비교|분석|탐구|따른|따라|바꾸면|달라질까|어떻게|무엇|뭐|어떤|정말|진짜|그리고|그런데|하는|되는|있는|없는|대한|관한|위한|통한|것|수|때|좀|더|가장|많이|있을까|될까|일까|할까|까|궁금|궁금해|궁금하다|알고|싶어|싶다|싶은|줄까|줄지|미칠까|미치는지|어떨까|있나|있을지|좋을까)$/;
 const EN={'아밀레이스':'amylase','활성':'activity','효율':'efficiency','저항':'resistance','발아':'germination','산화':'oxidation','용해도':'solubility','스마트폰':'smartphone','휴대폰':'smartphone','카페인':'caffeine','과의존':'overuse','우울':'depression','불안':'anxiety','비만':'obesity','시력':'vision','집중력':'attention','음악':'music','커피':'coffee','비타민':'vitamin','발효':'fermentation','산성도':'pH','염분':'salinity','인공지능':'artificial intelligence','영향':'effect','바다':'marine','해양':'marine','생물':'organism','식물':'plant','동물':'animal','온도':'temperature','농도':'concentration','속도':'rate','건강':'health','성장':'growth','물':'water','토양':'soil','빛':'light','소리':'sound','음식':'food','영양':'nutrition','운동':'exercise','머신러닝':'machine learning','기계학습':'machine learning','딥러닝':'deep learning','신약':'drug discovery','약물':'drug','효소':'enzyme','단백질':'protein','유전자':'gene','유전':'genetics','세포':'cell','암':'cancer','항생제':'antibiotic','내성':'resistance','미생물':'microorganism','세균':'bacteria','바이러스':'virus','백신':'vaccine','면역':'immunity','뇌':'brain','수면':'sleep','스트레스':'stress','청소년':'adolescent','학습':'learning','기억':'memory','기후':'climate','기후변화':'climate change','탄소':'carbon','온난화':'global warming','미세먼지':'particulate matter','플라스틱':'plastic','미세플라스틱':'microplastics','재활용':'recycling','배터리':'battery','이차전지':'secondary battery','반도체':'semiconductor','태양전지':'solar cell','수소':'hydrogen','에너지':'energy','로봇':'robot','자율주행':'autonomous driving','드론':'drone','데이터':'data','통계':'statistics','알고리즘':'algorithm','양자':'quantum','촉매':'catalyst','고분자':'polymer','나노':'nanomaterial','광합성':'photosynthesis','호흡':'respiration','용혈':'hemolysis','프로드러그':'prodrug','살리실산':'salicylic acid','흡착':'adsorption','경제':'economy','소비':'consumption','광고':'advertising','소셜미디어':'social media','SNS':'social media','게임':'video game','중독':'addiction','교육':'education','언어':'language','번역':'translation','윤리':'ethics','저출산':'low fertility','고령화':'population aging','도시':'urban','교통':'transportation'};
@@ -4129,9 +4145,46 @@ function fillRep(){const p=pj();if(!p||!window.GORU_LAB)return;const f=GORU_LAB.
 function pdf(){const p=pj();if(!p||!window.GORU_LAB)return false;GORU_LAB.print(LB().own('title')||p.title,[p.sub,new Date().toLocaleDateString('ko-KR')].filter(Boolean).join(' · '),parts(p).map(x=>x[1]===true?['결과 자료',true]:x));return true}
 const ctext=p=>compose(p).map(x=>`■ ${x[0]}\n${String(x[1]).trim()}`).join('\n\n');
 const missing=p=>[[0,'왜 궁금했는지','why'],[1,'탐구 질문','goal'],[3,'탐구 방법','how'],[4,'결과와 해석','ana']].filter(x=>!(p.nt[x[0]]||'').trim()&&!LB().own(x[2]));
-$('#pjf').addEventListener('submit',e=>{e.preventDefault();if(start({title:$('#pjt').value,sub:$('#pjsub').value})){$('#pjt').value='';$('#pjsub').value=''}});
-function drawBoard(){const L=SD.proj,has=new Set(L.map(p=>p.pk).filter(Boolean)),K=(typeof PICKS!=='undefined'?PICKS:[]).filter(k=>!has.has(k.id)).slice(0,4);
-  $('#pjboard').innerHTML=(K.length?`<p class="note" style="margin:12px 0 6px">골라 둔 주제로 바로 시작하기</p><div class="tbtns pjpk">${K.map(k=>`<button type="button" class="sbtn" data-pjpk="${esc(k.id)}">${esc(cut(tidy(k.q),38))}</button>`).join('')}</div>`:'')+(L.length?`<div class="pjl">${[...L].sort((a,b)=>(b.t||0)-(a.t||0)).map(p=>`<button type="button" class="pjcard${OPEN===p.id?' on':''}" data-pjopen="${p.id}" aria-pressed="${OPEN===p.id}"><b>${esc(p.title)}</b><small>${p.sub?esc(p.sub)+' · ':''}${ST[p.st][0]} 단계 · ${doneN(p)}/${N} 끝냄</small></button>`).join('')}</div>`:'');drawEditor();bar();today()}
+$('#pjf').addEventListener('submit',e=>{e.preventDefault();if(start({title:$('#pjt').value,sub:$('#pjsub').value})){$('#pjt').value='';$('#pjsub').value='';document.activeElement.blur();scrollTo(0,0)}});
+/* 지금 할 일 하나: 빈칸 → 확인 목록 → 다음 단계 순서로 고른다 */
+const TODO=['왜 궁금했는지','탐구 질문을 한 문장으로','자료에서 알게 된 점','무엇을 어떻게 했는지','결과와 그 이유, 한계','어려웠던 점과 해결한 방법','1분 설명'];
+const OWN=['why','goal','','how','ana','',''];
+const wrote=(p,i)=>!!((p.nt[i]||'').trim()||(OWN[i]&&LB().own(OWN[i])));
+function nextOf(p){const i=p.st,s=ST[i];if(!wrote(p,i))return {k:'note',t:TODO[i]+' 적기',b:'적으러 가기'};
+  const n=s[2].findIndex((_,k)=>!(p.ck[i]||[])[k]);if(n>=0)return {k:'ck',n,t:s[2][n],b:'했어요'};
+  return i<N-1?{k:'mv',t:`${ST[i+1][0]} 단계로 넘어가기`,b:'다음 단계로'}:{k:'end',t:'이 탐구를 끝까지 해냈어요. 더 궁금한 것으로 이어 가 봐요',b:'다음 탐구 적기'}}
+function nowBox(p){const x=nextOf(p),i=p.st,h=x.k==='ck'&&i===2&&x.n===0&&!(p.refs||[]).length?['paper','논문 찾으러 가기']:x.k==='ck'&&i===3&&!LB().tables().length&&!LB().recs().length?['exp','실험 도구 열기']:null;
+  return `<small>지금 할 일</small><b>${esc(x.t)}</b><div class="tbtns">${h?`<button type="button" class="go" data-pjgo="${h[0]}">${h[1]}</button>`:''}<button type="button" class="${h?'sbtn':'go'}" data-pjnow="${x.k}"${x.k==='ck'?` data-n="${x.n}"`:''}>${x.b}</button></div>`}
+let EMP=null;
+function drawBoard(){const L=SD.proj,has=new Set(L.map(p=>p.pk).filter(Boolean)),K=(typeof PICKS!=='undefined'?PICKS:[]).filter(k=>!has.has(k.id)).slice(0,4),em=!L.length,o=pj();
+  if(EMP!==em){$('#pjnew').open=em;EMP=em}$('#pjnew').classList.toggle('solo',em);
+  $('#pjpk').innerHTML=(K.length?`<p class="note" style="margin:12px 0 6px">골라 둔 주제로 바로 시작하기</p><div class="tbtns pjpk">${K.map(k=>`<button type="button" class="sbtn" data-pjpk="${esc(k.id)}">${esc(cut(tidy(k.q),38))}</button>`).join('')}</div>`:'')+`<p class="note" style="margin:10px 0 0">아직 주제가 없나요? <a href="#topics">과목과 진로로 주제 찾기</a></p>`;
+  const R=[...L].filter(p=>p!==o).sort((a,b)=>(b.t||0)-(a.t||0));
+  $('#pjboard').innerHTML=R.length?`<h3>${o?'다른 탐구':'이어서 할 탐구를 골라요'}</h3><div class="pjl">${R.map(p=>`<button type="button" class="pjcard" data-pjopen="${p.id}"><b>${esc(p.title)}</b><small>${p.sub?esc(p.sub)+' · ':''}${ST[p.st][0]} 단계 · ${doneN(p)}/${N} 끝냄</small></button>`).join('')}</div>`:'';
+  $('#pjexc').innerHTML=em?`<button type="button" class="pjexb" data-exgo="0"><small>처음이라면</small><b>예시 탐구 구경하기</b><span>"${EX.title}" 탐구가 주제에서 면접까지 어떻게 이어지는지 2분이면 볼 수 있어요.</span></button>`:`<p class="note" style="margin-top:18px"><button type="button" class="linkbtn" data-exgo="0">예시 탐구 다시 보기</button></p>`;
+  drawEditor();bar();today()}
+/* 예시 탐구: 보기만 하는 화면이라 기록에 저장하지 않는다. 숫자는 지어낸 예시임을 화면에 밝힌다 */
+const EX={title:'음악을 들으면 단어가 더 잘 외워질까?',n:[
+ '시험 기간에 친구들이 노래를 들으며 영어 단어를 외웠다. 나는 가사가 들리면 집중이 안 되는데, 정말 차이가 있는지 숫자로 확인해 보고 싶었다.',
+ '공부할 때 듣는 소리(조용함, 가사 없는 음악, 가사 있는 음악)에 따라 10분 뒤 기억하는 단어 수는 어떻게 달라질까?',
+ '가사는 말소리라서 단어를 외울 때 쓰는 머릿속 공간을 같이 쓴다는 설명을 찾았다. 반대로 익숙한 음악은 영향이 작다는 자료도 있어서 둘 다 적어 두었다.',
+ '같은 반 친구 12명에게 설명하고 동의를 받았다. 난이도가 비슷한 단어 20개를 5분 동안 외우고 10분 뒤에 시험을 봤다. 세 조건을 모두 했고, 익숙해지는 효과를 줄이려고 조건 순서를 사람마다 바꿨다. 이름은 적지 않고 번호로만 기록했다.',
+ '가사 있는 음악에서 평균이 가장 낮았다. 가사 없는 음악과 조용한 조건은 차이가 작아서 우연일 수도 있다. 12명뿐이고 평소 음악을 듣는 습관을 따로 조사하지 않은 것이 한계다.',
+ '처음에는 모두 같은 순서로 하려다가, 뒤로 갈수록 시험에 익숙해질 수 있다는 걸 깨닫고 순서를 바꿔 다시 계획했다.',
+ '저는 음악이 암기에 도움이 되는지 궁금해서 친구 12명과 세 조건을 비교했습니다. 가사가 있는 음악에서 기억한 단어가 가장 적었고, 사람 수가 적었다는 한계도 확인했습니다.']};
+const EXT=[['조용함',13],['가사 없는 음악',12.5],['가사 있는 음악',10.5]];
+let EXI=null;
+function exX(i){const g=`<table class="lbt"><tbody><tr><th>조건</th><th>평균 (20개 중)</th></tr>${EXT.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}개</td></tr>`).join('')}</tbody></table>`,bars=`<div class="exb" role="img" aria-label="조건별 평균 막대그래프">${EXT.map(x=>`<div><span>${x[0]}</span><i style="width:${x[1]/20*100}%"></i><em>${x[1]}</em></div>`).join('')}</div>`;
+  return [ '<p class="note">내 생활에서 나온 궁금증이면 충분해요. 거창하지 않아도 돼요.</p>','<p class="note">바꿀 것은 "소리", 잴 것은 "기억한 단어 수"예요. 둘 다 분명해야 실험할 수 있어요.</p>',
+  '<p class="note">진짜 탐구에서는 논문 찾기에서 만든 참고문헌이 여기에 목록으로 쌓여요. 내 생각과 다른 자료도 하나 찾아 두면 좋아요.</p>',
+  `<h4>이 단계에서 만든 표와 그래프</h4><p class="note">보여 주려고 지어낸 숫자예요. 실제 실험 결과가 아니에요.</p>${g}${bars}`,
+  `<h4>보고서에 저절로 채워진 부분</h4><div class="pjrep">${[['탐구 동기',0],['탐구 질문',1],['자료에서 알게 된 점',2],['탐구 방법',3]].map(x=>`<b>${x[0]}</b><p>${EX.n[x[1]]}</p>`).join('')}<b>결과 자료</b><p>${EXT.map(x=>x[0]+' '+x[1]+'개').join(', ')}</p></div><p class="note">앞에서 적은 글이 그대로 모여요. 여기서는 결과의 이유와 한계만 쓰면 돼요.</p>`,
+  '<p class="note">세특은 선생님이 쓰시는 거예요. 고루는 적어 둔 내용을 모아 선생님께 드릴 활동 요약을 만들어 줘요.</p>',
+  `<h4>기록에서 나온 예상 질문</h4><ol class="pjq"><li><b>왜 조건 순서를 사람마다 바꿨나요?</b><span>실험·조사 단계에 적은 내용으로 답할 수 있어요.</span></li><li><b>다시 한다면 무엇을 바꾸고 싶나요?</b><span>보고서 단계에 적은 한계가 답이 돼요.</span></li></ol>`][i]}
+function exOpen(i){EXI=i;const v=$('#pjexv');v.hidden=i===null;$('#pjmain').hidden=i!==null;if(i===null){v.innerHTML='';return}
+  v.innerHTML=`<div class="pjed"><p class="exbd"><b>예시</b> 구경만 하는 화면이에요. 내 기록에 저장되지 않아요. <button type="button" class="linkbtn" data-exgo="x">닫기</button></p><h3>${EX.title}</h3><ol class="pjsteps">${ST.map((x,k)=>`<li class="${k<i?'ok':''}"><button type="button" data-exgo="${k}" ${k===i?'aria-current="step"':''} aria-label="${k+1}단계 ${x[0]}"><i aria-hidden="true">${k<i?'✓':k+1}</i>${x[0]}</button></li>`).join('')}</ol><p class="pjwhat">${ST[i][1]}</p><h4>${ST[i][3]}</h4><p class="exn">${EX.n[i]}</p>${exX(i)}<div class="tbtns">${i>0?`<button type="button" class="sbtn" data-exgo="${i-1}">← 이전 단계</button>`:''}${i<N-1?`<button type="button" class="go" data-exgo="${i+1}">다음: ${ST[i+1][0]} →</button>`:'<button type="button" class="go" data-exgo="s">내 탐구 시작하기</button>'}</div></div>`;
+  const L=v.querySelector('.pjsteps'),c=v.querySelector('[aria-current]');if(L&&c)L.scrollLeft=c.parentElement.offsetLeft-L.offsetLeft-(L.clientWidth-c.offsetWidth)/2}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exgo]');if(!b)return;const k=b.dataset.exgo;if(k==='x'||k==='s'){exOpen(null);if(location.hash!=='#project')history.replaceState(null,'','#project');drawBoard();if(k==='s'){$('#pjnew').open=true;$('#pjnew').scrollIntoView({block:'center'});$('#pjt').focus({preventScroll:true})}else scrollTo(0,0);return}exOpen(+k);$('#pjexv').scrollIntoView({block:'start'})});
 const tidy=q=>String(q||'').replace(/\*\*/g,'').replace(/\s*\([^)]*개념으로 풀어보기\)$/,'');
 function ext(p,i){
   if(i===0)return `<p><a class="sbtn" href="#topics">다른 주제 둘러보기</a></p>`;
@@ -4141,23 +4194,23 @@ function ext(p,i){
   if(i===5)return `<div class="tbtns"><button type="button" class="go" data-pjgo="record" style="padding:0 16px">적은 내용으로 세특 초안 만들기</button></div>${p.dr?`<h4>이 탐구로 저장한 초안</h4><div class="pjrep"><p>${esc(p.dr)}</p></div>`:'<p class="note">세특 도우미에 지금까지 적은 내용이 채워져요. 초안을 저장하면 여기에도 남아요.</p>'}`;
   if(i===6){const Q=[['이 탐구를 왜 시작했나요?',0],['탐구 질문을 한 문장으로 말해 볼까요?',1],[(p.refs||[]).length?`참고한 자료 ${p.refs.length}개 중 가장 도움이 된 건 무엇인가요?`:'어떤 자료를 참고했나요?',2],['조건을 어떻게 맞췄고, 몇 번 반복했나요?',3],['결과에서 예상과 달랐던 점은 무엇인가요?',4],['가장 어려웠던 순간과 해결한 방법은요?',5]];return `<h4>내 기록에서 나온 예상 질문</h4><ol class="pjq">${Q.map(q=>`<li><b>${esc(q[0])}</b>${(p.nt[q[1]]||'').trim()?`<span>내가 적은 것: ${esc(cut(p.nt[q[1]],150))}</span>`:`<span>아직 적은 게 없어요. <button type="button" class="linkbtn" data-pjst="${q[1]}">${ST[q[1]][0]} 단계에서 적기</button></span>`}</li>`).join('')}</ol><div class="tbtns"><button type="button" class="sbtn" data-pjgo="interview">면접 준비에서 질문 더 만들기</button></div><h4>다음 탐구로 이어 가기</h4><form id="pjnf" class="pjadd"><input id="pjnx" maxlength="120" value="${esc(p.nx||'')}" placeholder="더 알아보고 싶은 것 한 줄" aria-label="더 알아보고 싶은 것"><button class="sbtn">새 탐구로 시작</button></form>`}
   return ''}
-function drawEditor(){const p=pj(),E=$('#pjedit');if(!p){E.innerHTML=SD.proj.length?'<p class="note">위에서 탐구를 눌러 열어요.</p>':'<p class="empty2">궁금한 것 하나로 시작해 보세요. 여기서 적고 담은 내용이 보고서, 세특, 면접까지 이어져요.</p>';return}
+function drawEditor(){const p=pj(),E=$('#pjedit');if(!p){E.innerHTML='';return}
   const i=p.st,s=ST[i],ck=p.ck[i]||[];
   E.innerHTML=`<div class="pjed"><h3>${esc(p.title)}</h3><ol class="pjsteps">${ST.map((x,k)=>`<li class="${okN(p,k)?'ok':''}"><button type="button" data-pjst="${k}" ${k===i?'aria-current="step"':''} aria-label="${k+1}단계 ${x[0]}${okN(p,k)?', 끝냄':''}"><i aria-hidden="true">${okN(p,k)?'✓':k+1}</i>${x[0]}</button></li>`).join('')}</ol>
-   <p class="pjwhat">${esc(s[1])}</p>
+   <div class="pjnow" id="pjnow" aria-live="polite">${nowBox(p)}</div>
    <label class="pjnl">${esc(s[3])}<textarea id="pjnote" rows="${i===1?2:4}" maxlength="2000" placeholder="${esc(s[4])}">${esc(p.nt[i]||'')}</textarea></label>${ext(p,i)}
    <h4>넘어가기 전에 확인</h4><div class="shck">${s[2].map((c,k)=>`<label><input type="checkbox" data-pjck="${k}" ${ck[k]?'checked':''}> ${esc(c)}</label>`).join('')}</div>
    <div class="tbtns">${i>0?'<button type="button" class="sbtn" data-pjmv="-1">← 이전 단계</button>':''}${i<N-1?`<button type="button" class="go" data-pjmv="1" style="padding:0 16px">다음: ${ST[i+1][0]} →</button>`:''}<button type="button" class="rm" data-pjdel>이 탐구 지우기</button></div></div>`;const L=E.querySelector('.pjsteps'),c=E.querySelector('[aria-current]');if(L&&c)L.scrollLeft=c.parentElement.offsetLeft-L.offsetLeft-(L.clientWidth-c.offsetWidth)/2}
 /* 다른 화면으로 갈 때 내용을 채운다. 사용자가 직접 쓴 칸은 건드리지 않는다 */
 function fill(id,v){const el=document.getElementById(id);if(!el||!v)return;if(!el.value.trim()||el.dataset.pjv===el.value){el.value=String(v).slice(0,el.maxLength>0?el.maxLength:20000);el.dataset.pjv=el.value;el.dispatchEvent(new Event('input',{bubbles:true}))}}
 function go(k){const p=pj();if(!p)return;const to=(h,f)=>{if(location.hash!==h)location.hash=h;setTimeout(()=>{f&&f();bar()},90)};
-  if(k==='paper'||k==='cite'){to('#research',()=>{rsShow('paper');if(k==='paper'){$('#kwq').value=p.title;$('#kwf').requestSubmit();$('#kwf').scrollIntoView({block:'center'})}else{$('#citf').scrollIntoView({block:'center'});$('#ciau').focus({preventScroll:true})}});return}
+  if(k==='paper'||k==='cite'){to('#research',()=>{if(k==='paper'){$('#kwq').value=p.title;$('#kwf').requestSubmit();$('#kwf').scrollIntoView({block:'center'})}else{$('#citf').scrollIntoView({block:'center'});$('#ciau').focus({preventScroll:true})}});return}
   if(k==='stat'||k==='exp'||k==='doc'||k==='rep'){to('#lab',()=>{GORU_LABSHOW(k==='rep'?'doc':k);if(k==='rep')$('#lbrep').scrollIntoView({block:'start'})});return}
   if(k==='record'){to('#record',()=>{fill('rcsub',p.sub);fill('rctopic',p.title);fill('rcwhy',[val(p,'why',0),p.nt[1]&&'탐구 질문: '+p.nt[1]].filter(Boolean).join('\n'));fill('rcdo',[p.nt[2],val(p,'how',3)].filter(Boolean).join('\n'));fill('rcres',[LB().own('res'),val(p,'ana',4)].filter(Boolean).join('\n'));fill('rcfix',p.nt[5]);fill('rcnext',p.nx)});return}
   if(k==='interview')to('#interview',()=>fill('ivdoc',ctext(p)))}
 /* 다른 화면 위쪽에 뜨는 '지금 하는 탐구' 줄 */
 const WH={topics:1,research:1,lab:1,record:1,interview:1};
-const KP='goru-lab-keep';function bar(msg){let b=$('#pjbar');const h=(location.hash||'').slice(1).split('?')[0],p=pj(),proj=h==='research'&&!$('#rs-proj').hidden,lab=h==='lab'&&SD.proj.length>0;if((!p&&!lab)||!WH[h]||proj){if(b)b.remove();return}
+const KP='goru-lab-keep';function bar(msg){let b=$('#pjbar');const h=(location.hash||'').slice(1).split('?')[0],p=pj(),lab=h==='lab'&&SD.proj.length>0;if((!p&&!lab)||!WH[h]){if(b)b.remove();return}
   const w=$('#tab-'+h+' .wrap');if(!b){b=document.createElement('div');b.id='pjbar'}if(b.parentElement!==w)w.prepend(b);
   if(lab){let keep='';try{keep=localStorage.getItem(KP)||''}catch(_){}const f=p&&!keep.includes(p.id)?LB().free():null,what=f?[f.t&&`표 ${f.t}개`,f.r&&`관찰 기록 ${f.r}줄`,f.p&&'보고서',f.q&&'설문지',f.s&&`사진 ${f.s}장`].filter(Boolean).join(', '):'';
     b.innerHTML=`<label class="pjbt"><small>기록하는 곳</small><select id="pjws"><option value="">탐구를 정하지 않음</option>${[...SD.proj].sort((a,c)=>(c.t||0)-(a.t||0)).map(x=>`<option value="${x.id}"${p&&x.id===p.id?' selected':''}>${esc(cut(x.title,60))}</option>`).join('')}</select></label>${p?'<button type="button" class="sbtn" data-pjback>탐구로 가기</button>':''}${f?`<div class="pjmv"><span>탐구를 정하지 않고 쓴 내용이 있어요 (${what}). 이 탐구로 옮길까요?</span><button type="button" class="go" data-pjtake>옮기기</button><button type="button" class="sbtn" data-pjkeep>그대로 두기</button></div>`:''}<span class="pjbm" aria-live="polite">${esc(msg||'')}</span>`;return}
@@ -4166,10 +4219,10 @@ const KP='goru-lab-keep';function bar(msg){let b=$('#pjbar');const h=(location.h
 function put(k){const p=pj();if(!p)return;let m='';
   if(k==='ref'){const c=$('#citout [data-kwcopy]');if(!c){m="아래 '참고문헌 만들기'를 먼저 채우고 만들어 주세요.";$('#citf').scrollIntoView({behavior:'smooth',block:'center'})}else{const t=c.dataset.kwcopy;p.refs=p.refs||[];if(p.refs.some(x=>x.t===t))m='이미 담은 자료예요.';else if(p.refs.length>=30)m='자료는 30개까지 담을 수 있어요.';else{p.refs.push({t:t.slice(0,400)});touch(p);m=`담았어요. 자료 ${p.refs.length}개`}}}
   bar(m);drawBoard();bar(m)}
-function today(){const c=document.getElementById('td-proj');if(!c)return;const p=pj()||[...SD.proj].sort((a,b)=>(b.t||0)-(a.t||0))[0];if(!p){c.innerHTML='<h3>탐구</h3><p class="note">아직 시작한 탐구가 없어요. <a href="#topics">주제 찾기</a></p>';return}const n=ST[p.st][2].findIndex((_,k)=>!(p.ck[p.st]||[])[k]);c.innerHTML=`<h3>탐구</h3><p><b>${esc(cut(p.title,46))}</b></p><p class="note">${ST[p.st][0]} 단계${n<0?', 다음 단계로 넘어갈 수 있어요':': '+esc(ST[p.st][2][n])}</p><button type="button" class="linkbtn" data-pjhome="${p.id}">이어서 하기</button>`}
-const back=()=>{if(location.hash!=='#research')location.hash='#research';setTimeout(()=>{rsShow('proj');drawBoard();$('#pjedit').scrollIntoView({block:'start'})},60)};
+function today(){const c=document.getElementById('td-proj');if(!c)return;const p=pj()||[...SD.proj].sort((a,b)=>(b.t||0)-(a.t||0))[0];if(!p){c.innerHTML='<h3>탐구</h3><p class="note">아직 시작한 탐구가 없어요.</p><a href="#project">탐구 시작하기</a> · <a href="#project?ex">예시 구경하기</a>';return}c.innerHTML=`<h3>탐구</h3><p><b>${esc(cut(p.title,46))}</b></p><p class="note">${ST[p.st][0]} 단계 · 지금 할 일: ${esc(nextOf(p).t)}</p><button type="button" class="linkbtn" data-pjhome="${p.id}">이어서 하기</button>`}
+const back=()=>{if(location.hash!=='#project')location.hash='#project';setTimeout(()=>{exOpen(null);drawBoard();$('#pjedit').scrollIntoView({block:'start'})},60)};
 document.addEventListener('click',async e=>{const q=a=>e.target.closest('['+a+']');let x;
-  if(x=q('data-rs')||q('data-lb')){setTimeout(()=>{if(!$('#rs-proj').hidden&&location.hash.startsWith('#research'))drawBoard();bar()},0);return}
+  if(q('data-lb')){setTimeout(()=>bar(),0);return}
   if(x=q('data-pjpk')){const k=PICKS.find(y=>y.id===x.dataset.pjpk);if(k)start({title:tidy(k.q),sub:k.s,pk:k.id});return}
   if(x=e.target.closest('.pstart')){const k=PICKS.find(y=>y.id===x.dataset.id);if(k){start({title:tidy(k.q),sub:k.s,pk:k.id});back()}return}
   if(x=q('data-pjopen')){use(x.dataset.pjopen);drawBoard();return}
@@ -4178,6 +4231,9 @@ document.addEventListener('click',async e=>{const q=a=>e.target.closest('['+a+']
   if(x=q('data-pjin')){put(x.dataset.pjin);return}
   const p=pj();if(!p)return;
   if(x=q('data-pjst')){p.st=+x.dataset.pjst;touch(p);drawBoard();if($('#pjedit').getBoundingClientRect().top<80)$('#pjedit').scrollIntoView({block:'start'});return}
+  if(x=q('data-pjnow')){const k=x.dataset.pjnow;if(k==='note'||k==='end'){const t=$(k==='end'?'#pjnx':'#pjnote');t.scrollIntoView({block:'center'});t.focus({preventScroll:true});return}
+    if(k==='ck'){const c=p.ck[p.st]=p.ck[p.st]||[];c[+x.dataset.n]=true;for(let q=0;q<3;q++)c[q]=!!c[q];touch(p);drawBoard();const b=$('#pjnow [data-pjnow]');b&&b.focus({preventScroll:true});return}
+    p.st=Math.min(N-1,p.st+1);touch(p);drawBoard();$('#pjedit').scrollIntoView({block:'start'});return}
   if(x=q('data-pjmv')){p.st=Math.max(0,Math.min(N-1,p.st+ +x.dataset.pjmv));touch(p);drawBoard();$('#pjedit').scrollIntoView({block:'start'});return}
   if(x=q('data-pjgo')){go(x.dataset.pjgo);return}
   if(x=q('data-pjrx')){p.refs.splice(+x.dataset.pjrx,1);touch(p);drawEditor();return}
@@ -4190,12 +4246,12 @@ document.addEventListener('click',async e=>{const q=a=>e.target.closest('['+a+']
   if(x=q('data-pjdel')){if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='표, 보고서, 사진도 같이 지워져요. 지울까요?';return}SD.proj=SD.proj.filter(y=>y.id!==p.id);gone(p.id);use(null);window.GORU_LAB&&GORU_LAB.del(p.id);sdSave();drawBoard()}});
 document.addEventListener('submit',e=>{const p=pj();if(e.target.id==='pjrf'){e.preventDefault();const t=$('#pjrt').value.trim();if(p&&t&&(p.refs||[]).length<30){(p.refs=p.refs||[]).push({t});touch(p);drawEditor();$('#pjrt').focus()}}if(e.target.id==='pjnf'){e.preventDefault();const t=$('#pjnx').value.trim();if(p&&t){p.nx=t;touch(p);start({title:t,sub:p.sub,why:`이전 탐구 '${p.title}'에서 이어진 궁금증이다.`})}}});
 document.addEventListener('change',e=>{if(e.target.id==='pjws'){use(e.target.value||null);drawBoard();if(!$('#lb-doc').hidden)fillRep();bar();const n=$('#pjws');n&&n.focus();return}const p=pj();if(!p)return;const c=e.target.closest('[data-pjck]');if(c){(p.ck[p.st]=p.ck[p.st]||[])[+c.dataset.pjck]=c.checked;for(let k=0;k<3;k++)p.ck[p.st][k]=!!p.ck[p.st][k];touch(p);const k=c.dataset.pjck;drawBoard();const n=document.querySelector(`[data-pjck="${k}"]`);n&&n.focus()}if(e.target.id==='pjnx'){p.nx=e.target.value.trim();touch(p)}});
-document.addEventListener('input',e=>{if(e.target.id==='pjnote'){const p=pj();if(p){p.nt[p.st]=e.target.value.slice(0,2000);p.t=Date.now();clearTimeout(drawBoard.s);drawBoard.s=setTimeout(()=>{sdSave();today()},500)}}});
+document.addEventListener('input',e=>{if(e.target.id==='pjnote'){const p=pj();if(p){p.nt[p.st]=e.target.value.slice(0,2000);p.t=Date.now();clearTimeout(drawBoard.s);drawBoard.s=setTimeout(()=>{sdSave();today();const b=$('#pjnow');if(b&&pj()===p)b.innerHTML=nowBox(p)},500)}}});
 addEventListener('pagehide',()=>{if(drawBoard.s){clearTimeout(drawBoard.s);try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}}});
 $('#rcsave').addEventListener('click',()=>{const p=pj();if(!p||$('#rctopic').value.trim()!==p.title.slice(0,120)||!DRAFTS[0])return;p.dr=DRAFTS[0].text.slice(0,3000);touch(p);bar('초안을 이 탐구에도 남겼어요.')});
-addEventListener('hashchange',()=>setTimeout(()=>{if(location.hash.startsWith('#research')&&!$('#rs-proj').hidden)drawBoard();if(location.hash==='#today')today();bar()},0));
+addEventListener('hashchange',()=>setTimeout(()=>{if(onPj()){exOpen(location.hash.includes('?ex')?0:null);drawBoard()}if(location.hash==='#today')today();bar()},0));
 window.GORU_PJ={start,back,fill:fillRep,pdf};window.addEventListener('goru-shots',()=>bar());window.addEventListener('goru-lab-synced',()=>{if(document.activeElement&&document.activeElement.id==='pjnote')return;wsOn();drawBoard()});addEventListener('hashchange',()=>setTimeout(()=>{if(location.hash==='#lab'&&!$('#lb-doc').hidden)fillRep()},0));
-setTimeout(()=>{wsOn();drawBoard()},0);window.addEventListener('goru-sd-synced',()=>{SD.proj=SD.proj||[];wsOn();if(document.activeElement&&document.activeElement.id==='pjnote')return;drawBoard()});
+setTimeout(()=>{wsOn();if(onPj()&&location.hash.includes('?ex'))exOpen(0);drawBoard()},0);window.addEventListener('goru-sd-synced',()=>{SD.proj=SD.proj||[];wsOn();if(document.activeElement&&document.activeElement.id==='pjnote')return;drawBoard()});
 })();
 
 
@@ -4262,7 +4318,7 @@ function copy(t,msgEl){(navigator.clipboard?navigator.clipboard.writeText(t):Pro
 /* 탭 전환 */
 function lbShow(k){document.querySelectorAll('[data-lb]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lb===k)));document.querySelectorAll('.lbpane').forEach(p=>p.hidden=p.id!=='lb-'+k);if(k==='stat')calc(true);if(k==='doc')window.GORU_PJ&&GORU_PJ.fill()}
 document.querySelectorAll('[data-lb]').forEach(b=>b.addEventListener('click',()=>lbShow(b.dataset.lb)));window.GORU_LABSHOW=lbShow;
-document.addEventListener('click',e=>{const a=e.target.closest('[data-rsgo]');if(a)setTimeout(()=>{const b=document.querySelector('[data-rs="'+a.dataset.rsgo+'"]');b&&b.click()},60)});
+
 
 /* 실험 타이머 (여러 개) */
 const TM=[];let tmTick=null;
@@ -4556,7 +4612,7 @@ $('#lbrepcopy').addEventListener('click',()=>{const s=REP.map(([k,l])=>`■ ${l}
 const LINKS=[['실험·측정',[['phyphox','폰 센서(가속도·소리·빛·자기장)로 측정하고 그래프·CSV로 받는 무료 앱','https://phyphox.org/'],['PhET 시뮬레이션','콜로라도대학교 무료 물리·화학·생명 가상 실험','https://phet.colorado.edu/ko/'],['Tinkercad','회로·아두이노·3D 설계를 웹에서 시뮬레이션','https://www.tinkercad.com/'],['아두이노','센서로 직접 측정 장치를 만들 때','https://www.arduino.cc/']]],
  ['통계·그래프',[['구글 시트','무료 표 계산, 친구와 같이 편집','https://sheets.google.com/'],['엑셀 웹','마이크로소프트 계정으로 무료로 쓰는 웹 엑셀','https://www.office.com/launch/excel'],['Desmos','함수·데이터 그래프, 회귀선','https://www.desmos.com/calculator?lang=ko'],['GeoGebra','그래프·통계·기하 계산기','https://www.geogebra.org/calculator'],['jamovi','엑셀보다 깊은 통계(분산분석 등)를 무료로','https://www.jamovi.org/']]],
  ['설문·문서',[['구글 설문지','응답을 시트로 자동 정리','https://docs.google.com/forms/'],['네이버 폼','한국어 설문, 모바일 응답 편함','https://form.naver.com/'],['구글 문서','보고서 공동 작성','https://docs.google.com/'],['Canva','포스터·발표 자료 디자인','https://www.canva.com/ko_kr/']]],
- ['자료 찾기',[['국가통계포털 KOSIS','공식 통계 자료','https://kosis.kr/'],['공공데이터포털','정부가 공개한 데이터 파일','https://www.data.go.kr/'],['탐구·논문 탭','논문 검색어 만들기와 탐구 프로젝트 관리','#research']]]];
+ ['자료 찾기',[['국가통계포털 KOSIS','공식 통계 자료','https://kosis.kr/'],['공공데이터포털','정부가 공개한 데이터 파일','https://www.data.go.kr/'],['논문 찾기','논문 검색어와 참고문헌 만들기','#research'],['내 탐구','주제부터 면접까지 이어 가기','#project']]]];
 $('#lblinks').innerHTML=LINKS.map(([g,a])=>`<div class="gbox"><h3>${g}</h3><ul class="lkl">${a.map(([n,d,u])=>`<li><a href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}><b>${n}</b>${u[0]==='#'?'':' ↗'}</a> · ${d}</li>`).join('')}</ul></div>`).join('')+'<p class="note">외부 사이트는 고루와 관계없는 곳이에요. 가입할 때는 약관과 나이 조건을 확인해요.</p>';
 })();
 
@@ -5843,7 +5899,7 @@ $('#pickf').addEventListener('submit',e=>{e.preventDefault();const k=$('#pickwha
 })();
 
 /* ===== 빠른 찾기 (Ctrl+K) ===== */
-(function(){const F=[['처음 화면','#home','홈 시작 막막 처음 안내'],['고루 라디오','#study','음악 노래 로파이 클래식 모차르트 플레이리스트 집중 피아노','sw'],['오늘','#today','할 일 오늘 요약'],['한 판 공부','#quest','게임 리매치 빙고 지도 별 기록 대결'],['꾸미기','#look','테마 디자인 시계 배경 색 글꼴 무늬 사진'],['꿈 찾기','#dream','꿈 진로 직업 학과 과목 선택 관심 검사'],['탐구·논문','#research','논문 검색어 초록 참고문헌 탐구 프로젝트 보고서'],['탐구 도구','#lab','실험 타이머 카메라 사진 관찰 기록 통계 평균 표준편차 그래프 t검정 엑셀 설문지 보고서'],['고루 코치','#coach','코치 칭찬 쓴소리 위로 마음 쉼표 기분 타임라인 목표'],['도구 추천','#recommend','AI 앱 사이트 추천 채팅'],['AI 도구 고르기','#recommend','무슨 도구 써야 고르기','pickbox'],['주제 추천','#topics','탐구 주제 세특'],['진로 가이드','#roadmap','진로 꿈 로드맵'],['입시 전략','#strategy','정시 수시'],['공부 기록 · 스톱워치','#study','스톱워치 타이머 음악','sw'],['오답 노트','#study','오답 틀린 문제 복습','wrong'],['시험 계획','#study','시험 계획 범위','plan'],['암기 카드','#study','암기 단어 카드','deck'],['하루 계획','#study','시간 계획 실제','day'],['인강','#study','인강 강좌 진도','lec'],['친구','#study','친구 그룹 같이 공부','friend'],['모의고사 성적','#study','모의고사 등급','mock'],['수능 대비','#csat','실모 기출 문제지 실전 모드'],['내신 대비','#naesin','내신 시험지 분석'],['내 보관함','#box','저장 백업 개인정보'],['학교 생활','#school','시간표 수업 기록 수행평가 급식 학사일정'],['내신 성적·수시 추천','#grades','성적 예측 수시 전형 학과'],['메모장','#memo','메모'],['수능 만점자 공부법','#perfect','만점자 공부법'],['면접 준비','#interview','면접'],['세특 도우미','#record','세특 생기부'],['D-day','#dday','디데이 일정'],['개인정보처리방침','#policy','개인정보 약관 14세']];
+(function(){const F=[['처음 화면','#home','홈 시작 막막 처음 안내'],['고루 라디오','#study','음악 노래 로파이 클래식 모차르트 플레이리스트 집중 피아노','sw'],['오늘','#today','할 일 오늘 요약'],['한 판 공부','#quest','게임 리매치 빙고 지도 별 기록 대결'],['꾸미기','#look','테마 디자인 시계 배경 색 글꼴 무늬 사진'],['꿈 찾기','#dream','꿈 진로 직업 학과 과목 선택 관심 검사'],['내 탐구','#project','탐구 프로젝트 보고서 세특 면접 시작 이어서'],['예시 탐구','#project?ex','예시 샘플 구경 보고서 처음'],['논문 찾기','#research','논문 검색어 초록 참고문헌 탐구'],['탐구 도구','#lab','실험 타이머 카메라 사진 관찰 기록 통계 평균 표준편차 그래프 t검정 엑셀 설문지 보고서'],['고루 코치','#coach','코치 칭찬 쓴소리 위로 마음 쉼표 기분 타임라인 목표'],['도구 추천','#recommend','AI 앱 사이트 추천 채팅'],['AI 도구 고르기','#recommend','무슨 도구 써야 고르기','pickbox'],['주제 추천','#topics','탐구 주제 세특'],['진로 가이드','#roadmap','진로 꿈 로드맵'],['입시 전략','#strategy','정시 수시'],['공부 기록 · 스톱워치','#study','스톱워치 타이머 음악','sw'],['오답 노트','#study','오답 틀린 문제 복습','wrong'],['시험 계획','#study','시험 계획 범위','plan'],['암기 카드','#study','암기 단어 카드','deck'],['하루 계획','#study','시간 계획 실제','day'],['인강','#study','인강 강좌 진도','lec'],['친구','#study','친구 그룹 같이 공부','friend'],['모의고사 성적','#study','모의고사 등급','mock'],['수능 대비','#csat','실모 기출 문제지 실전 모드'],['내신 대비','#naesin','내신 시험지 분석'],['내 보관함','#box','저장 백업 개인정보'],['학교 생활','#school','시간표 수업 기록 수행평가 급식 학사일정'],['내신 성적·수시 추천','#grades','성적 예측 수시 전형 학과'],['메모장','#memo','메모'],['수능 만점자 공부법','#perfect','만점자 공부법'],['면접 준비','#interview','면접'],['세특 도우미','#record','세특 생기부'],['D-day','#dday','디데이 일정'],['개인정보처리방침','#policy','개인정보 약관 14세']];
 const ov=document.createElement('div');ov.id='qfind';ov.className='qfind';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','빠른 찾기');
 ov.innerHTML=`<div class="qfbox"><input id="qfin" placeholder="어디로 갈까요? 예: 오답, 급식, 논문" autocomplete="off" aria-label="찾을 기능" role="combobox" aria-controls="qfl" aria-expanded="true"><ul id="qfl" role="listbox"></ul><p class="note">↑↓로 고르고 Enter · Esc로 닫기</p></div>`;document.body.appendChild(ov);
 let sel=0,res=[];const inp=ov.querySelector('#qfin'),ul=ov.querySelector('#qfl');
