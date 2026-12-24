@@ -877,7 +877,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
 <section class="band panel" id="tab-study"><div class="wrap">
   <h2>공부 기록</h2>
   <p class="lead2">문제별 스톱워치, 공부 시간 통계, 음악, 모의고사 성적, 수능 최저 계산기, 오답 노트를 한곳에 모았어요. 모두 이 기기에 저장돼요<span class="inclaude-only">. 로그인하면 계정에도 저장되고, 오답 노트는 사진이 커서 이 기기에만 남아요</span>. 다른 기기로 옮기려면 '요금제·내 데이터'의 백업을 쓰세요.</p>
-  <div class="subtabs" role="tablist" aria-label="공부 기록 메뉴"><button type="button" data-st="sw" aria-selected="true">스톱워치</button><button type="button" data-st="stat">공부 시간</button><button type="button" data-st="mock">모의고사 성적</button><button type="button" data-st="min">수능 최저</button><button type="button" data-st="wrong">오답 노트 <span class="cnt" id="wdue"></span></button><button type="button" data-st="deck">암기 카드 <span class="cnt" id="kdue"></span></button><button type="button" data-st="plan">시험 계획</button><button type="button" data-st="day">하루 계획</button><button type="button" data-st="lec">인강</button><button type="button" data-st="friend">친구</button></div>
+  <div class="subtabs few" role="tablist" aria-label="공부 기록 메뉴"><button type="button" data-st="sw" aria-selected="true">스톱워치</button><button type="button" data-st="wrong">오답 노트 <span class="cnt" id="wdue"></span></button><button type="button" data-st="plan">시험 계획</button><button type="button" data-st="stat">공부 시간</button><button class="stx" type="button" data-st="mock">모의고사 성적</button><button class="stx" type="button" data-st="min">수능 최저</button><button class="stx" type="button" data-st="deck">암기 카드 <span class="cnt" id="kdue"></span></button><button class="stx" type="button" data-st="day">하루 계획</button><button class="stx" type="button" data-st="lec">인강</button><button class="stx" type="button" data-st="friend">친구</button><button type="button" id="stmore" aria-expanded="false">더 보기 +6</button></div>
 
   <div class="stpane" id="st-sw">
     <div class="swbox">
@@ -1492,6 +1492,7 @@ body.xmon{overflow:hidden}
     <form class="form" id="kwf" style="grid-template-columns:1fr auto"><label>무엇이 궁금해요?<input id="kwq" maxlength="200" required placeholder="예: 미세플라스틱이 바다 생물한테 어떤 영향을 줄까?"></label><button class="go" style="padding:0 18px;align-self:end">검색어 만들기</button></form>
     <div id="kwout" aria-live="polite"></div>
     <div id="ppout" aria-live="polite"></div>
+    <div id="kwexb"></div>
     <details class="gbox" style="margin-top:14px"><summary><b>초록 읽는 법 (논문이 어려울 때)</b></summary><ol style="line-height:1.8"><li><b>제목</b>에서 무엇을 연구했는지 한 줄로 적어요.</li><li><b>초록</b>에서 "목적 → 방법 → 결과 → 결론" 네 문장을 찾아 밑줄 쳐요.</li><li>모르는 용어는 3개까지만 찾아봐요. 전부 이해하려 하지 않아도 돼요.</li><li><b>그림·표</b>와 그 설명을 봐요. 결과가 가장 잘 보여요.</li><li>마지막으로 <b>결론</b>과 <b>한계</b>를 읽고, 내 탐구로 이어 갈 질문을 하나 적어요.</li></ol></details>
     <form id="absf" style="margin-top:14px"><label class="note" style="display:block">쉬운 말로 풀기 (초록을 붙여 넣으세요)<textarea id="abst" rows="4" maxlength="6000" style="width:100%"></textarea></label><button class="go" style="padding:0 18px">쉬운 말로 풀기</button></form>
     <div id="absout" aria-live="polite"></div>
@@ -1503,11 +1504,12 @@ body.xmon{overflow:hidden}
 </div></section>
 <section class="band panel" id="tab-today"><div class="wrap">
   <h2 id="tdh">오늘</h2>
+  <div class="pjnow tdnow" id="td-now"></div>
   <div id="td-exam"></div>
   <div class="stagebox"></div>
   <div id="td-coach" class="tdcoach"></div>
-  <p class="lead2" id="tdlead">오늘 할 일, 다시 볼 문제와 카드, 이번 주 공부 시간을 한 화면에 모았어요.</p>
-  <div class="tdgrid">
+  <p class="lead2" id="tdlead"></p>
+  <div class="tdgrid" id="tdmain">
     <div class="tdc" id="td-dday"></div>
     <div class="tdc" id="td-plan"></div>
     <div class="tdc" id="td-review"></div>
@@ -1521,6 +1523,7 @@ body.xmon{overflow:hidden}
     <div class="tdc" id="td-class"></div>
     <div class="tdc" id="td-meal"></div>
   </div>
+  <details id="td-more" class="gbox"><summary></summary><div class="tdgrid" id="tdrest"></div></details>
   <p class="note" id="td-bk" hidden>공부 기록이 이 기기에만 있어요. 브라우저 기록을 지우면 사라질 수 있으니 <a href="#pricing">백업해 두거나</a> 로그인해 주세요.</p>
   <p class="note" style="margin-top:16px">무엇부터 할지 모르겠다면 <a href="#home">처음 화면</a>에서 골라 보세요. 공부 기록을 쓰기 시작하면 고루를 열 때 이 화면이 먼저 나와요.</p>
 </div></section>
@@ -1670,7 +1673,9 @@ body.xmon{overflow:hidden}
   <h2>분야별로 정리된 정보</h2>
   <div class="bar" id="cats"></div>
   <div class="bar"><input id="q" type="search" placeholder="이름이나 내용으로 검색" aria-label="검색"><select id="rf" aria-label="지역 필터"></select></div>
+  <p class="note" style="margin:8px 0" aria-live="polite">찾은 정보 <b id="lsn"></b></p>
   <div class="grid" id="list"></div>
+  <div class="tbtns" style="justify-content:center"><button type="button" class="sbtn" id="lsmore" style="min-height:46px;padding:0 22px" hidden></button></div>
   <p class="note">마감이 지난 정보는 흐리게 표시돼요. 틀린 정보는 '정보가 달라요'로 알려 주세요.</p>
 </div></section>
 
@@ -1795,6 +1800,7 @@ a.sbtn{display:inline-flex;align-items:center;justify-content:center;text-decora
 .ppl{list-style:none;padding:0;margin:10px 0;display:grid;gap:12px}.ppl li{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 16px}.ppl li>b{display:block;line-height:1.45;overflow-wrap:anywhere}.ppl small{display:block;color:var(--mute);margin:4px 0;font-size:14px}.ppl summary{cursor:pointer;padding:6px 0}.ppl details p{line-height:1.7;font-size:15px;margin:4px 0 8px;overflow-wrap:anywhere}.ppl .go{min-height:44px;padding:0 16px}.kwex{margin:14px 0}
 .lad{list-style:none;padding:0;margin:6px 0}.lad li{padding:7px 0;border-top:1px solid var(--line);line-height:1.55}.lad li:first-child{border-top:0}.lad b{color:var(--teal);margin-right:4px}
 .gdp{max-width:68ch;line-height:1.75}.gdl{line-height:1.75;padding-left:20px;margin:8px 0}.gdl li{margin:5px 0}.gdch{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.gdch button{min-height:44px;padding:6px 15px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.gdch button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--onteal);font-weight:700}.gdr h3{margin:0 0 8px}.gdr p{line-height:1.65;margin:12px 0}.gdr small{display:block;color:var(--mute);font-size:14px}.gdr b{display:block}.gdr .gdn{font-size:22px;color:var(--teal)}.gdr .go{min-height:46px;padding:0 18px}.gdw{overflow-x:auto}.gdw .lbt td,.gdw .lbt th{vertical-align:top;line-height:1.5;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}@media(max-width:560px){.gdw .lbt th:nth-child(1){width:30%}.gdw .lbt th:nth-child(3){width:24%}}#tp-sci>h3,#tp-hum>h3{margin-top:28px}#tp-sci .gbox,#tp-hum .gbox{margin:14px 0}
+.subtabs.few .stx{display:none}#stmore{border-style:dashed}.tdnow{padding:18px 20px;margin:12px 0 16px}.tdnow b{font-size:21px}.tdnow .go{display:inline-flex;align-items:center;text-decoration:none;min-height:46px;padding:0 20px}.tdnow .tbtns{margin-top:12px}#td-more{margin-top:16px}#td-more>summary{cursor:pointer;font-weight:700}#td-more[hidden],#tab-today .stagebox[hidden]{display:none}#tdlead:empty{display:none}#tdh{margin-bottom:12px}#tab-today .stagebox,#tab-today .tdcoach{margin-top:12px}
 </style>
 <style>
 .hmw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:stretch}.hmt h1{font-size:clamp(38px,5.2vw,64px);line-height:1.14;letter-spacing:-.045em;margin:0;text-wrap:balance}.hmt>p{font-size:18px;line-height:1.6;color:var(--mute);max-width:36ch;margin:18px 0 0}.hmt .stagebox{margin-top:22px}.hmt .stg{margin:0}
@@ -1889,7 +1895,44 @@ const REAL=[
 {n:'꿈길 진로체험',o:'교육부',c:0,cat:2,p:['수행평가'],checked:'2026-12-16',d:'교육부 인증 기관의 무료 진로체험 프로그램을 찾는 곳. 신청은 주로 학교를 통해 하니 담임·진로 선생님께 말씀드리세요',url:'https://www.ggoomgil.go.kr'},
 {n:'e청소년 (청소년활동 검색)',o:'한국청소년활동진흥원',c:0,cat:2,p:['수행평가'],checked:'2026-12-16',d:'청소년수련관 같은 공공기관의 체험·활동 프로그램을 키워드나 동네로 검색. 관심 기관을 찜하면 새 프로그램 알림을 받아요',url:'https://www.youth.go.kr'},
 {n:'국제청소년성취포상제',o:'한국청소년활동진흥원',c:20000,u:'o',cat:2,p:['수행평가'],checked:'2026-12-16',d:'만 14~24세가 봉사·자기개발·신체단련·탐험 목표를 스스로 세우고 이루면 포상하는 프로그램. e청소년에서 가까운 운영기관을 찾아 신청해요',paid:'입회비 2만 원 + 단계별 참가비 1~3만 원 (2026년 1월 기준)',url:'https://www.youth.go.kr'},
-{n:'메이크올 (메이커 스페이스 찾기)',o:'중소벤처기업부',c:0,pnote:'공간마다 다름',cat:3,p:['수행평가','창업','코딩','영상'],checked:'2026-12-16',d:'전국 메이커 스페이스의 위치와 3D 프린터 같은 장비를 찾고 예약하는 공식 포털. 장비는 보통 안전교육을 받은 뒤 쓸 수 있어요',url:'https://www.makeall.com'}
+{n:'메이크올 (메이커 스페이스 찾기)',o:'중소벤처기업부',c:0,pnote:'공간마다 다름',cat:3,p:['수행평가','창업','코딩','영상'],checked:'2026-12-16',d:'전국 메이커 스페이스의 위치와 3D 프린터 같은 장비를 찾고 예약하는 공식 포털. 장비는 보통 안전교육을 받은 뒤 쓸 수 있어요',url:'https://www.makeall.com'},
+{n:"빅카인즈",o:"한국언론진흥재단",c:0,cat:2,p:["수행평가"],d:"언론사 기사를 한 번에 검색하고, 자주 나온 낱말과 기간별 변화를 그래프로 보는 뉴스 분석 서비스",url:"https://www.bigkinds.or.kr",checked:"2026-12-24",chk:true},
+{n:"우리역사넷",o:"국사편찬위원회",c:0,cat:2,p:["수행평가", "시험공부"],d:"역사 교과서, 시대별 해설, 영상과 이미지를 모은 한국사 자료",url:"https://contents.history.go.kr",checked:"2026-12-24",chk:true},
+{n:"한국사데이터베이스",o:"국사편찬위원회",c:0,cat:2,p:["수행평가"],d:"옛 기록과 근현대 사료를 원문으로 찾는 곳. 역사 탐구의 근거 자료로 좋음",url:"https://db.history.go.kr",checked:"2026-12-24",chk:true},
+{n:"조선왕조실록",o:"국사편찬위원회",c:0,cat:2,p:["수행평가"],d:"조선 시대 실록을 왕과 날짜, 낱말로 검색",url:"https://sillok.history.go.kr",checked:"2026-12-24",chk:true},
+{n:"한국민족문화대백과사전",o:"한국학중앙연구원",c:0,cat:2,p:["수행평가"],d:"우리 역사, 문화, 지역을 정리한 백과사전. 개념을 처음 잡을 때 좋음",url:"https://encykorea.aks.ac.kr",checked:"2026-12-24",chk:true},
+{n:"국가법령정보센터",o:"법제처",c:0,cat:2,p:["수행평가"],d:"지금 시행 중인 법과 판례, 조례를 검색. 법과 규칙 탐구의 원문 자료",url:"https://www.law.go.kr",checked:"2026-12-24",chk:true},
+{n:"찾기 쉬운 생활법령",o:"법제처",c:0,cat:2,p:["수행평가"],d:"어려운 법을 생활 주제별로 쉽게 풀어 준 해설",url:"https://www.easylaw.go.kr",checked:"2026-12-24",chk:true},
+{n:"의안정보시스템",o:"국회",c:0,cat:2,p:["수행평가"],d:"국회에 올라온 법안의 내용과 처리 과정을 확인. 사회 쟁점 탐구에 좋음",url:"https://likms.assembly.go.kr/bill/main.do",checked:"2026-12-24",chk:true},
+{n:"한국은행 경제통계시스템 (ECOS)",o:"한국은행",c:0,cat:2,p:["수행평가"],d:"금리, 환율, 물가, 지역 통계를 표와 그래프로 확인",url:"https://ecos.bok.or.kr",checked:"2026-12-24",chk:true},
+{n:"KDI 경제교육·정보센터",o:"한국개발연구원",c:0,cat:2,p:["수행평가", "시험공부"],d:"경제 정책 자료와 학습 자료, 카드뉴스, 영상",url:"https://eiec.kdi.re.kr",checked:"2026-12-24",chk:true},
+{n:"Our World in Data",o:"Our World in Data",c:0,cat:2,p:["수행평가"],d:"인구, 기후, 건강, 교육 같은 세계 문제를 나라별 그래프로 비교. 영어",url:"https://ourworldindata.org",checked:"2026-12-24",chk:true},
+{n:"SGIS 통계지리정보서비스",o:"국가데이터처",c:0,cat:2,p:["수행평가"],d:"인구, 가구, 주거 통계를 지도에서 확인. 우리 동네 탐구에 좋음",url:"https://sgis.mods.go.kr",checked:"2026-12-24",chk:true},
+{n:"기상자료개방포털",o:"기상청",c:0,cat:2,p:["수행평가"],d:"지역별 기온, 강수, 태풍 같은 관측 자료를 기간별로 찾아 받는 곳",url:"https://data.kma.go.kr",checked:"2026-12-24",chk:true},
+{n:"에어코리아",o:"한국환경공단",c:0,cat:2,p:["수행평가"],d:"지역별 미세먼지와 오존을 실시간과 통계로 확인",url:"https://www.airkorea.or.kr/web",checked:"2026-12-24",chk:true},
+{n:"코스모스 허브",o:"한국천문연구원",c:0,cat:2,p:["수행평가"],d:"해 뜨는 시각, 천문 현상, 천문 지식과 자료를 모은 곳",url:"https://astro.kasi.re.kr",checked:"2026-12-24",chk:true},
+{n:"PubChem",o:"미국 국립보건원",c:0,cat:2,p:["수행평가"],d:"화학 물질의 구조, 성질, 안전 정보를 검색하는 무료 데이터베이스. 영어",url:"https://pubchem.ncbi.nlm.nih.gov",checked:"2026-12-24",chk:true},
+{n:"RCSB PDB",o:"RCSB",c:0,cat:2,p:["수행평가"],d:"단백질 구조를 3D로 보는 데이터베이스. 영어",url:"https://www.rcsb.org",checked:"2026-12-24",chk:true},
+{n:"AlphaFold 단백질 구조 DB",o:"EMBL-EBI · Google DeepMind",c:0,cat:2,p:["수행평가"],d:"AI가 예측한 단백질 3D 구조를 이름으로 찾아보는 곳. 영어",url:"https://alphafold.ebi.ac.uk",checked:"2026-12-24",chk:true},
+{n:"LabXchange",o:"하버드대학교",c:0,cat:2,p:["수행평가", "시험공부"],d:"과학 실험을 시뮬레이션과 영상으로 배우는 무료 학습 사이트",url:"https://www.labxchange.org",checked:"2026-12-24",chk:true},
+{n:"iNaturalist",o:"iNaturalist",c:0,cat:1,p:["수행평가"],d:"동식물 사진을 올려 이름을 찾고 관찰 기록을 남기는 비영리 서비스",url:"https://www.inaturalist.org",checked:"2026-12-24",chk:true},
+{n:"phyphox",o:"아헨공과대학교",c:0,cat:1,p:["수행평가"],d:"휴대폰 센서로 가속도, 소리, 빛, 자기장을 재는 무료 실험 앱",url:"https://phyphox.org",checked:"2026-12-24",chk:true},
+{n:"MolView",o:"MolView",c:0,cat:1,p:["수행평가"],d:"분자 구조를 그리면 3D로 보여 주는 웹 도구. 영어",url:"https://molview.org",checked:"2026-12-24",chk:true,pnote:"사이트에서 확인"},
+{n:"Falstad 회로 시뮬레이터",o:"Paul Falstad",c:0,cat:1,p:["수행평가"],d:"브라우저에서 전기 회로를 만들고 전류 흐름을 움직이는 그림으로 확인",url:"https://www.falstad.com/circuit/",checked:"2026-12-24",chk:true},
+{n:"Stellarium Web",o:"Stellarium",c:0,cat:1,p:["수행평가"],d:"지금 밤하늘의 별자리와 행성을 보여 주는 온라인 별 지도",url:"https://stellarium.com/sky/",checked:"2026-12-24",chk:true},
+{n:"알지오매스 (AlgeoMath)",o:"한국과학창의재단",c:0,cat:1,p:["수행평가", "시험공부"],d:"함수, 도형, 블록 코딩을 함께 쓰는 수학 탐구 도구",url:"https://www.algeomath.kr",checked:"2026-12-24",chk:true},
+{n:"jamovi",o:"jamovi",c:0,cat:1,p:["수행평가"],d:"평균 비교, 분산분석, 상관분석을 메뉴로 하는 무료 통계 프로그램. 설치 없이 쓰는 버전도 있음",url:"https://www.jamovi.org",checked:"2026-12-24",chk:true},
+{n:"Orange Data Mining",o:"류블랴나대학교",c:0,cat:1,p:["수행평가", "코딩"],d:"코딩 없이 블록을 이어 데이터 분석과 머신러닝을 해 보는 무료 프로그램. 영어",url:"https://orangedatamining.com",checked:"2026-12-24",chk:true},
+{n:"Google 트렌드",o:"Google",c:0,cat:1,p:["수행평가"],d:"검색어의 관심도가 기간과 지역에 따라 어떻게 변했는지 비교",url:"https://trends.google.co.kr/trends/",checked:"2026-12-24",chk:true},
+{n:"바른한글 (맞춤법·문법 검사기)",o:"나라인포테크 · 부산대학교",c:0,cat:1,p:["수행평가"],d:"가입 없이 쓰는 무료 맞춤법·문법 검사기. 보고서를 내기 전에 확인하기 좋음",url:"https://nara-speller.co.kr/speller/",checked:"2026-12-24",chk:true},
+{n:"MyBib",o:"MyBib",c:0,cat:1,p:["수행평가"],d:"APA, MLA 같은 형식으로 참고문헌을 만들어 주는 무료 도구. 영어",url:"https://www.mybib.com",checked:"2026-12-24",chk:true},
+{n:"YouGlish",o:"YouGlish",c:0,cat:1,p:["시험공부"],d:"영어 표현이 실제 영상에서 어떻게 발음되는지 들어 보는 검색",url:"https://youglish.com",checked:"2026-12-24",chk:true,pnote:"사이트에서 확인"},
+{n:"Python Tutor",o:"Python Tutor",c:0,cat:1,p:["코딩"],d:"코드가 한 줄씩 실행되는 모습을 그림으로 보여 주는 도구. 영어",url:"https://pythontutor.com",checked:"2026-12-24",chk:true},
+{n:"freeCodeCamp",o:"freeCodeCamp",c:0,cat:2,p:["코딩"],d:"웹, 파이썬, 데이터 분석을 실습하며 배우는 무료 강의. 영어",url:"https://www.freecodecamp.org",checked:"2026-12-24",chk:true},
+{n:"Google 아트 앤 컬처",o:"Google",c:0,cat:2,p:["수행평가"],d:"전 세계 박물관과 미술관의 작품과 전시를 온라인으로 감상",url:"https://artsandculture.google.com",checked:"2026-12-24",chk:true},
+{n:"학교알리미",o:"교육부",c:0,cat:2,p:["진로"],d:"학교별 교육과정, 평가 계획, 학생 수 같은 공시 정보를 확인",url:"https://www.schoolinfo.go.kr",checked:"2026-12-24",chk:true},
+{n:"고교학점제 홈페이지",o:"교육부",c:0,cat:2,p:["진로"],d:"고교학점제 안내와 2022 개정 교육과정 과목 검색, 학업 설계 자료",url:"https://www.hscredit.kr",checked:"2026-12-24",chk:true},
+{n:"에듀넷",o:"한국교육학술정보원",c:0,cat:2,p:["시험공부", "수행평가"],d:"교과 학습 자료와 체험활동 자료를 모은 공공 학습 사이트",url:"https://www.edunet.net",checked:"2026-12-24",chk:true}
 ].map(x=>({r:'전국',real:true,chk:true,...x,ck:ckOf(x.checked),...(x.due?{dl:dueLeft(x.due)}:{})}));
 ['AI 자료·논문 요약 도우미','발표 자료 AI 디자인 툴 (무료 플랜)','AI 오답노트 앱','공부 시간 기록 앱','공공 온라인 학습 방송'].forEach(n=>{const i=D.findIndex(y=>y.n===n);if(i>=0)D.splice(i,1)});
 D.push(...REAL);
@@ -2884,20 +2927,21 @@ $('#rpf').addEventListener('submit',async e=>{e.preventDefault();
 });
 
 /* ---------- 둘러보기 ---------- */
-let cat=-1;
+let cat=-1,LSN=24;
 $('#cats').innerHTML=['전체',...CATS].map((c,i)=>`<button class="chip" data-i="${i-1}" aria-pressed="${i===0}">${c}</button>`).join('');
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=+b.dataset.i;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=+b.dataset.i;LSN=24;$('#cats').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
 const reported=new Set();
 function list(){
   const q=$('#q').value.trim().toLowerCase(),r=$('#rf').value;
   const L=D.map((x,i)=>({...x,i})).filter(x=>(cat<0||x.cat===cat)&&(!r||okR(x,r))&&(!q||(x.n+x.d+x.o).toLowerCase().includes(q)))
     .sort((a,b)=>live(b)-live(a)||(b.real?1:0)-(a.real?1:0)||(b.chk?1:0)-(a.chk?1:0));
-  $('#list').innerHTML=L.length?L.map(x=>`<article class="card ${live(x)?'':'old'}"><div class="cat">${CATS[x.cat]} · ${x.r} ${badge(x)}</div><h3>${x.n}</h3><p>${x.d}</p>
+  $('#lsn').textContent=`${L.length}개`;$('#lsmore').hidden=L.length<=LSN;$('#lsmore').textContent=`더 보기 (${Math.max(0,L.length-LSN)}개 남음)`;
+  $('#list').innerHTML=L.length?L.slice(0,LSN).map(x=>`<article class="card ${live(x)?'':'old'}"><div class="cat">${CATS[x.cat]} · ${x.r} ${badge(x)}</div><h3>${x.n}</h3><p>${x.d}</p>
   <div class="meta"><span>${price(x)}</span>${x.paid?`<span>유료: ${x.paid}</span>`:''}${x.g?`<span>지원 최대 ${won(x.g)}</span>`:''}${x.dl!==undefined?`<span class="dl">${x.dl<0?'마감됨':'마감 '+dstr(x.dl)}</span>`:''}<span>${x.o} · ${x.ck?x.ck+'일 전 확인':'오늘 확인'}</span></div>
   ${linkBar(x)}${starBtn(x.n)}<button class="rep" data-i="${x.i}" ${reported.has(x.i)?'disabled':''}>${reported.has(x.i)?'신고 양식으로 이동했어요':'정보가 달라요'}</button></article>`).join(''):'<div class="empty">찾는 정보가 없어요.</div>';
 }
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.rep');if(!b||b.disabled)return;reported.add(+b.dataset.i);const x=D[+b.dataset.i];list();if(x)goReport(x.n)});
-$('#q').addEventListener('input',list);$('#rf').addEventListener('change',list);
+$('#q').addEventListener('input',()=>{LSN=24;list()});$('#rf').addEventListener('change',()=>{LSN=24;list()});$('#lsmore').addEventListener('click',()=>{const n=LSN;LSN+=24;list();const c=$('#list').children[n];if(c){c.tabIndex=-1;c.focus({preventScroll:true})}});
 list();
 
 /* ---------- 에이전트 ---------- */
@@ -3584,7 +3628,8 @@ async function shrink(file){const url=URL.createObjectURL(file);try{const im=awa
 $('#wf').addEventListener('submit',async e=>{e.preventDefault();const f=$('#wimg').files[0];let img='';if(f){try{img=await shrink(f)}catch(_){}}if(!img&&!$('#wmemo').value.trim())return;
   await GORU_WADD([{sub:$('#wsub').value,src:$('#wsrc').value.trim(),no:$('#wno').value.trim(),answer:$('#wans').value.trim(),why:$('#wwhy').value,memo:$('#wmemo').value.trim(),img}]);e.target.reset();WF='all';drawWrong()});
 /* 탭 안 메뉴 */
-window.stShow=k=>stShow(k);function stShow(k){document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-selected',b.dataset.st===k));document.querySelectorAll('.stpane').forEach(p=>p.hidden=p.id!=='st-'+k);
+window.stShow=k=>stShow(k);const stMore=o=>{const B=document.querySelector('#tab-study .subtabs');B.classList.toggle('few',!o);const m=document.getElementById('stmore');m.textContent=o?'접기':'더 보기 +'+B.querySelectorAll('.stx').length;m.setAttribute('aria-expanded',String(o))};document.getElementById('stmore').addEventListener('click',()=>stMore(document.querySelector('#tab-study .subtabs').classList.contains('few')));
+function stShow(k){if(document.querySelector('.stx[data-st="'+k+'"]'))stMore(true);document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-selected',b.dataset.st===k));document.querySelectorAll('.stpane').forEach(p=>p.hidden=p.id!=='st-'+k);
   if(k==='stat')drawStat();if(k==='mock')drawMock();if(k==='min'){drawMock();drawMin()}if(k==='wrong'){wLoad();try{drawWeak()}catch(_){}}if(k==='sw')swDraw();if(k==='plan')drawPlans();if(k==='deck'){drawDeckModes();drawDecks()}if(k==='friend')try{drawFriends()}catch(_){}}
 document.querySelector('#tab-study .subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)stShow(b.dataset.st)});
 function drawStudy(){stShow('sw')}
@@ -4138,8 +4183,10 @@ const HUM=[['국어국문·문예창작','10년 전과 지금의 신문 사설�
 ['미디어·언론','같은 사건을 다룬 기사 제목은 언론사마다 어떻게 다를까?','국어','교실에 출처를 확인한 뉴스 게시판을 운영하고 읽은 사람 수 기록하기','제목이 읽는 사람의 판단을 바꾸는지 작은 실험으로 확인해요.'],
 ['영어·외국어','번역기는 속담과 높임말을 얼마나 잘 옮길까?','영어','학교 안내문을 다른 언어로 옮겨 다문화 가정에 도움 주기','틀린 번역을 종류별로 나누고, 왜 그런 실수가 생기는지 언어 차이로 설명해요.'],
 ['교육','설명을 듣는 것과 친구에게 설명하는 것 중 무엇이 더 오래 기억될까?','사회와 문화','후배 학습 도우미를 하며 어떤 설명이 통했는지 매주 기록하기','수업 방법을 고쳐 다시 해 보고, 전과 후를 비교해요.']];
-const F={sci:[SCI,x=>`<div class="gbox gdr"><h3>${x[0]}</h3><p><small>고루가 제안하는 연습 목표</small><b class="gdn">${x[1]}</b>${x[2]}</p><p><small>이 질문으로 시작해요</small><b>${x[3]}</b></p><p><small>여기서 멈추지 않으려면</small>${x[5]}</p><button type="button" class="go" data-gdgo="sci">이 질문으로 내 탐구 시작하기</button></div>`,x=>[x[3],x[4]]],
-hum:[HUM,x=>`<div class="gbox gdr"><h3>${x[0]}</h3><p><small>수업에서 이어 갈 탐구</small><b>${x[1]}</b></p><p><small>프로젝트 봉사 아이디어</small>${x[3]}</p><p><small>여기서 멈추지 않으려면</small>${x[4]}</p><button type="button" class="go" data-gdgo="hum">이 질문으로 내 탐구 시작하기</button></div>`,x=>[x[1],x[2]]]},CU={sci:-1,hum:-1};
+const GT={"화학·화학공학": ["PubChem", "MolView"], "신소재·재료": ["PubChem", "phyphox"], "생명과학·생명공학": ["RCSB PDB", "LabXchange", "iNaturalist"], "약학": ["PubChem", "AlphaFold 단백질 구조 DB"], "의학·치의학·한의학·수의학": ["KOSIS 국가통계포털", "PubMed", "LabXchange"], "간호·보건": ["KOSIS 국가통계포털", "jamovi"], "물리학": ["phyphox", "PhET 시뮬레이션"], "기계·전기·전자": ["Falstad 회로 시뮬레이터", "Tinkercad"], "건축·토목": ["Tinkercad", "SGIS 통계지리정보서비스"], "지구과학·환경": ["기상자료개방포털", "에어코리아", "코스모스 허브"], "컴퓨터·인공지능": ["Google Colab", "Orange Data Mining", "Python Tutor"], "수학·통계": ["알지오매스 (AlgeoMath)", "jamovi"], "식품·영양": ["PubChem", "jamovi"], "심리·뇌과학": ["jamovi", "Google 설문지"], "국어국문·문예창작": ["표준국어대사전", "빅카인즈"], "역사": ["우리역사넷", "한국사데이터베이스", "조선왕조실록"], "철학·윤리": ["한국민족문화대백과사전", "Google 설문지"], "정치외교·행정": ["의안정보시스템", "공공데이터포털"], "법": ["국가법령정보센터", "찾기 쉬운 생활법령"], "경제·경영": ["한국은행 경제통계시스템 (ECOS)", "KDI 경제교육·정보센터"], "사회·복지": ["SGIS 통계지리정보서비스", "KOSIS 국가통계포털"], "미디어·언론": ["빅카인즈", "Google 트렌드"], "영어·외국어": ["YouGlish", "DeepL"], "교육": ["에듀넷", "학교알리미"]};
+const gtl=k=>{const L=(GT[k]||[]).map(n=>(window.GORU_TOOLS||[]).find(t=>t.n===n)).filter(t=>t&&/^https:/.test(t.url||''));return L.length?`<p><small>쓸 만한 자료와 도구</small>${L.map(t=>`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.n)} ↗</a>`).join(' · ')}</p>`:''};
+const F={sci:[SCI,x=>`<div class="gbox gdr"><h3>${x[0]}</h3><p><small>고루가 제안하는 연습 목표</small><b class="gdn">${x[1]}</b>${x[2]}</p><p><small>이 질문으로 시작해요</small><b>${x[3]}</b></p><p><small>여기서 멈추지 않으려면</small>${x[5]}</p>${gtl(x[0])}<button type="button" class="go" data-gdgo="sci">이 질문으로 내 탐구 시작하기</button></div>`,x=>[x[3],x[4]]],
+hum:[HUM,x=>`<div class="gbox gdr"><h3>${x[0]}</h3><p><small>수업에서 이어 갈 탐구</small><b>${x[1]}</b></p><p><small>프로젝트 봉사 아이디어</small>${x[3]}</p><p><small>여기서 멈추지 않으려면</small>${x[4]}</p>${gtl(x[0])}<button type="button" class="go" data-gdgo="hum">이 질문으로 내 탐구 시작하기</button></div>`,x=>[x[1],x[2]]]},CU={sci:-1,hum:-1};
 function pick(k,i){CU[k]=i;$(`#${k}pick`).innerHTML=F[k][0].map((x,n)=>`<button type="button" data-gd="${k}" data-n="${n}" aria-pressed="${n===i}">${x[0]}</button>`).join('');$(`#${k}out`).innerHTML=i<0?'':F[k][1](F[k][0][i])}
 pick('sci',-1);pick('hum',-1);
 function show(k){for(const x of ['pick','sci','hum'])$('#tp-'+x).hidden=x!==k;$('#tpsrc').hidden=k==='pick';document.querySelectorAll('[data-tp]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tp===k)))}
@@ -4166,7 +4213,7 @@ const onPj=()=>location.hash.startsWith('#project');
 const STOP=/^(왜|비교|분석|탐구|따른|따라|바꾸면|달라질까|어떻게|무엇|뭐|어떤|정말|진짜|그리고|그런데|하는|되는|있는|없는|대한|관한|위한|통한|것|수|때|좀|더|가장|많이|있을까|될까|일까|할까|까|궁금|궁금해|궁금하다|알고|싶어|싶다|싶은|줄까|줄지|미칠까|미치는지|어떨까|있나|있을지|좋을까|만드|만들어지|버티|돌아오|돌아|걸리|바뀌|바뀌었|바뀔|줄어들|늘|빨리|빠르|느리|오래|얼마나|모양|크기|친구|친구들|우리|지역|학교|하루|동안|지금|같|다르|다를|어느|때문|평소|작|큰|많|적|있기만|위|안|밖|직접|요즘)$/;
 const EN={'아밀레이스':'amylase','효모':'yeast','기체':'gas production','달걀':'egg','껍데기':'eggshell','산성':'acid','음료':'beverage','종이':'paper structure','무게':'load','발포정':'effervescent tablet','알갱이':'particle size','맥박':'heart rate','심박수':'heart rate','손':'hand hygiene','로션':'fluorescent','진자':'pendulum','주기':'period','태양전지':'solar cell','전압':'voltage','다리':'bridge truss','삼각형':'truss','표면':'surface temperature','잔디':'grass','정렬':'sorting algorithm','동전':'coin toss','확률':'probability','비율':'ratio','사과':'apple','갈변':'enzymatic browning','콩나물':'soybean sprout','색':'color','길이':'length','단어':'vocabulary','암기':'memorization','가사':'lyrics','신문':'newspaper','사설':'editorial','낱말':'vocabulary','기사':'news article','제목':'headline','언론사':'news media','규칙':'school rules','배려':'care ethics','예산':'budget','가격':'price','휠체어':'wheelchair accessibility','번역기':'machine translation','속담':'proverb','높임말':'honorifics','설명':'explanation','물가':'inflation','저작권':'copyright','가짜뉴스':'fake news','설문':'survey','심리':'psychology','체온':'body temperature','혈압':'blood pressure','당뇨':'diabetes','치매':'dementia','마찰':'friction','자석':'magnet','전기':'electricity','파동':'wave','중력':'gravity','비누':'soap','세제':'detergent','곰팡이':'mold','유산균':'lactic acid bacteria','꿀벌':'honeybee','나무':'tree','숲':'forest','빗물':'rainwater','하천':'stream','지진':'earthquake','폭염':'heat wave','활성':'activity','효율':'efficiency','저항':'resistance','발아':'germination','산화':'oxidation','용해도':'solubility','스마트폰':'smartphone','휴대폰':'smartphone','카페인':'caffeine','과의존':'overuse','우울':'depression','불안':'anxiety','비만':'obesity','시력':'vision','집중력':'attention','음악':'music','커피':'coffee','비타민':'vitamin','발효':'fermentation','산성도':'pH','염분':'salinity','인공지능':'artificial intelligence','영향':'effect','바다':'marine','해양':'marine','생물':'organism','식물':'plant','동물':'animal','온도':'temperature','농도':'concentration','속도':'rate','건강':'health','성장':'growth','물':'water','토양':'soil','빛':'light','소리':'sound','음식':'food','영양':'nutrition','운동':'exercise','머신러닝':'machine learning','기계학습':'machine learning','딥러닝':'deep learning','신약':'drug discovery','약물':'drug','효소':'enzyme','단백질':'protein','유전자':'gene','유전':'genetics','세포':'cell','암':'cancer','항생제':'antibiotic','내성':'resistance','미생물':'microorganism','세균':'bacteria','바이러스':'virus','백신':'vaccine','면역':'immunity','뇌':'brain','수면':'sleep','스트레스':'stress','청소년':'adolescent','학습':'learning','기억':'memory','기후':'climate','기후변화':'climate change','탄소':'carbon','온난화':'global warming','미세먼지':'particulate matter','플라스틱':'plastic','미세플라스틱':'microplastics','재활용':'recycling','배터리':'battery','이차전지':'secondary battery','반도체':'semiconductor','태양전지':'solar cell','수소':'hydrogen','에너지':'energy','로봇':'robot','자율주행':'autonomous driving','드론':'drone','데이터':'data','통계':'statistics','알고리즘':'algorithm','양자':'quantum','촉매':'catalyst','고분자':'polymer','나노':'nanomaterial','광합성':'photosynthesis','호흡':'respiration','용혈':'hemolysis','프로드러그':'prodrug','살리실산':'salicylic acid','흡착':'adsorption','경제':'economy','소비':'consumption','광고':'advertising','소셜미디어':'social media','SNS':'social media','게임':'video game','중독':'addiction','교육':'education','언어':'language','번역':'translation','윤리':'ethics','저출산':'low fertility','고령화':'population aging','도시':'urban','교통':'transportation'};
 function kw(q){const toks=q.replace(/[?!.,"'()~]/g,' ').split(/\s+/).map(t=>EN[t]?t:t.replace(/(마다|은|는|이|가|을|를|에|에서|의|로|으로|와|과|도|만|까지|부터|보다|에게|한테|이랑|하고|하면|해서|할|한|하는|되면|된|되는|일까|할까|인가|인지|까요|나요)$/,'')).filter(t=>t.length>=2&&!STOP.test(t)&&!/(으면|질까|을까|있기|미치|다룬|상황)$/.test(t));
-  const ko=[...new Set(toks)].slice(0,5);const en=[...new Set(ko.map(t=>EN[t]||Object.keys(EN).filter(k=>t.includes(k)).map(k=>EN[k])[0]).filter(Boolean))];return {ko,en}}
+  for(const [a,b] of [[/외우|외워|암기/,'기억'],[/집중/,'집중력'],[/잠을|자면|졸/,'수면']])if(a.test(q)&&!toks.includes(b))toks.push(b);const ko=[...new Set(toks)].slice(0,5);const en=[...new Set(ko.map(t=>EN[t]||Object.keys(EN).filter(k=>t.includes(k)).map(k=>EN[k])[0]).filter(Boolean))];return {ko,en}}
 const LNK=(q,en)=>[['Google Scholar',`https://scholar.google.com/scholar?q=${encodeURIComponent(q)}`,'국내·해외 논문을 한 번에'],['Semantic Scholar',`https://www.semanticscholar.org/search?q=${encodeURIComponent(en||q)}`,'영어 논문, AI 요약 제공'],['PubMed',`https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(en||q)}`,'의학·생명 분야 (영어)'],['arXiv',`https://arxiv.org/search/?query=${encodeURIComponent(en||q)}&searchtype=all`,'물리·수학·컴퓨터 최신 논문 (영어)']];
 const HOME=[['RISS','https://www.riss.kr','국내 학위논문·학술지 (무료 원문 많음)'],['KCI','https://www.kci.go.kr','국내 학술지 논문'],['ScienceON','https://scienceon.kisti.re.kr','국내 과학기술 논문·보고서'],['DBpia','https://www.dbpia.co.kr','국내 학술지 (학교·도서관 로그인 시 무료인 경우 많음)']];
 $('#kwf').addEventListener('submit',async e=>{e.preventDefault();const q=$('#kwq').value.trim();if(!q)return;let {ko,en}=kw(q);let ai='';
@@ -4176,7 +4223,7 @@ $('#kwf').addEventListener('submit',async e=>{e.preventDefault();const q=$('#kwq
   $('#kwout').innerHTML=`<h3>검색어</h3><p>한국어: ${ko.map(k=>`<button type="button" class="chip" data-kwcopy="${esc(k)}">${esc(k)}</button>`).join(' ')||'<span class="note">핵심 낱말을 더 구체적으로 적어 보세요</span>'}</p><p>영어: ${en.length?en.map(k=>`<button type="button" class="chip" data-kwcopy="${esc(k)}">${esc(k)}</button>`).join(' '):'<span class="note">영어 검색어는 번역기(DeepL·Papago)로 만들어 보세요</span>'}</p>${ai?`<p class="note">💡 ${esc(ai)}</p>`:''}
   <details class="gbox kwex"><summary><b>다른 사이트에서 더 찾기</b> <small class="note">(고루 밖으로 나가요)</small></summary><ul class="lkl">${LNK(qk||q,qe).map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a> <small class="note">${l[2]}</small></li>`).join('')}</ul>
   <p class="note"><b>국내 논문 사이트</b>: 누르면 검색어가 복사돼요. 사이트에서 붙여 넣으세요.</p><ul class="lkl">${HOME.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener" data-kwcopyopen="${esc(qk||q)}">${l[0]} ↗</a> <small class="note">${l[2]}</small></li>`).join('')}</ul>
-</details>`});
+</details>`;$('#kwexb').replaceChildren(...$('#kwout').querySelectorAll('.kwex'))});
 /* 고루 안에서 논문 찾기: OpenAlex 공개 자료. 검색어만 보낸다 */
 let PPS=[];
 const invAbs=x=>{if(!x)return '';const a=[];for(const w in x)for(const i of x[w])a[i]=w;return a.join(' ').replace(/<[^>]+>/g,'').trim()};
@@ -4347,7 +4394,7 @@ document.addEventListener('input',e=>{if(e.target.id==='pjnote'){const p=pj();if
 addEventListener('pagehide',()=>{if(drawBoard.s){clearTimeout(drawBoard.s);try{localStorage.setItem(SDKEY,JSON.stringify(SD))}catch(_){}}});
 $('#rcsave').addEventListener('click',()=>{const p=pj();if(!p||$('#rctopic').value.trim()!==p.title.slice(0,120)||!DRAFTS[0])return;p.dr=DRAFTS[0].text.slice(0,3000);touch(p);bar('초안을 이 탐구에도 남겼어요.')});
 addEventListener('hashchange',()=>setTimeout(()=>{if(onPj()){exOpen(location.hash.includes('?ex')?0:null);drawBoard()}if(location.hash==='#today')today();bar()},0));
-window.GORU_PJ={start,back,fill:fillRep,pdf};window.addEventListener('goru-shots',()=>bar());window.addEventListener('goru-lab-synced',()=>{if(document.activeElement&&document.activeElement.id==='pjnote')return;wsOn();drawBoard()});addEventListener('hashchange',()=>setTimeout(()=>{if(location.hash==='#lab'&&!$('#lb-doc').hidden)fillRep()},0));
+window.GORU_PJ={next:()=>{const p=pj()||[...SD.proj].sort((a,b)=>(b.t||0)-(a.t||0))[0];return p?{id:p.id,title:p.title,t:nextOf(p).t}:null},start,back,fill:fillRep,pdf};window.addEventListener('goru-shots',()=>bar());window.addEventListener('goru-lab-synced',()=>{if(document.activeElement&&document.activeElement.id==='pjnote')return;wsOn();drawBoard()});addEventListener('hashchange',()=>setTimeout(()=>{if(location.hash==='#lab'&&!$('#lb-doc').hidden)fillRep()},0));
 setTimeout(()=>{wsOn();if(onPj()&&location.hash.includes('?ex'))exOpen(0);drawBoard()},0);window.addEventListener('goru-sd-synced',()=>{SD.proj=SD.proj||[];wsOn();if(document.activeElement&&document.activeElement.id==='pjnote')return;drawBoard()});
 })();
 
@@ -4709,7 +4756,11 @@ $('#lbrepcopy').addEventListener('click',()=>{const s=REP.map(([k,l])=>`■ ${l}
 const LINKS=[['실험·측정',[['phyphox','폰 센서(가속도·소리·빛·자기장)로 측정하고 그래프·CSV로 받는 무료 앱','https://phyphox.org/'],['PhET 시뮬레이션','콜로라도대학교 무료 물리·화학·생명 가상 실험','https://phet.colorado.edu/ko/'],['Tinkercad','회로·아두이노·3D 설계를 웹에서 시뮬레이션','https://www.tinkercad.com/'],['아두이노','센서로 직접 측정 장치를 만들 때','https://www.arduino.cc/']]],
  ['통계·그래프',[['구글 시트','무료 표 계산, 친구와 같이 편집','https://sheets.google.com/'],['엑셀 웹','마이크로소프트 계정으로 무료로 쓰는 웹 엑셀','https://www.office.com/launch/excel'],['Desmos','함수·데이터 그래프, 회귀선','https://www.desmos.com/calculator?lang=ko'],['GeoGebra','그래프·통계·기하 계산기','https://www.geogebra.org/calculator'],['jamovi','엑셀보다 깊은 통계(분산분석 등)를 무료로','https://www.jamovi.org/']]],
  ['설문·문서',[['구글 설문지','응답을 시트로 자동 정리','https://docs.google.com/forms/'],['네이버 폼','한국어 설문, 모바일 응답 편함','https://form.naver.com/'],['구글 문서','보고서 공동 작성','https://docs.google.com/'],['Canva','포스터·발표 자료 디자인','https://www.canva.com/ko_kr/']]],
- ['자료 찾기',[['국가통계포털 KOSIS','공식 통계 자료','https://kosis.kr/'],['공공데이터포털','정부가 공개한 데이터 파일','https://www.data.go.kr/'],['논문 찾기','논문 검색어와 참고문헌 만들기','#research'],['내 탐구','주제부터 면접까지 이어 가기','#project']]]];
+ ['자료 찾기',[['국가통계포털 KOSIS','공식 통계 자료','https://kosis.kr/'],['공공데이터포털','정부가 공개한 데이터 파일','https://www.data.go.kr/'],['논문 찾기','논문 검색어와 참고문헌 만들기','#research'],['내 탐구','주제부터 면접까지 이어 가기','#project']]],
+ ["과학 자료·시뮬레이션",[["PubChem", "화학 물질의 구조, 성질, 안전 정보를 검색하는 무료 데이터베이스. 영어", "https://pubchem.ncbi.nlm.nih.gov"], ["RCSB PDB", "단백질 구조를 3D로 보는 데이터베이스. 영어", "https://www.rcsb.org"], ["AlphaFold 단백질 구조 DB", "AI가 예측한 단백질 3D 구조를 이름으로 찾아보는 곳. 영어", "https://alphafold.ebi.ac.uk"], ["MolView", "분자 구조를 그리면 3D로 보여 주는 웹 도구. 영어", "https://molview.org"], ["Falstad 회로 시뮬레이터", "브라우저에서 전기 회로를 만들고 전류 흐름을 움직이는 그림으로 확인", "https://www.falstad.com/circuit/"], ["LabXchange", "과학 실험을 시뮬레이션과 영상으로 배우는 무료 학습 사이트", "https://www.labxchange.org"], ["iNaturalist", "동식물 사진을 올려 이름을 찾고 관찰 기록을 남기는 비영리 서비스", "https://www.inaturalist.org"], ["기상자료개방포털", "지역별 기온, 강수, 태풍 같은 관측 자료를 기간별로 찾아 받는 곳", "https://data.kma.go.kr"], ["에어코리아", "지역별 미세먼지와 오존을 실시간과 통계로 확인", "https://www.airkorea.or.kr/web"], ["코스모스 허브", "해 뜨는 시각, 천문 현상, 천문 지식과 자료를 모은 곳", "https://astro.kasi.re.kr"], ["Stellarium Web", "지금 밤하늘의 별자리와 행성을 보여 주는 온라인 별 지도", "https://stellarium.com/sky/"]]],
+ ["역사·법·사회 자료",[["빅카인즈", "언론사 기사를 한 번에 검색하고, 자주 나온 낱말과 기간별 변화를 그래프로 보는 뉴스 분석 서비스", "https://www.bigkinds.or.kr"], ["우리역사넷", "역사 교과서, 시대별 해설, 영상과 이미지를 모은 한국사 자료", "https://contents.history.go.kr"], ["한국사데이터베이스", "옛 기록과 근현대 사료를 원문으로 찾는 곳. 역사 탐구의 근거 자료로 좋음", "https://db.history.go.kr"], ["조선왕조실록", "조선 시대 실록을 왕과 날짜, 낱말로 검색", "https://sillok.history.go.kr"], ["한국민족문화대백과사전", "우리 역사, 문화, 지역을 정리한 백과사전. 개념을 처음 잡을 때 좋음", "https://encykorea.aks.ac.kr"], ["국가법령정보센터", "지금 시행 중인 법과 판례, 조례를 검색. 법과 규칙 탐구의 원문 자료", "https://www.law.go.kr"], ["찾기 쉬운 생활법령", "어려운 법을 생활 주제별로 쉽게 풀어 준 해설", "https://www.easylaw.go.kr"], ["의안정보시스템", "국회에 올라온 법안의 내용과 처리 과정을 확인. 사회 쟁점 탐구에 좋음", "https://likms.assembly.go.kr/bill/main.do"], ["SGIS 통계지리정보서비스", "인구, 가구, 주거 통계를 지도에서 확인. 우리 동네 탐구에 좋음", "https://sgis.mods.go.kr"]]],
+ ["경제·세계 통계",[["한국은행 경제통계시스템 (ECOS)", "금리, 환율, 물가, 지역 통계를 표와 그래프로 확인", "https://ecos.bok.or.kr"], ["KDI 경제교육·정보센터", "경제 정책 자료와 학습 자료, 카드뉴스, 영상", "https://eiec.kdi.re.kr"], ["Our World in Data", "인구, 기후, 건강, 교육 같은 세계 문제를 나라별 그래프로 비교. 영어", "https://ourworldindata.org"], ["Google 트렌드", "검색어의 관심도가 기간과 지역에 따라 어떻게 변했는지 비교", "https://trends.google.co.kr/trends/"]]],
+ ["분석·글 다듬기",[["알지오매스 (AlgeoMath)", "함수, 도형, 블록 코딩을 함께 쓰는 수학 탐구 도구", "https://www.algeomath.kr"], ["Orange Data Mining", "코딩 없이 블록을 이어 데이터 분석과 머신러닝을 해 보는 무료 프로그램. 영어", "https://orangedatamining.com"], ["바른한글 (맞춤법·문법 검사기)", "가입 없이 쓰는 무료 맞춤법·문법 검사기. 보고서를 내기 전에 확인하기 좋음", "https://nara-speller.co.kr/speller/"], ["MyBib", "APA, MLA 같은 형식으로 참고문헌을 만들어 주는 무료 도구. 영어", "https://www.mybib.com"]]]];
 $('#lblinks').innerHTML=LINKS.map(([g,a])=>`<div class="gbox"><h3>${g}</h3><ul class="lkl">${a.map(([n,d,u])=>`<li><a href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}><b>${n}</b>${u[0]==='#'?'':' ↗'}</a> · ${d}</li>`).join('')}</ul></div>`).join('')+'<p class="note">외부 사이트는 고루와 관계없는 곳이에요. 가입할 때는 약관과 나이 조건을 확인해요.</p>';
 })();
 
@@ -5156,8 +5207,17 @@ function drawToday(){const T=todayS(),d=new Date();$('#tdh').textContent=`오늘
       <div class="exsubs">${subs.map(x=>`<span class="exsub"><b>${esc(x.sub)}</b> ${dlabel(dleft(x.date))}</span>`).join('')}</div>
       <p class="note">${near.d<=1?'내일이 시험이에요. 새 내용보다 오답 노트와 암기 카드로 총복습하고 일찍 자요.':near.d<=3?'마지막 3일이에요. 오답 노트·암기 카드를 먼저 끝내고, 시험 계획의 총복습을 지켜요.':'오늘 할 일을 먼저 끝내고, 남는 시간에 밀린 할 일을 채워요. 스톱워치는 내신 공부로 켜 두세요.'}</p></div>`;
     $('#tdlead').textContent=`${P.name}까지 ${near.d}일 남았어요. 오늘은 시험 공부 중심으로 보여 드려요.`}
-  else{$('#td-exam').innerHTML=near&&!on?`<p class="note"><button type="button" class="sbtn" data-exon>시험 기간 화면 다시 켜기</button></p>`:'';$('#tdlead').textContent='오늘 할 일, 다시 볼 문제와 카드, 이번 주 공부 시간을 한 화면에 모았어요.'}
-}
+  else{$('#td-exam').innerHTML=near&&!on?`<p class="note"><button type="button" class="sbtn" data-exon>시험 기간 화면 다시 켜기</button></p>`:'';$('#tdlead').textContent=''}
+  tdNow(tasks.filter(t=>!t.done),wd,kd,tot);
+  const none={plan:!tasks.length,review:!wd&&!kd,weak:!wk.length,quest:!SD.sess.length,proj:!(SD.proj||[]).length,lec:!LC.length,pred:!NP,memo:!MM.length,class:!CL.length,meal:!SD.school};let n=0;for(const k of ['dday','plan','review','week','weak','quest','proj','lec','pred','memo','class','meal']){const e=$('#td-'+k);(none[k]?(n++,$('#tdrest')):$('#tdmain')).append(e)}
+  $('#td-more').hidden=!n;$('#td-more>summary').textContent=`쓰기 시작하면 채워지는 칸 ${n}개`;const sb=$('#tab-today .stagebox');sb.hidden=!!(SD.sess.length||SD.plans.length||(SD.proj||[]).length)}
+function tdNow(T,wd,kd,tot){const P=window.GORU_PJ&&GORU_PJ.next?GORU_PJ.next():null,N=$('#td-now');let x;
+  if(T.length)x=[taskTxt(T[0]),'시험 계획 열기','data-goplan href="#study"',T.length>1?`오늘 할 일 ${T.length}개 중 첫 번째예요`:''];
+  else if(wd+kd)x=[[wd&&`오답 ${wd}개`,kd&&`암기 카드 ${kd}장`].filter(Boolean).join(', ')+' 다시 보기','지금 풀기',`data-gost="${wd?'wrong':'deck'}" href="#study"`,'오늘 다시 봐야 오래 기억돼요'];
+  else if(P)x=[P.t,'이어서 하기',`data-pjhome="${P.id}" href="#project"`,P.title];
+  else if(tot<1&&!SD.sess.length)x=['딱 25분만 공부해 보기','스톱워치 켜기','data-gost="sw" href="#study"','탐구를 해야 한다면 <a href="#project">내 탐구</a>에서 시작해요'];
+  else x=['오늘 급한 일은 없어요. 한 문제만 더 풀어 볼까요?','스톱워치 켜기','data-gost="sw" href="#study"',''];
+  N.innerHTML=`<small>지금 할 일</small><b>${esc(x[0])}</b>${x[3]?`<span class="note">${x[3].includes('<a ')?x[3]:esc(x[3])}</span>`:''}<div class="tbtns"><a class="go" ${x[2]}>${x[1]}</a></div>`}
 window.drawToday=drawToday;
 $('#tab-today').addEventListener('change',e=>{const c=e.target.closest('[data-tdt]');if(!c)return;for(const p of SD.plans){const t=p.tasks.find(x=>x.id===c.dataset.tdt);if(t){t.done=c.checked;sdSave();break}}drawToday()});
 $('#tab-today').addEventListener('click',e=>{const g=e.target.closest('[data-gost]');if(g){e.preventDefault();location.hash='#study';setTimeout(()=>stShow(g.dataset.gost),30);return}
