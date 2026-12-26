@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>식 검사기</title>
+<meta name="claude:search" content="효소 반응 자료에 여러 식을 맞춰 보는 한국어 과학 탐구 도구. 검사, 식 고치기, 그래프, 3D, 다음 실험, 믿을 수 있나 여섯 페이지로 되어 있다. 직접 식을 써 넣거나 상수를 움직여 고치고, 손실 지형에서 공을 굴려 경사하강법을 볼 수 있다. 흰 바탕에 파란색을 쓴다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11141d);--ink:light-dark(#141824,#f1f3f8);--mut:light-dark(#4d5468,#b4bbcd);--line:light-dark(#cfd4e0,#394157);--blue:light-dark(#1d4ed8,#8fb1ff);--on:light-dark(#fff,#0d1530);--red:light-dark(#c0213f,#ff8296);--soft:light-dark(#f2f5fb,#1b2130);--tint:light-dark(#e3ebff,#22305a);
+--c-mm:light-dark(#c0213f,#ff8296);--c-quad:light-dark(#1d4ed8,#8fb1ff);--c-half:light-dark(#8f5f00,#e5b557);--c-inhib:light-dark(#0b7a75,#4fd0c8);--c-dead:light-dark(#7a3fb0,#cda5f5);--c-coop:light-dark(#8a4b2a,#e8ab8d);--c-line:var(--c-half);--c-para:var(--c-dead);--c-back:var(--c-dead);--c-my:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+h1{font-size:26px;line-height:1.2;margin:0}h2{font-size:clamp(25px,3.6vw,32px);line-height:1.3;margin:0 0 8px}h3{font-size:20px;line-height:1.4;margin:0 0 10px}p{margin:0 0 14px;max-width:62ch}.m{color:var(--mut)}.s{font-size:15px}
+button,select,input{font:inherit;font-size:17px;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font-weight:600;line-height:1.3;padding:9px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:default}.go{background:var(--blue);border-color:var(--blue);color:var(--on)}select{padding:8px 10px;max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px 48px;align-items:start}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{border-bottom:1px solid var(--line);padding:16px 0 0;background:var(--bg)}.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}.top label{font-weight:600;margin-right:8px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px}nav a{flex:none;padding:11px 14px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:4px solid transparent}nav a[aria-current]{color:var(--blue);border-color:var(--blue)}nav a:focus-visible{outline-offset:-3px}
+main.in{padding:30px 20px 64px}
+.verdict{background:var(--tint);border-radius:12px;padding:20px 22px;margin-bottom:28px}.verdict p{margin:0}.verdict.bad{background:light-dark(#ffe5ea,#4a1f2b)}.verdict .big{font-size:clamp(22px,3.2vw,28px);font-weight:700;line-height:1.35;margin-bottom:4px;max-width:none}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}.card h3{display:flex;gap:10px;align-items:center;margin-bottom:6px;font-size:19px}.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.pill{margin-left:auto;flex:none;border-radius:99px;padding:2px 13px;font-size:15px;font-weight:700;background:var(--tint);color:var(--blue)}.pill.no{background:light-dark(#ffe5ea,#4a1f2b);color:var(--red)}
+.fx{font:italic 20px/1.5 Cambria,"Times New Roman",serif}.fr{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.3}.fr>span:first-child{border-bottom:1.5px solid;padding:0 6px 1px}.fr>span+span{padding:1px 6px 0}.fx mark{background:light-dark(#ffe27a,#6b5510);color:inherit;border-radius:4px;padding:0 3px}
+.gauge{position:relative;height:14px;border-radius:7px;background:var(--soft);margin:10px 0 4px;overflow:hidden}.gauge i{position:absolute;inset:0 auto 0 0;background:var(--g)}.gauge u{position:absolute;left:40%;top:0;bottom:0;width:3px;background:var(--ink)}
+textarea{width:100%;height:220px;font:17px/1.5 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);resize:vertical}label{font-weight:600}
+svg,canvas{display:block;width:100%}input[type=range]{width:100%;accent-color:var(--blue);padding:0;border:0;background:none}input[type=text],input[type=number]{padding:8px 12px}
+.abc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 32px;margin-bottom:20px}.abc p{margin:0 0 8px}.warn{border:2px solid var(--red);border-radius:10px;padding:12px 16px;max-width:none}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chk label{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:400;margin-right:8px}.chk input{width:20px;min-height:20px;accent-color:var(--c)}.chk b{width:22px;height:5px;background:var(--c);border-radius:3px}
+</style>
+<header><div class="in"><div class="top"><div><h1>식 검사기</h1><a class="s" href="https://goru-study.github.io/#lab" style="color:var(--blue)">고루의 탐구 도구</a></div><div><label for="set">자료</label><select id="set"></select></div></div>
+<nav id="nav" aria-label="페이지"><a href="#check">검사</a><a href="#fix">식 고치기</a><a href="#graph">그래프</a><a href="#space">3D</a><a href="#next">다음 실험</a><a href="#trust">믿을 수 있나</a></nav></div></header>
+<main class="in">
+<section id="p-check">
+<div class="verdict" id="vb"><p class="big" id="say" aria-live="polite"></p><p id="why"></p></div><p class="warn" id="odd" hidden></p>
+<div class="abc"><p><b>효소(E)</b>에 <b>기질(S)</b>이 붙으면 <b>복합체(C)</b>가 돼요. 복합체가 많을수록 반응이 빨라요.</p><p>C를 계산하는 식은 여러 개예요. 자료에 잘 맞는 식이 정말 맞는 식인지 여기서 검사해요.</p><p><b>K</b>는 식마다 자료에 맞춰 찾는 상수예요. 작을수록 효소와 기질이 잘 붙어요.</p></div>
+<div class="cols"><div><h3>식마다 얼마나 틀렸을까?</h3><p class="m s" id="gx">막대는 식과 자료의 차이예요. 검은 선을 넘으면 측정 오차만으로는 설명할 수 없어서 틀린 식이에요.</p><div id="rows"></div><div class="row"><button id="copy">결과 글로 복사</button><span class="s m" id="cmsg" role="status"></span></div></div>
+<div><h3><label for="data" id="dl"></label></h3><textarea id="data" spellcheck="false"></textarea><p class="s m" id="msg" style="margin-top:8px"></p><label class="s" for="file">파일에서 불러오기 (.csv, .txt)</label><input type="file" id="file" accept=".csv,.txt,.tsv" style="border:0;width:100%;padding:8px 0"></div></div></section>
+<section id="p-fix" hidden><h2>식 고치기</h2><p class="m" id="fsay"></p>
+<div id="fauto"><h3>1. 원래 식은 어디서 틀렸을까?</h3><div id="miss"></div><h3 style="margin-top:28px">2. 원리를 하나씩 더해 보기</h3><p class="m">노란색이 원래 식에서 바뀐 부분이에요.</p><div class="cols" id="cards" style="gap:14px"></div></div>
+<h3 style="margin-top:28px" id="fh3">3. 직접 고쳐 보기</h3><div class="cols"><div>
+<label for="fm">고칠 식</label><div class="row" style="margin-top:6px"><select id="fm"></select></div>
+<div id="mybox"><label for="my">식 쓰기</label><div class="row" style="margin:6px 0"><input type="text" id="my" style="flex:1 1 220px" autocomplete="off" spellcheck="false"><button id="myb">넣기</button></div><p class="s m" id="mymsg"></p></div>
+<div id="sl"></div><div class="row"><button class="go" id="best">가장 잘 맞는 값 찾기</button></div><div id="now"></div></div>
+<div><svg id="fsvg" role="img" aria-label="고친 식의 예측과 잰 값 비교"></svg><p class="s m">가로는 잰 값, 세로는 식이 예측한 값이에요. 점이 선 위에 모일수록 잘 맞는 식이에요.</p></div></div></section>
+<section id="p-graph" hidden><h2>그래프로 보기</h2><p class="m">점은 실제로 잰 값, 선은 식의 예측이에요. 선이 점을 지나지 않으면 틀린 식이에요.</p>
+<div class="row seg" id="gk"></div><div class="row chk" id="gc"></div><svg id="gsvg" role="img" aria-label="식의 예측 곡선과 잰 값"></svg><div class="row" style="margin:10px 0 0"><button class="pic" data-p="gsvg">그림으로 저장</button></div><p id="gr" class="s" style="min-height:3.4em;margin:8px 0" aria-live="off"></p>
+<div id="gs"><label for="ge" id="gel"></label><input type="range" id="ge" min="0" max="40" step="1"></div>
+<h3 style="margin-top:32px">새 조건 예측하기</h3><div class="row"><label for="ps">기질 S</label><input type="number" id="ps" min="0" step="any" inputmode="decimal" style="width:7em"><span id="peb" class="row" style="margin:0"><label for="pe">효소 E</label><input type="number" id="pe" min="0" step="any" inputmode="decimal" style="width:7em"></span></div><div id="pred"></div><p class="m" id="pmsg"></p></section>
+<section id="p-space" hidden><h2 id="sh"></h2><p class="m" id="st"></p><div class="row seg" id="sk"></div><div class="row chk" id="sc"></div>
+<canvas id="cv" style="aspect-ratio:1.25;touch-action:pan-y;cursor:grab" role="img" aria-label="돌려 볼 수 있는 3D 그림"></canvas>
+<div class="row" style="margin-top:12px"><button id="rl" aria-label="왼쪽으로 돌리기">◀ 돌리기</button><button id="rr" aria-label="오른쪽으로 돌리기">돌리기 ▶</button><button class="go" id="roll">공 굴리기</button><button class="pic" data-p="cv">그림으로 저장</button></div><p id="sm"></p></section>
+<section id="p-next" hidden><h2>다음엔 어디를 재면 좋을까?</h2><p id="nsay" style="font-size:19px"></p>
+<div class="cols"><div><div id="grid" role="group" aria-label="실험 조건표"></div><p class="s m" id="gcap" style="margin-top:12px"></p></div><div><h3 id="nh"></h3><div id="two"></div><div class="row" style="margin-top:20px"><button class="go" id="add">여기를 2번 재기</button><button id="undo">되돌리기</button><button id="open">정답 보기</button></div><p id="ans" style="font-weight:600"></p><ol id="log" style="padding-left:1.4em"></ol></div></div></section>
+<section id="p-trust" hidden><h2>이 검사기를 얼마나 믿을 수 있을까?</h2><p class="m">정답을 아는 가상 자료와 실제 실험 자료로 시험했어요.</p><div class="cols"><div><h3>추천한 곳을 재면 더 빨리 가려내요</h3><p class="s m">효소가 적은 자료에서 시작해 맞는 식 하나만 남은 비율이에요. 1,000번씩 시험했어요.</p><div id="b1"></div></div><div><h3>숨은 원리를 찾아 맞는 식 하나로 고친 비율</h3><p class="s m">연한 막대는 맞는 식을 포함해 여러 개가 남은 경우예요. 500번씩, 측정 오차는 10%예요.</p><div id="b2"></div></div><div><h3>실제 자료에서도 맞았어요</h3><p>1974년 퓨로마이신 효소 실험 자료(12번 측정)에서 일차함수와 이차함수 추세선은 틀렸다고 나오고 미카엘리스-멘텐식만 남았어요. 구한 상수는 V = 212.7, K = 0.064예요.</p></div><div><h3>믿으면 안 되는 경우</h3><ul id="lim" style="padding-left:1.2em;margin:0"></ul></div></div>
+<h3 style="margin-top:32px">판단하는 방법</h3><ol style="padding-left:1.4em;max-width:62ch"><li>손실(오차를 제곱해 평균 낸 값)이 가장 작아지는 상수를 찾아요. 기질, 효소, 복합체 자료는 log 값으로 계산해요.</li><li>같은 조건을 두 번 잰 값의 차이로 측정 오차의 크기를 구해요.</li><li>식과 자료의 차이를 측정 오차로 나눠요. 이 값이 기준보다 크면 틀린 식이에요. 통계학의 F 검정이고, 맞는 식을 틀렸다고 할 확률이 5%가 되게 기준을 정해요.</li><li>후보가 모두 틀리면 원리를 하나씩 더한 식으로 다시 검사해요.</li></ol></section>
+</main>
+<style>
+#grid{display:grid;grid-template-columns:3.2em repeat(7,minmax(0,1fr));gap:4px;font-size:15px}#grid>span{display:grid;place-items:center;color:var(--mut)}#grid button{min-height:0;aspect-ratio:1;padding:0;border:0;font-size:clamp(12px,3.2vw,16px);position:relative;border-radius:6px;color:var(--ink)}#grid button:disabled{opacity:1}#grid .best{outline:4px solid var(--ink);outline-offset:-1px;z-index:1}#grid .done{padding-top:9px}#grid .done::after{content:"";position:absolute;left:calc(50% - 4px);top:4px;width:8px;height:8px;border-radius:50%;background:var(--ink)}#grid .l0{background:var(--soft);color:var(--mut)}#grid .l1{background:light-dark(#cfdcff,#2a3b70)}#grid .l2{background:light-dark(#8fb0ff,#3d5cb5)}#grid .l3{background:light-dark(#1d4ed8,#a9c3ff);color:light-dark(#fff,#0d1530)}
+.bar{margin:0 0 14px}.bar p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;max-width:none}.bar div{display:flex;height:16px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{height:100%}
+</style>
+<script>
+{
+// ===== 계산 부분 =====
+const bis=(g,hi)=>{let lo=0;for(let i=0;i<32;i++){const m=(lo+hi)/2;if(g(m)>0)hi=m;else lo=m}return (lo+hi)/2};
+const quad=(S,E,K)=>{const b=E+S+K;return 2*E*S/(b+Math.sqrt(Math.max(0,b*b-4*E*S)))};
+// 세 칸 자료(기질, 효소, 복합체)의 후보 식
+const MODELS={
+ mm:{name:'미카엘리스-멘텐식',tex:'C = ES / (S + K)',p:['K'],f:(S,E,[K])=>E*S/(S+K)},
+ quad:{name:'근의 공식으로 구한 식',tex:'(E − C)(S − C) = KC',p:['K'],f:(S,E,[K])=>quad(S,E,K)},
+ half:{name:'E를 분모에 더한 식',tex:'C = ES / (S + E + K)',p:['K'],f:(S,E,[K])=>E*S/(S+E+K)}
+};
+// 후보가 모두 틀렸을 때 시도하는 식. (E − C)(S − C) = KC에 원리를 하나씩 더했다
+const FIX={
+ inhib:{name:'기질이 많으면 효소가 막히는 식',tex:'K 자리에 K + s²/A (s는 남은 기질)',p:['K','A'],f:(S,E,[K,A])=>{const s=bis(s=>{const C=E*s/(K+s+s*s/A);return s+C+2*C*s/A-S},S);return E*s/(K+s+s*s/A)}},
+ dead:{name:'효소의 일부만 작동하는 식',tex:'E 자리에 A × E (A는 1보다 작음)',p:['K','A'],max:1,f:(S,E,[K,A])=>quad(S,A*E,K)},
+ coop:{name:'기질이 함께 결합할수록 잘 붙는 식',tex:'C = E sᴬ / (Kᴬ + sᴬ) (s는 남은 기질)',p:['K','A'],max:6,f:(S,E,[K,A])=>{const s=bis(s=>{const q=Math.pow(s/K,A);return s+E*q/(1+q)-S},S);const q=Math.pow(s/K,A);return E*q/(1+q)}}
+};
+// 두 칸 자료(기질, 반응 속도)의 후보 식. basis는 곱해지는 상수(V 등)를 뺀 모양
+const M2={
+ line:{name:'일차함수 추세선',tex:'v = aS + b',lin:['a','b'],p:[],basis:S=>[S,1]},
+ para:{name:'이차함수 추세선',tex:'v = aS² + bS + c',lin:['a','b','c'],p:[],basis:S=>[S*S,S,1]},
+ mm:{name:'미카엘리스-멘텐식',tex:'v = VS / (K + S)',lin:['V'],p:['K'],basis:(S,[K])=>[S/(K+S)]}
+};
+const F2={
+ inhib:{name:'기질이 많으면 효소가 막히는 식',tex:'v = VS / (K + S + S²/A)',lin:['V'],p:['K','A'],basis:(S,[K,A])=>[S/(K+S+S*S/A)]},
+ coop:{name:'기질이 함께 결합할수록 잘 붙는 식',tex:'v = VSᴬ / (Kᴬ + Sᴬ)',lin:['V'],p:['K','A'],max:6,free:1,basis:(S,[K,A])=>{const q=Math.pow(S/K,A);return [q/(1+q)]}},
+ back:{name:'효소 없이도 반응이 조금 일어나는 식',tex:'v = VS / (K + S) + B',lin:['V','B'],p:['K'],basis:(S,[K])=>[S/(K+S),1]}
+};
+const lg=x=>Math.log(Math.max(x,1e-12));
+function lsq(X,y,w){const k=X[0].length,A=Array.from({length:k},()=>Array(k+1).fill(0));X.forEach((r,i)=>{for(let a=0;a<k;a++){for(let b=0;b<k;b++)A[a][b]+=w[i]*r[a]*r[b];A[a][k]+=w[i]*r[a]*y[i]}});
+ for(let a=0;a<k;a++){let q=a;for(let i=a+1;i<k;i++)if(Math.abs(A[i][a])>Math.abs(A[q][a]))q=i;[A[a],A[q]]=[A[q],A[a]];const v=A[a][a]||1e-30;for(let j=a;j<=k;j++)A[a][j]/=v;for(let i=0;i<k;i++)if(i!==a){const m=A[i][a];for(let j=a;j<=k;j++)A[i][j]-=m*A[a][j]}}
+ return A.map(r=>r[k])}
+function groups(d,two){const m=new Map();for(const r of d){const k=r.S+'|'+r.E;if(!m.has(k))m.set(k,{S:r.S,E:r.E,y:[]});m.get(k).y.push(two?r.C:lg(r.C))}
+ return [...m.values()].map(g=>({...g,n:g.y.length,m:g.y.reduce((a,b)=>a+b)/g.y.length}))}
+// 식이 자료의 평균에서 벗어난 정도(제곱의 합)
+function sse(M,p,G,two){let t=0;if(two){const X=G.map(g=>M.basis(g.S/G.u,p)),c=lsq(X,G.map(g=>g.m),G.map(g=>g.n));G.forEach((g,i)=>{const d=X[i].reduce((a,x,j)=>a+x*c[j],0)-g.m;t+=g.n*d*d});return isFinite(t)?t:1e30}
+ for(const g of G){const c=M.f(g.S,g.E,p);if(!(c>0)||!isFinite(c))return 1e9;const d=lg(c)-g.m;t+=g.n*d*d}return t}
+function search(F,dim,ok,x0){let best=[1/0,x0||[]];
+ if(!x0){if(!dim)return{x:[],v:F([])};for(let a=-3;a<=4;a+=dim===2?.5:.2){if(dim===1){const v=F([a]);if(v<best[0])best=[v,[a]];continue}for(let b=-2.5;b<=4;b+=.5){if(!ok([a,b]))continue;const v=F([a,b]);if(v<best[0])best=[v,[a,b]]}}}else best[0]=F(x0);
+ let [v,x]=best,h=dim===2?.3:.12;const D=dim===2?[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]:[[1],[-1]];
+ while(h>2e-3){let mv=false;for(const d of D){const q=x.map((c,i)=>c+h*d[i]);if(q.some(c=>Math.abs(c)>7)||!ok(q))continue;const w=F(q);if(w<v-1e-12){v=w;x=q;mv=true}}if(!mv)h/=2}
+ return{x,v}}
+function fit(M,G,two){const ok=q=>!M.max||q.length<2||Math.exp(q[1])<=M.max,r=search(q=>sse(M,q.map(Math.exp),G,two),M.p.length,ok),p=r.x.map(Math.exp);
+ if(!two)return{p,sse:r.v,x:r.x,pred:(S,E)=>M.f(S,E,p)};
+ const c=lsq(G.map(g=>M.basis(g.S/G.u,p)),G.map(g=>g.m),G.map(g=>g.n));return{p,c,sse:r.v,x:r.x,pred:S=>M.basis(S/G.u,p).reduce((a,x,j)=>a+x*c[j],0)}}
+function lgam(z){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-5.395239384953e-6];let y=z,t=z+5.5;t-=(z+.5)*Math.log(t);let s=1.000000000190015;for(const q of c)s+=q/++y;return -t+Math.log(2.5066282746310005*s/z)}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));
+ const cf=(x,a,b)=>{let c=1,d=1-(a+b)*x/(a+1);d=1/(Math.abs(d)<1e-30?1e-30:d);let h=d;for(let m=1;m<300;m++){let k=m*(b-m)*x/((a+2*m-1)*(a+2*m));d=1+k*d;c=1+k/c;d=1/(d||1e-30);h*=d*c;k=-(a+m)*(a+b+m)*x/((a+2*m)*(a+2*m+1));d=1+k*d;c=1+k/c;d=1/(d||1e-30);const e=d*c;h*=e;if(Math.abs(e-1)<1e-10)break}return h};
+ return x<(a+1)/(a+b+2)?bt*cf(x,a,b)/a:1-bt*cf(1-x,b,a)/b}
+const fP=(F,a,b)=>ibeta(b/(b+a*F),b/2,a/2);                       // 비가 F보다 클 확률
+const fCrit=(a,b)=>{let lo=0,hi=1e4;for(let i=0;i<60;i++){const m=(lo+hi)/2;fP(m,a,b)>.05?lo=m:hi=m}return hi};
+// K의 95% 범위: 손실이 뚜렷하게 커지지 않는 K를 양쪽으로 찾는다
+function range(r,G,two,s2,dfe){const M=r.M;if(!M.p.length)return null;const lim=r.sse+s2*fCrit(1,dfe),ok=q=>!M.max||Math.exp(q[0])<=M.max,
+  at=k=>M.p.length===1?sse(M,[Math.exp(k)],G,two):search(q=>sse(M,[Math.exp(k),Math.exp(q[0])],G,two),1,ok,[r.x[1]]).v;
+ return [-1,1].map(sg=>{let a=0,b=.05;while(b<6&&at(r.x[0]+sg*b)<lim){a=b;b*=1.8}if(b>=6)return sg<0?0:1/0;for(let i=0;i<12;i++){const m=(a+b)/2;at(r.x[0]+sg*m)<lim?a=m:b=m}return Math.exp(r.x[0]+sg*b)})}
+// 같은 조건인데 유난히 많이 다른 값 찾기
+function odd(G,pe,dfe){const q=G.filter(g=>g.n>1);let w=null;for(const g of q){const ss=g.y.reduce((a,y)=>a+(y-g.m)**2,0),df=g.n-1,R=(pe-ss)/(dfe-df);if(dfe-df<4||R<=0)continue;const P=fP(ss/df/R,df,dfe-df)*q.length;if(P<.01&&(!w||P<w.P))w={P,g}}return w&&w.g}
+function analyze(d,two=false,quick=false,my=null){const G=groups(d,two);G.u=two?Math.sqrt(Math.min(...G.map(g=>g.S))*Math.max(...G.map(g=>g.S))):1;if(my)my.u=G.u;let pe=0,dfe=0;for(const g of G){for(const y of g.y)pe+=(y-g.m)**2;dfe+=g.n-1}
+ const s2=dfe?pe/dfe:0,run=set=>Object.entries(set).map(([id,M])=>{const r=fit(M,G,two),df=G.length-M.p.length-(M.lin?M.lin.length:0);let P=null;
+   if(dfe>=3&&df>0&&pe>0)P=fP((r.sse/df)/s2,df,dfe);return{id,M,...r,df,ratio:df>0&&s2?r.sse/df/s2:null,crit:df>0&&dfe>=3?fCrit(df,dfe):null,loss:(r.sse+pe)/d.length,P}}).sort((a,b)=>(a.sse/Math.max(1,a.df))-(b.sse/Math.max(1,b.df)));
+ const base=run({...(two?M2:MODELS),...(my?{my}:{})}),can=base.some(r=>r.P!==null),wrong=can&&base.every(r=>r.P!==null&&r.P<.05),fixes=wrong?run(two?F2:FIX):[];
+ const live=(wrong?fixes:base).filter(r=>r.P!==null&&r.P>=.05);if(!quick)for(const r of live)r.ci=range(r,G,two,s2,dfe);
+ return{two,G,base,can,wrong,fixes,live,dfe,s2,odd:quick?null:odd(G,pe,dfe)}}
+const GRID=[.1,.2,.5,1,2,5,10];
+function nextPoint(a){let L=a.wrong?a.fixes:a.base;if(a.live.length>1)L=a.live;else if(a.live.length)L=[a.live[0],...L.filter(r=>r!==a.live[0])];const [x,y]=L;let b={d:-1};
+ if(a.two){const s=a.G.map(g=>g.S),lo=Math.min(...s),hi=Math.max(...s)*2;for(let i=0;i<=60;i++){const S=+(lo*Math.pow(hi/lo,i/60)).toPrecision(2),d=Math.abs(x.pred(S)-y.pred(S));if(d>b.d)b={d,S}}return{...b,x,y}}
+ const map=GRID.map(E=>GRID.map(S=>{const d=Math.abs(lg(x.pred(S,E))-lg(y.pred(S,E)));if(d>b.d)b={d,S,E};return d}));return{...b,map,x,y}}
+
+// 사용자가 쓴 식 읽기 (eval을 쓰지 않는 작은 계산기)
+function parse(src,vars){const T=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').match(/\d+\.?\d*|\.\d+|[a-zA-Z]+|[-+*\/^()]|\S/g)||[];let i=0;const used=new Set(),bad=m=>{throw Error(m)};
+ const FN={sqrt:Math.sqrt,exp:Math.exp,log:Math.log};
+ const atom=()=>{const t=T[i++];if(t===undefined)bad('식이 중간에 끝났어요.');if(/^[\d.]/.test(t)){const n=+t;return()=>n}
+  if(t==='('){const a=sum();if(T[i++]!==')')bad('닫는 괄호가 없어요.');return a}
+  if(FN[t]){if(T[i++]!=='(')bad(t+' 뒤에는 괄호가 필요해요.');const a=sum();if(T[i++]!==')')bad('닫는 괄호가 없어요.');return v=>FN[t](a(v))}
+  if(vars.includes(t)){used.add(t);return v=>v[t]}
+  if(/^[a-zA-Z]+$/.test(t)&&[...t].every(c=>vars.includes(c))){[...t].forEach(c=>used.add(c));return v=>[...t].reduce((p,c)=>p*v[c],1)}
+  bad(`‘${t}’은 쓸 수 없어요. ${vars.join(', ')}와 숫자를 써 주세요.`)};
+ const pow=()=>{const a=atom();if(T[i]==='^'){i++;const b=neg();return v=>Math.pow(a(v),b(v))}return a},neg=()=>{if(T[i]==='-'){i++;const a=neg();return v=>-a(v)}return pow()};
+ const mul=()=>{let a=neg();for(;;){const t=T[i];if(t==='*'||t==='/'){i++;const l=a,r=neg();a=t==='*'?v=>l(v)*r(v):v=>l(v)/r(v)}else if(t!==undefined&&(t==='('||/^[\w.]/.test(t))){const l=a,r=pow();a=v=>l(v)*r(v)}else return a}};
+ const sum=()=>{let a=mul();while(T[i]==='+'||T[i]==='-'){const t=T[i++],l=a,r=mul();a=t==='+'?v=>l(v)+r(v):v=>l(v)-r(v)}return a};
+ const f=sum();if(i<T.length)bad(`‘${T[i]}’ 앞뒤를 확인해 주세요.`);if(!used.has('S'))bad('식에 기질 S가 들어가야 해요.');return{f,used}}
+function custom(src,two){const {f,used}=parse(src,two?['S','K','A']:['S','E','K','A']);if(used.has('A')&&!used.has('K'))throw Error('상수가 하나면 A 대신 K를 써 주세요.');const p=['K','A'].filter(c=>used.has(c));
+ const m={name:'내가 만든 식',src,p,lin:['V'],u:1};m.basis=(S,[K,A])=>[f({S:S*m.u,K:K*m.u,A})];return two?m:{name:'내가 만든 식',src,p,f:(S,E,[K,A])=>f({S,E,K,A})}}
+// ===== 화면 부분 =====
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=x=>!isFinite(x)?'끝없음':x!==0&&(Math.abs(x)>=1e5||Math.abs(x)<1e-3)?x.toExponential(1):String(+x.toPrecision(3)),times=x=>x<1.05?'같음':(x<10?+x.toFixed(1):Math.round(x))+'배';
+let sd=1;const rnd=()=>{sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const nrm=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd()),un=(a,b)=>+(a+(b-a)*rnd()).toPrecision(2);
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,fx=h=>`<span class="fx">${h}</span>`;
+const TEX={mm:'C = '+fr('ES','S + K'),quad:'(E − C)(S − C) = KC',half:'C = '+fr('ES','S + E + K'),
+ inhib:'(E − C − <mark>막힌 효소</mark>)(남은 S) = KC',dead:'(<mark>A</mark>E − C)(S − C) = KC',coop:'(E − C)(S − C)<sup><mark>A</mark></sup> = K<sup><mark>A</mark></sup>C'};
+const TEX2={line:'v = aS + b',para:'v = aS² + bS + c',mm:'v = '+fr('VS','K + S'),inhib:'v = '+fr('VS','K + S <mark>+ S²/A</mark>'),coop:'v = '+fr('VS<sup><mark>A</mark></sup>','K<sup><mark>A</mark></sup> + S<sup><mark>A</mark></sup>'),back:'v = '+fr('VS','K + S')+' <mark>+ B</mark>'};
+const WHY={inhib:'기질이 너무 많으면 기질이 효소를 막아서 복합체가 오히려 줄어요.',dead:'넣은 효소 중 A만큼만 살아서 일해요. A가 0.5면 절반만 일해요.',coop:'기질 하나가 붙으면 다음 기질이 더 잘 붙어요. A가 클수록 그 효과가 커요.',back:'효소와 상관없이 B만큼의 반응이 늘 일어나요.'};
+const low=[[.3,.05],[1,.05],[2.5,.05],[.3,.2],[1,.2],[2.5,.2]],wide=[.1,.5,2,10].flatMap(S=>[.1,1,10].map(E=>[S,E]));
+const REAL='0.02, 76\n0.02, 47\n0.06, 97\n0.06, 107\n0.11, 123\n0.11, 139\n0.22, 159\n0.22, 152\n0.56, 191\n0.56, 201\n1.1, 207\n1.1, 200';
+const SETS=[{name:'효소가 적은 자료 (가상)',seed:5,truth:{id:'quad',p:[1]},pts:low,note:'가상 자료예요.'},{name:'숨은 원리가 있는 자료 (가상)',seed:4,truth:{id:'inhib',p:[1,5]},pts:wide,note:'가상 자료예요.'},{name:'비밀 실험 (정답 맞히기)',secret:1,pts:low,note:'정답을 숨긴 가상 자료예요. ‘다음 실험’에서 더 재며 정답을 맞혀 보세요.'},{name:'실제 효소 실험 자료 (1974년)',raw:REAL,note:'퓨로마이신 효소 실험 자료예요. (Treloar, R의 Puromycin 자료) 기질은 ppm, 속도는 1분당 방사능 계수예요.'},{name:'내 자료 넣기',raw:'',note:'엑셀에서 칸을 복사해 붙여도 돼요. 넣은 자료는 이 기기에만 저장돼요. 효소의 양을 바꾸지 않았으면 기질과 속도 두 칸만 넣으면 돼요.'}];
+const ALL={...MODELS,...FIX},PAGES=['check','fix','graph','space','next','trust'];
+let st={},A=null,N=null,D=[],ALLR=[],MY=null,F=null;
+const val=(S,E)=>ALL[st.truth.id].f(S,E,st.truth.p),meas=(S,E)=>`${S}, ${E}, ${num(val(S,E)*Math.exp(.1*nrm()))}`;
+function load(i){const s=SETS[i];sd=s.secret?Date.now()|0:s.seed||1;st={v:3,set:i,truth:s.truth||null,hist:[],log:[],open:false,src:'',fm:'',fp:null,off:[],off3:['half'],gx:'S',ge:20,sk:'shape',yaw:-.7,two:null};
+ if(s.secret){const id=['quad','inhib','dead','coop'][rnd()*4|0];st.truth={id,p:[un(.5,2),...(id==='inhib'?[un(2,8)]:id==='dead'?[un(.3,.6)]:id==='coop'?[un(1.7,2.5)]:[])]}}
+ $('data').value=s.raw??s.pts.flatMap(([S,E])=>[meas(S,E),meas(S,E)]).join('\n');$('ps').value=s.raw===REAL?'0.4':s.raw===''?'':'5';$('pe').value='5';$('my').value='';$('mymsg').textContent='';run('처음');still('E')}
+function still(k){const v=[...new Set(D.map(r=>r[k]))].filter(x=>x>=.1&&x<=10).sort((a,b)=>a-b),m=v[v.length>>1];if(m){st.ge=Math.round(40*Math.log(m/.1)/Math.log(100));if(page()==='graph')show()}}
+function read(){const d=[];let bad=0,w=0;$('data').value.split('\n').forEach(l=>{if(!l.trim())return;const v=l.trim().split(/[\s,;]+/).map(Number);if(v.some(isNaN)){if(d.length||bad)bad++;else bad+=/\d/.test(l)?1:0;return}
+  if(!w&&(v.length===2||v.length===3))w=v.length;if(v.length!==w||v.some(x=>!isFinite(x))||v[0]<=0||(w===3&&(v[1]<=0||v[2]<=0))){bad++;return}d.push({S:v[0],E:w===3?v[1]:0,C:v[w-1]})});return{d,bad,two:w===2}}
+const span=k=>{const v=D.map(r=>r[k]);return[Math.min(...v),Math.max(...v)]};
+function empty(){let b=null;for(const S of [.1,10])for(const E of [.1,10]){const q=Math.min(...D.map(r=>Math.hypot(Math.log(r.S/S),Math.log(r.E/E))));if(q>1.4&&(!b||q>b.q))b={q,S,E}}return b}
+const nm=r=>r.M.name,tex=r=>r.id==='my'?esc((A.two?'v = V × (':'C = ')+r.M.src+(A.two?')':'')):(A.two?TEX2:TEX)[r.id],isNo=r=>r.P!==null&&r.P<.05,okr=r=>r.P!==null&&r.P>=.05;
+function verdict(){const L=A.live;if(!A.can)return['아직 가려낼 수 없어요','같은 조건을 두 번씩 잰 자료가 세 쌍 이상 필요해요. 그래야 측정 오차의 크기를 알 수 있어요.'];
+ if(!A.wrong)return L.length>1?[`식 ${L.length}개가 모두 잘 맞아요`,'그래서 아직 어느 식도 믿을 수 없어요. ‘다음 실험’에서 식을 가려낼 곳을 재 보세요.']:[`맞는 식은 하나, ${nm(L[0])}`,N.gap?'하지만 재지 않은 곳에 다른 원리가 숨어 있을 수 있어요. ‘다음 실험’에서 확인해 보세요.':'나머지 식은 측정 오차로 설명할 수 없을 만큼 자료와 달라요.'];
+ return!L.length?['맞는 식이 하나도 없어요','원래 식도, 고친 식도 모두 틀렸어요. 목록에 없는 원리가 있거나 잘못 적은 값이 있을 수 있어요.']:['원래 식이 모두 틀렸어요',L.length>1?`고친 식 ${L.length}개가 가능해요. ‘다음 실험’에서 하나로 좁혀 보세요.`:`‘${nm(L[0])}’으로 고치면 맞아요. ‘식 고치기’에서 볼 수 있어요.`]}
+const uk=(r,i)=>A.two&&!(i&&(r.id==='coop'||r.id==='my'))?A.G.u:1;
+function pars(r){const u=A.two?A.G.u:1;return[...(r.M.lin||[]).map((n,i)=>`${n} = ${num(r.c[i]/(r.id==='line'?[u,1]:r.id==='para'?[u*u,u,1]:[1,1])[i])}`),...r.M.p.map((n,i)=>`${n} = ${num(r.p[i]*uk(r,i))}`+(!i&&r.ci?` (범위 ${num(r.ci[0]*uk(r,i))}~${num(r.ci[1]*uk(r,i))})`:''))].join(', ')}
+const state=r=>r.P===null?'판정 보류':isNo(r)?'틀림':'가능';
+const gauge=(q,c)=>q===null?'':`<div class="gauge" style="--g:${q>c?'var(--red)':'var(--blue)'}"><i style="width:${Math.min(100,q/c*40)}%"></i><u></u></div>`;
+function run(tag){const q=read();D=q.d;const s=SETS[st.set],two=q.two;if(!$('set').options.length)$('set').innerHTML=SETS.map((x,i)=>`<option value="${i}">${x.name}</option>`).join('');$('set').value=st.set;
+ $('dl').textContent=two?'자료: 기질 S, 반응 속도 v':'자료: 기질 S, 효소 E, 복합체 C';$('msg').textContent=`${s.note} 읽은 자료 ${D.length}개`+(q.bad?`, 읽지 못한 줄 ${q.bad}개. 한 줄에 0보다 큰 숫자를 ${two?2:3}개 적어 주세요.`:'.');
+ if(st.two!==two){st.two=two;st.fm='';st.fp=null;st.off=[];st.off3=['half'];st.src='';$('my').value=''}
+ MY=null;if(st.src)try{MY=custom(st.src,two)}catch{st.src=''}
+ A=N=null;if(new Set(D.map(r=>r.S+'|'+r.E)).size>=4){A=analyze(D,two,false,MY);N=nextPoint(A);if(!two&&A.live.length===1){const e=empty();if(e)N={...N,...e,gap:1}}
+  // 고치기 페이지에서 쓸 모든 식
+  const have=[...A.fixes,...A.base];ALLR=[...have];for(const[id,M]of Object.entries(two?F2:FIX))if(!have.some(r=>r.id===id)){const f=fit(M,A.G,two);ALLR.push({id,M,...f,P:undefined})}
+  if(tag)st.log.push([tag,A.live.length,A.wrong])}
+ show()}
+const page=()=>{const h=location.hash.slice(1);return PAGES.includes(h)?h:'check'};
+function show(){const g=page();for(const p of PAGES)$('p-'+p).hidden=p!==g;for(const a of $('nav').children)a.toggleAttribute('aria-current',a.hash==='#'+g);if(g==='check')dCheck();if(g==='trust')return;
+ if(!A&&g!=='check'){$('p-'+g).hidden=true;$('p-check').hidden=false;dCheck();return}({fix:dFix,graph:dGraph,space:dSpace,next:dNext}[g]||(()=>{}))()}
+function dCheck(){$('copy').disabled=!A;$('gx').hidden=!A;if(!A){$('vb').className='verdict';$('say').textContent='자료를 넣어 주세요';$('why').textContent='서로 다른 조건이 네 가지 이상 필요해요. 같은 조건을 두 번씩 재서 넣으면 틀린 식을 가려낼 수 있어요.';$('rows').innerHTML='<p class="m">자료를 넣으면 여기서 식을 비교해요.</p>';$('odd').hidden=true;return}
+ const[a,b]=verdict();$('say').textContent=a;$('why').textContent=b;$('vb').className='verdict'+(A.wrong?' bad':'');
+ const o=A.odd;$('odd').hidden=!o;if(o)$('odd').textContent=`기질 ${o.S}${A.two?'':`, 효소 ${o.E}`}에서 잰 값(${o.y.map(v=>num(A.two?v:Math.exp(v))).join(', ')})이 서로 너무 달라요. 잘못 적은 값인지 확인해 주세요. 이유 없이 지우면 안 돼요.`;
+ $('rows').innerHTML=[...A.fixes,...A.base].map(r=>`<div class="card" style="--c:var(--c-${r.id})"><h3><span class="dot"></span>${esc(nm(r))}<span class="pill ${isNo(r)?'no':''}">${state(r)}</span></h3>${fx(tex(r))}${gauge(r.ratio,r.crit)}<p class="s m" style="margin:0">${r.ratio===null||r.crit===null?'':`차이는 측정 오차의 ${num(r.ratio)}배예요. 기준은 ${num(r.crit)}배예요.<br>`}${pars(r)}</p></div>`).join('')}
+// ---- 식 고치기
+const px=(r,g)=>r.pred(g.S,g.E),mv=g=>A.two?g.m:Math.exp(g.m);
+function dFix(){const w=A.wrong,b=A.base.find(r=>r.id!=='my')||A.base[0];$('fauto').hidden=!w;$('fh3').textContent=w?'3. 직접 고쳐 보기':'직접 고쳐 보기';
+ $('fsay').innerHTML=w?'원래 식이 모두 틀려서 자동으로 고쳐 봤어요. 아래에서 과정을 볼 수 있고, 직접 고쳐 볼 수도 있어요.':(A.live.length?`지금은 ${A.live.length}개 식이 자료와 맞아서 자동으로 고치지 않았어요. 아래에서 직접 바꿔 볼 수는 있어요. `:'측정 오차를 몰라서 자동으로 고칠 수 없어요. ')+'자동으로 고치는 과정을 보려면 <button id="demo">숨은 원리가 있는 자료 열기</button>';
+ if($('demo'))$('demo').onclick=()=>load(1);
+ if(w){const q=[...A.G].map(g=>({g,p:px(b,g),m:mv(g)})).map(o=>({...o,d:A.two?Math.abs(o.p-o.m):Math.abs(lg(o.p)-o.g.m)})).sort((x,y)=>y.d-x.d).slice(0,3),mx=Math.max(...q.flatMap(o=>[o.p,o.m]));
+  $('miss').innerHTML=`<p>원래 식 가운데 가장 나은 ‘${esc(nm(b))}’도 이 조건에서 크게 틀렸어요.</p>`+q.map(o=>`<div class="card"><b>기질 ${o.g.S}${A.two?'':`, 효소 ${o.g.E}`}</b>${[['식의 예측',o.p,'var(--red)'],['실제로 잰 값',o.m,'var(--ink)']].map(([n,v,c])=>`<div class="bar" style="margin:6px 0"><p class="s"><span>${n}</span><b>${num(v)}</b></p><div><i style="width:${Math.max(1,v/Math.max(o.p,o.m)*100)}%;background:${c}"></i></div></div>`).join('')}</div>`).join('');
+  $('cards').innerHTML=A.fixes.map(r=>`<div class="card" style="--c:var(--c-${r.id});margin:0"><h3><span class="dot"></span>${esc(nm(r))}<span class="pill ${isNo(r)?'no':''}">${okr(r)?'고쳐짐':'틀림'}</span></h3><p>${WHY[r.id]}</p>${fx(tex(r))}${gauge(r.ratio,r.crit)}<p class="s m" style="margin:0">차이가 측정 오차의 ${num(b.ratio)}배에서 ${num(r.ratio)}배로 ${r.ratio<b.ratio?'줄었어요':'늘었어요'}. ${pars(r)}</p></div>`).join('')}
+ if(!ALLR.some(r=>r.id===st.fm)&&st.fm!=='my')st.fm=(A.live[0]||ALLR[0]).id;
+ $('fm').innerHTML=ALLR.filter(r=>r.id!=='my').map(r=>`<option value="${r.id}">${esc(nm(r))}</option>`).join('')+'<option value="my">내가 식 만들기</option>';$('fm').value=st.fm;manual()}
+function manual(){const mine=st.fm==='my',r=F=ALLR.find(x=>x.id===st.fm)||null;$('mybox').hidden=!mine;$('best').hidden=!r||!r.M.p.length;
+ if(mine&&!$('mymsg').textContent)$('mymsg').textContent=A.two?'S, K, A와 숫자, sqrt( ), ^를 쓸 수 있어요. V는 자동으로 곱해져요. 예: S/(K+S)':'S, E, K, A와 숫자, sqrt( ), ^를 쓸 수 있어요. 예: E*S/(S+K+E/2)';
+ if(!r){$('sl').innerHTML='';$('now').innerHTML='';$('fsvg').innerHTML='';return}
+ if(!st.fp||st.fp.id!==st.fm||st.fp.x.length!==r.x.length)st.fp={id:st.fm,x:[...r.x]};
+ $('sl').innerHTML=(mine?'':`<p>${fx(tex(r))}</p>`)+(r.M.p.length?r.M.p.map((n,i)=>`<div style="margin-bottom:12px"><label for="sl${i}">${n} = <output id="so${i}"></output></label><input type="range" id="sl${i}" data-i="${i}" min="${r.x[i]-2.5}" max="${Math.min(r.x[i]+2.5,i&&r.M.max?Math.log(r.M.max):9)}" step="0.01" value="${st.fp.x[i]}"></div>`).join(''):'<p class="m">이 식은 상수를 계산으로 바로 구해서 움직일 값이 없어요.</p>');live()}
+function live(){const r=F;if(!r)return;const p=st.fp.x.map(Math.exp),G=A.G,s=sse(r.M,p,G,A.two),df=G.length-r.M.p.length-(r.M.lin?.length||0),q=A.can&&df>0?s/df/A.s2:null,c=q===null?null:fCrit(df,A.dfe);let pr;
+ if(A.two){const k=lsq(G.map(g=>r.M.basis(g.S/G.u,p)),G.map(g=>g.m),G.map(g=>g.n));pr=S=>r.M.basis(S/G.u,p).reduce((a,x,j)=>a+x*k[j],0)}else pr=(S,E)=>r.M.f(S,E,p);
+ r.M.p.forEach((n,i)=>{$('so'+i).textContent=num(p[i]*uk(r,i))});
+ $('now').innerHTML=q===null?`<p>손실 ${num((s+A.s2*A.dfe)/D.length)}</p>`:`<div class="card"><h3>지금 이 식은<span class="pill ${q>c?'no':''}">${q>c?'틀림':'가능'}</span></h3>${gauge(q,c)}<p style="margin:0">차이가 측정 오차의 <b>${num(q)}배</b>예요. ${num(c)}배보다 작아지면 돼요.</p></div>`;
+ const v=$('fsvg'),W=v.clientWidth||440,H=Math.min(W,440),L=54,B=46,w=W-L-14,h=H-B-12,xs=G.map(mv),ys=G.map(g=>pr(g.S,g.E)),all=[...xs,...ys].filter(x=>isFinite(x)&&(A.two||x>0)),lo=A.two?Math.min(0,...all):Math.min(...xs)/2,hi=A.two?Math.max(...xs)*1.25:Math.max(...xs)*2,T=x=>A.two?(x-lo)/(hi-lo):Math.log(x/lo)/Math.log(hi/lo),X=x=>L+w*T(x),Y=y=>12+h*(1-Math.max(0,Math.min(1,T(y)||0)));v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';
+ const tk=A.two?ticks(hi):[.001,.01,.1,1,10,100].filter(t=>t>=lo&&t<=hi);let o=tk.map(t=>`<line x1="${L}" x2="${L+w}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(t)+5}" text-anchor="end">${t}</text><text x="${X(t)}" y="${H-24}" text-anchor="middle">${t}</text>`).join('')+`<line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke="var(--mut)" stroke-width="2"/><text x="${L+w/2}" y="${H-4}" text-anchor="middle">잰 값</text><text x="14" y="${12+h/2}" text-anchor="middle" transform="rotate(-90 14 ${12+h/2})">예측한 값</text>`;
+ G.forEach((g,i)=>{o+=`<line x1="${X(xs[i])}" x2="${X(xs[i])}" y1="${Y(xs[i])}" y2="${Y(ys[i])}" stroke="var(--red)" stroke-width="2"/><circle cx="${X(xs[i])}" cy="${Y(ys[i])}" r="7" fill="var(--c-${r.id})" stroke="var(--bg)" stroke-width="2"/>`});v.innerHTML=`<g fill="var(--ink)" font-size="15">${o}</g>`}
+const ticks=m=>{const b=Math.pow(10,Math.floor(Math.log10(m/2))),s=[1,2,5,10].map(q=>q*b).find(q=>m/q<=6)||m;return Array.from({length:Math.floor(m/s)+1},(_,i)=>+(i*s).toPrecision(3))};
+function addMy(){const t=$('my').value.trim();try{if(!t)throw Error('식을 써 주세요.');custom(t,A.two);st.src=t;st.fp=null;$('mymsg').textContent='식을 넣고 가장 잘 맞는 상수를 찾았어요. 검사, 그래프, 3D에도 나와요. 식을 여러 번 바꿔 보면 우연히 맞는 식이 나올 수 있으니, 새로 잰 값으로 꼭 다시 확인하세요.';run()}catch(e){$('mymsg').textContent=e.message}}
+// ---- 그래프
+const pick=()=>{const L=[...A.live];for(const r of A.base)if(L.length<3&&!L.includes(r))L.push(r);const m=[...A.fixes,...A.base].find(r=>r.id==='my');if(m&&!L.includes(m))L.push(m);return L};
+const checks=(L,el,off=st.off)=>{$(el).innerHTML=L.map(r=>`<label style="--c:var(--c-${r.id})"><input type="checkbox" data-id="${r.id}" ${off.includes(r.id)?'':'checked'}><b></b>${esc(nm(r))}${isNo(r)?' (틀림)':''}</label>`).join('')};
+let GX=null;
+function dGraph(){const two=A.two,x=two?'S':st.gx,L=pick(),V=L.filter(r=>!st.off.includes(r.id)),o=.1*Math.pow(100,st.ge/40),fixd=+o.toPrecision(2),nx=x==='S'?'기질':'효소',nf=x==='S'?'효소':'기질';$('gk').hidden=$('gs').hidden=two;$('peb').hidden=two;checks(L,'gc');
+ $('gk').innerHTML=[['S','기질을 바꾸면?'],['E','효소를 바꾸면?']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===x}">${n}</button>`).join('');$('ge').value=st.ge;$('gel').textContent=`${nf}의 양을 ${fixd}로 고정`;
+ const f=(r,q)=>two?r.pred(q):x==='S'?r.pred(q,fixd):r.pred(fixd,q),ok=x==='S'?'E':'S',pts=D.filter(r=>two||Math.abs(Math.log(r[ok]/fixd))<.13),v=$('gsvg'),W=v.clientWidth||600,H=Math.max(320,Math.min(480,W*.6)),B=52,Lm=58,w=W-Lm-16,h=H-B-12,[lo,hi]=span(x),x1=two?Math.max(hi,N.S)*1.08:10,xs=Array.from({length:101},(_,i)=>two?x1*Math.max(i,.2)/100:.1*Math.pow(100,i/100)),cu=V.map(r=>xs.map(q=>f(r,q)));
+ const ref=[...pts.map(r=>r.C),...(two?D.map(r=>r.C):cu.flat())],ym=(Math.max(...ref,1e-9))*1.12,X=q=>Lm+w*(two?q/x1:Math.log(q/.1)/Math.log(100)),Y=c=>12+h*(1-c/ym);v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';
+ const a=Math.max(Lm,X(two?lo:Math.max(lo,.1))),b=Math.min(Lm+w,X(hi));let g=`<rect x="${a}" y="12" width="${Math.max(0,b-a)}" height="${h}" fill="var(--soft)"/><text x="${a+8}" y="32" fill="var(--mut)">잰 범위</text>`;for(const t of ticks(ym))g+=`<line x1="${Lm}" x2="${Lm+w}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${Lm-10}" y="${Y(t)+5}" text-anchor="end">${t}</text>`;
+ for(const t of two?ticks(x1):[.1,.3,1,3,10])g+=`<text x="${X(t)}" y="${H-28}" text-anchor="middle">${t}</text>`;g+=`<text x="${Lm+w/2}" y="${H-6}" text-anchor="middle">${nx}의 양</text><text x="15" y="${12+h/2}" text-anchor="middle" transform="rotate(-90 15 ${12+h/2})">${two?'반응 속도':'복합체의 양'}</text><clipPath id="cp"><rect x="${Lm}" y="4" width="${w}" height="${h+9}"/></clipPath><g clip-path="url(#cp)">`+V.map((r,i)=>`<polyline points="${xs.map((q,j)=>X(q).toFixed(1)+','+Y(cu[i][j]).toFixed(1)).join(' ')}" fill="none" stroke="var(--c-${r.id})" stroke-width="4" ${isNo(r)?'stroke-dasharray="9 7"':''}/>`).join('')+'</g>'+pts.map(r=>`<circle cx="${X(r[x])}" cy="${Y(r.C)}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`).join('')+'<line id="hl" y1="12" y2="'+(12+h)+'" stroke="var(--ink)" stroke-width="1.5" visibility="hidden"/>';
+ v.innerHTML=`<g fill="var(--ink)" font-size="15">${g}</g>`;const hint=(pts.length?'':`${nf} ${fixd}에서는 잰 값이 없어서 점이 없어요. `)+'그래프 위를 짚으면 그 자리의 값을 읽을 수 있어요.';$('gr').textContent=hint;
+ GX=e=>{const q=(e.clientX-v.getBoundingClientRect().left-Lm)/w;if(q<0||q>1)return;const z=two?q*x1:.1*Math.pow(100,q);$('hl').setAttribute('x1',X(z));$('hl').setAttribute('x2',X(z));$('hl').setAttribute('visibility','visible');$('gr').textContent=`${nx} ${num(z)}일 때: `+V.map(r=>`${nm(r)} ${num(f(r,z))}`).join(', ')};pred()}
+function pred(){const S=+$('ps').value,E=+$('pe').value;if(!(S>0)||(!A.two&&!(E>0))){$('pred').innerHTML='';$('pmsg').textContent='0보다 큰 숫자를 넣어 주세요.';return}const L=A.live.length?A.live:A.can?[]:A.base,p=L.map(r=>r.pred(S,E)),mx=Math.max(...p),q=mx/Math.min(...p),[a,b]=span('S'),[c,d]=span('E'),out=S<a||S>b||(!A.two&&(E<c||E>d));
+ $('pred').innerHTML=L.map((r,i)=>`<div class="bar"><p><span>${esc(nm(r))}</span><b>${num(p[i])}</b></p><div><i style="width:${Math.max(0,p[i]/mx*100)}%;background:var(--c-${r.id})"></i></div></div>`).join('');
+ $('pmsg').textContent=!L.length?'맞는 식이 없어서 예측하지 않아요.':(L.length>1&&(q>1.1||q<0)?`식마다 예측이 달라서${q>0?` (최대 ${num(q)}배)`:''} 아직 믿기 어려워요. `:L.length>1?'남은 식들의 예측이 거의 같아요. ':'')+(out?'잰 범위를 벗어난 조건이라 틀릴 수 있어요.':'잰 범위 안의 조건이에요.')}
+// ---- 3D
+const col=(()=>{const e=document.createElement('i');e.hidden=true;document.body.append(e);return n=>{e.style.color=`var(--${n})`;return getComputedStyle(e).color.match(/[\d.]+/g).slice(0,3).map((x,_,a)=>/^color/.test(getComputedStyle(e).color)?x*255:+x)}})();
+let SC=null,ball=null,anim=0;
+function scene(){const cv=$('cv'),W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);if(!W||!SC)return;cv.width=W*dp;cv.height=H*dp;const c=cv.getContext('2d');c.scale(dp,dp);const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),sc=Math.min(W*.31,H*.355),P=(x,y,z)=>{const a=x*cy-y*sy,b=x*sy+y*cy;return[W/2+a*sc,H*.46+b*sc*.5-(z-.5)*sc*1.25,b]},ink=col('ink'),mut=col('mut'),line=col('line'),rgb=(k,a=1)=>`rgba(${k.map(Math.round)},${a})`;
+ const poly=(q,f,s)=>{c.beginPath();q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=.7;c.stroke()}};
+ poly([[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>P(x,y,0)),rgb(col('soft')),rgb(line));const it=[];
+ for(const s of SC.surf){const n=s.z.length;for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const u=k=>-1+2*k/(n-1),z=[s.z[j][i],s.z[j][i+1],s.z[j+1][i+1],s.z[j+1][i]];if(z.some(v=>!isFinite(v)))continue;const q=[P(u(i),u(j),z[0]),P(u(i+1),u(j),z[1]),P(u(i+1),u(j+1),z[2]),P(u(i),u(j+1),z[3])],m=(z[0]+z[2])/2,lit=.82+Math.max(-.25,Math.min(.25,(z[1]-z[0]+z[0]-z[3])*1.6)),k=s.c(m).map(v=>Math.max(0,Math.min(255,v*lit)));it.push([(q[0][2]+q[2][2])/2,()=>poly(q,rgb(k,s.a),rgb(k,Math.min(1,s.a+.25)))])}}
+ for(const p of SC.pts){const q=P(...p.p),b=P(p.p[0],p.p[1],0);it.push([q[2]+.03,()=>{c.strokeStyle=rgb(ink,.45);c.lineWidth=1;c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(q[0],q[1]);c.stroke();c.beginPath();c.arc(q[0],q[1],6,0,7);c.fillStyle=rgb(ink);c.fill();c.strokeStyle=rgb(col('bg'));c.lineWidth=2;c.stroke()}])}
+ it.sort((a,b)=>a[0]-b[0]).forEach(t=>t[1]());
+ if(ball){const q=ball.path.slice(0,ball.n).map(p=>P(p[0],p[1],SC.at(p)+.02));c.strokeStyle=rgb(ink);c.lineWidth=3;c.beginPath();q.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();const e=q.at(-1);if(e){c.beginPath();c.arc(e[0],e[1]-5,10,0,7);c.fillStyle=rgb(col('red'));c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()}}
+ c.font='600 15px "IBM Plex Sans KR",sans-serif';c.textAlign='center';const T=(t,p,k=ink)=>{const w=c.measureText(t).width/2+4,x=Math.max(w,Math.min(W-w,p[0]));c.lineWidth=5;c.strokeStyle=rgb(col('bg'));c.strokeText(t,x,p[1]);c.fillStyle=rgb(k);c.fillText(t,x,p[1])},near=cy>0?1.25:-1.25,nx=sy>0?1.25:-1.25;
+ T(SC.x[1],P(0,near,-.08));T(SC.y[1],P(nx,0,-.08));T(SC.x[0],P(-1,near,-.04),mut);T(SC.x[2],P(1,near,-.04),mut);T(SC.y[0],P(nx,-1,-.04),mut);T(SC.y[2],P(nx,1,-.04),mut)}
+function dSpace(){cancelAnimationFrame(anim);const two=A.two,sh=st.sk==='shape'&&!two;$('sk').hidden=two;$('sk').innerHTML=[['shape','식의 모양'],['loss','손실 지형']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${(k==='shape')===sh}">${n}</button>`).join('');$('roll').hidden=sh;$('sc').hidden=false;
+ if(sh){ball=null;const L=pick();checks(L,'sc',st.off3);$('sh').textContent='식의 모양을 3D로 보기';$('st').textContent='높을수록 복합체가 많아요. 점은 실제로 잰 값이에요. 점에서 떨어진 면이 틀린 식이에요. 손가락이나 마우스로 옆으로 밀면 돌아가요.';const n=25,u=i=>.1*Math.pow(100,i/(n-1)),lo=Math.log(.003),hi=Math.log(12),Z=c=>Math.max(0,Math.min(1.15,(Math.log(c)-lo)/(hi-lo))),t=x=>-1+2*Math.log(x/.1)/Math.log(100);
+  SC={surf:L.filter(r=>!st.off3.includes(r.id)).map(r=>{const k=col('c-'+r.id);return{a:.72,c:()=>k,z:Array.from({length:n},(_,j)=>Array.from({length:n},(_,i)=>Z(r.pred(u(i),u(j)))))}}),pts:A.G.filter(g=>g.S>=.09&&g.S<=11&&g.E>=.04&&g.E<=11).map(g=>({p:[t(g.S),Math.max(-1.3,t(g.E)),Z(Math.exp(g.m))]})),x:['0.1','기질의 양','10'],y:['0.1','효소의 양','10']};$('sm').textContent='높이는 10배마다 같은 간격이에요. 효소가 적은 쪽에서는 면이 겹쳐 있고, 효소가 많은 쪽에서 갈라져요.'}
+ else{const L=two?[ALLR.find(r=>r.id==='mm')]:ALLR.filter(r=>r.M.p.length===2),r=L.find(q=>q.id===st.lf)||A.live.find(q=>q.M.p.length===2)||L[0];$('sc').innerHTML=two?'':`<label for="lf" style="font-weight:600">식</label><select id="lf">${L.map(q=>`<option value="${q.id}">${esc(nm(q))}</option>`).join('')}</select>`;if($('lf')){$('lf').value=r.id;$('lf').style.width='auto';$('lf').onchange=e=>{st.lf=e.target.value;ball=null;dSpace()}}
+  $('sh').textContent='손실 지형에서 공 굴리기';$('st').textContent='상수 두 개를 바꾸면 손실이 어떻게 변하는지 보여 줘요. 높은 곳은 많이 틀린 곳, 가장 낮은 곳이 가장 잘 맞는 상수예요. 공은 손실이 줄어드는 쪽으로 굴러가요. 이 방법이 경사하강법이에요.';
+  const G=A.G,cen=two?[r.x[0],Math.log(r.c[0])]:r.x,W=two?[1.6,.7]:[2.2,r.M.max===1?1.5:r.M.max?1.4:2.2],cb=two||!r.M.max?cen[1]:Math.min(cen[1],Math.log(r.M.max)-W[1]),un2=(a,b)=>[cen[0]+a*W[0],cb+b*W[1]],raw=(a,b)=>{const[x,y]=un2(a,b);if(two){let t=0;for(const g of G){const d=Math.exp(y)*g.S/G.u/(Math.exp(x)+g.S/G.u)-g.m;t+=g.n*d*d}return t}return sse(r.M,[Math.exp(x),Math.exp(y)],G,false)},best=r.sse,ns=A.s2*Math.max(1,G.length)||1e-3,h0=(a,b)=>Math.log((raw(a,b)-best)/ns+1),n=41,z=Array.from({length:n},(_,j)=>Array.from({length:n},(_,i)=>h0(-1+2*i/(n-1),-1+2*j/(n-1)))),mx=(Math.max(...z.flat())||1)/.86,H=p=>h0(p[0],p[1])/mx,lo=col('c-quad'),hi=col('c-half');
+  const nm2=two?['K','V']:r.M.p,v=(i,s)=>num(Math.exp(un2(i?0:s,i?s:0)[i])*(two&&!i?G.u:1));SC={surf:[{a:.92,c:m=>lo.map((q,i)=>q+(hi[i]-q)*Math.min(1,Math.max(0,m)*1.15)),z:z.map(q=>q.map(x=>x/mx))}],pts:[],at:H,raw,x:[v(0,-1),`상수 ${nm2[0]}`,v(0,1)],y:[v(1,-1),`상수 ${nm2[1]}`,v(1,1)],un2,nm2,H,un:two?G.u:1};
+  $('sm').textContent='‘공 굴리기’를 누르면 아무 곳에서나 공이 출발해요. 골짜기가 길고 평평하면 상수를 하나로 정하기 어렵다는 뜻이에요.'}
+ scene()}
+function roll(){cancelAnimationFrame(anim);let p=[Math.random()<.5?-.9:.9,Math.random()*1.6-.8],h=.12;const path=[p.slice()];for(let k=0;k<400&&h>.002;k++){const e=1e-3,g=[(SC.H([p[0]+e,p[1]])-SC.H([p[0]-e,p[1]])),(SC.H([p[0],p[1]+e])-SC.H([p[0],p[1]-e]))],l=Math.hypot(...g)||1,q=p.map((x,i)=>Math.max(-1,Math.min(1,x-h*g[i]/l)));if(SC.H(q)<SC.H(p)-1e-9){p=q;path.push(q);h=Math.min(.09,h*1.1)}else h/=2}
+ ball={path,n:1};const end=()=>{const u=SC.un2(...p),t=u.map((x,i)=>num(Math.exp(x)*(i?1:SC.un)));$('sm').textContent=`${path.length-1}걸음 만에 멈췄어요. 도착한 곳은 ${SC.nm2[0]} = ${t[0]}, ${SC.nm2[1]} = ${t[1]}이에요. 다시 눌러 다른 곳에서 출발해도 같은 곳에 도착하는지 보세요.`};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){ball.n=path.length;scene();end();return}const s=performance.now(),T=Math.min(3000,path.length*70),f=t=>{ball.n=Math.max(1,Math.ceil(Math.min(1,(t-s)/T)*path.length));if(page()!=='space'||!ball)return;scene();ball.n<path.length?anim=requestAnimationFrame(f):end()};anim=requestAnimationFrame(f)}
+// ---- 다음 실험
+function dNext(){const n=N,virt=!!st.truth,two=A.two;$('grid').hidden=two;$('add').hidden=$('undo').hidden=!virt;$('undo').disabled=!st.hist.length;$('open').hidden=!SETS[st.set].secret;$('open').disabled=st.open;
+ $('nsay').innerHTML=(n.gap?`아직 재지 않은 <b>기질 ${n.S}, 효소 ${n.E}</b>를 확인해 보세요.`:`<b>기질 ${n.S}${two?'':`, 효소 ${n.E}`}</b>를 재 보세요. 두 식의 예측이 여기서 가장 달라요.`);
+ const a=n.x.pred(n.S,n.E),b=n.y.pred(n.S,n.E),m=Math.max(a,b);$('nh').textContent=`기질 ${n.S}${two?'':`, 효소 ${n.E}`}에서 두 식의 예측`;$('two').innerHTML=[[n.x,a],[n.y,b]].map(([r,v])=>`<div class="bar"><p><span>${esc(nm(r))}</span><b>${num(v)}</b></p><div><i style="width:${Math.max(0,v/m*100)}%;background:var(--c-${r.id})"></i></div></div>`).join('')+`<p>${n.gap?'두 예측이 비슷해도, 재 봐야 다른 원리가 숨어 있는지 알 수 있어요.':'여기를 재면 둘 중 어느 쪽이 맞는지 알 수 있어요.'}</p>`;
+ if(!two){let h='';for(let j=6;j>=0;j--){h+=`<span>${GRID[j]}</span>`;for(let i=0;i<7;i++){const S=GRID[i],E=GRID[j],q=Math.exp(n.map[j][i]),done=D.some(r=>Math.abs(Math.log(r.S/S))<.12&&Math.abs(Math.log(r.E/E))<.12),be=S===n.S&&E===n.E;h+=`<button data-s="${S}" data-e="${E}" ${virt?'':'disabled'} class="l${q<1.05?0:q<1.3?1:q<2?2:3} ${be?'best':''} ${done?'done':''}" aria-label="기질 ${S}, 효소 ${E}, 예측 차이 ${times(q)}${done?', 이미 잼':''}${be?', 추천':''}">${q<1.05?'':times(q)}</button>`}}
+  $('grid').innerHTML=`<span></span><span style="grid-column:2/-1;justify-content:start;font-weight:600;color:var(--ink)">↑ 효소의 양</span>`+h+'<span></span>'+GRID.map(g=>`<span>${g}</span>`).join('')+'<span></span><span style="grid-column:2/-1;justify-content:end;font-weight:600;color:var(--ink)">기질의 양 →</span>';
+  $('gcap').textContent='칸 하나가 실험 조건 하나예요. 숫자는 두 식의 예측이 몇 배 다른지예요. 빈칸은 거의 같아서 재도 두 식을 구별할 수 없어요. 굵은 테두리가 추천한 곳, 작은 점이 이미 잰 곳이에요.'+(virt?' 칸을 누르면 그 조건을 2번 재요.':'')}
+ else $('gcap').textContent='이 자료는 기질만 바꾼 실험이라 조건표 대신 추천한 값만 보여 줘요. 그래프에서 두 식이 갈라지는 모습을 볼 수 있어요.';
+ $('log').innerHTML=st.log.length>1?st.log.map(([g,k,w])=>`<li>${esc(g)}: ${w?'원래 식 모두 틀림, ':''}가능한 식 <b>${k}개</b></li>`).join(''):'';
+ const t=st.truth;if(st.open&&t){const hit=A.live.length===1&&A.live[0].id===t.id,inn=A.live.some(r=>r.id===t.id);$('ans').textContent=`정답은 ‘${ALL[t.id].name}’ (${ALL[t.id].p.map((k,i)=>`${k} = ${t.p[i]}`).join(', ')})이에요. `+(hit?'맞게 찾았어요!':inn?'가능한 식 안에 있지만 아직 하나로 좁히지 못했어요.':'아직 찾지 못했어요.')}else $('ans').textContent=verdict()[0]+'.'}
+const measure=(S,E)=>{st.hist.push([$('data').value,st.log.slice()]);$('data').value=$('data').value.trimEnd()+`\n${meas(S,E)}\n${meas(S,E)}`;st.fp=null;run(`기질 ${S}, 효소 ${E}`)};
+$('set').addEventListener('change',e=>{ball=null;load(+e.target.value)});addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+$('add').addEventListener('click',()=>measure(N.S,N.E));$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&st.truth)measure(+b.dataset.s,+b.dataset.e)});
+$('undo').addEventListener('click',()=>{const h=st.hist.pop();if(h){$('data').value=h[0];st.log=h[1];st.fp=null;run()}});$('open').addEventListener('click',()=>{st.open=true;dNext()});
+$('fm').addEventListener('change',e=>{st.fm=e.target.value;st.fp=null;manual()});$('sl').addEventListener('input',e=>{st.fp.x[+e.target.dataset.i]=+e.target.value;live()});$('best').addEventListener('click',()=>{st.fp=null;manual()});
+$('myb').addEventListener('click',addMy);$('my').addEventListener('keydown',e=>{if(e.key==='Enter')addMy()});
+$('gk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.gx=b.dataset.k;still(st.gx==='S'?'E':'S');dGraph()}});for(const i of ['gc','sc'])$(i).addEventListener('change',e=>{const d=e.target.dataset.id;if(!d)return;const o=i==='gc'?'off':'off3';st[o]=e.target.checked?st[o].filter(x=>x!==d):[...st[o],d];i==='gc'?dGraph():dSpace()});
+$('ge').addEventListener('input',e=>{st.ge=+e.target.value;dGraph()});for(const t of ['pointermove','pointerdown'])$('gsvg').addEventListener(t,e=>GX?.(e));for(const i of ['ps','pe'])$(i).addEventListener('input',pred);
+$('sk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.sk=b.dataset.k;ball=null;dSpace()}});$('roll').addEventListener('click',roll);for(const[i,d]of[['rl',-.35],['rr',.35]])$(i).addEventListener('click',()=>{st.yaw+=d;scene()});
+let drag=null;$('cv').addEventListener('pointerdown',e=>{drag=[e.clientX,st.yaw];$('cv').setPointerCapture(e.pointerId)});$('cv').addEventListener('pointermove',e=>{if(drag){st.yaw=drag[1]-(e.clientX-drag[0])/160;scene()}});for(const t of ['pointerup','pointercancel'])$('cv').addEventListener(t,()=>drag=null);
+let tm;$('data').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st.log=[];st.hist=[];st.fp=null;run()},350)});
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();load(4);$('data').value=t.replace(/^\uFEFF/,'').trim();run();e.target.value=''});
+// 그래프를 PNG 그림으로 저장 (Claude 안에서는 내려받기가 막혀 있어 단추를 숨김)
+for(const b of document.querySelectorAll('.pic')){b.hidden=!!window.claude;b.addEventListener('click',()=>{const el=$(b.dataset.p),out=document.createElement('canvas'),c=out.getContext('2d'),bg=`rgb(${col('bg').map(Math.round)})`,save=()=>{const a=document.createElement('a');a.download='식 검사기 '+(b.dataset.p==='cv'?'3D':'그래프')+'.png';a.href=out.toDataURL('image/png');a.click()};
+ if(el.tagName==='CANVAS'){out.width=el.width;out.height=el.height;c.fillStyle=bg;c.fillRect(0,0,out.width,out.height);c.drawImage(el,0,0);save();return}
+ const[,,w,h]=el.getAttribute('viewBox').split(' ').map(Number),t=new XMLSerializer().serializeToString(el).replace(/var\(--([\w-]+)\)/g,(_,n)=>`rgb(${col(n).map(Math.round)})`).replace('<svg','<svg width="'+w*2+'" height="'+h*2+'" font-family="sans-serif"').replace(/style="[^"]*"/,''),im=new Image();im.onload=()=>{out.width=w*2;out.height=h*2;c.fillStyle=bg;c.fillRect(0,0,out.width,out.height);c.drawImage(im,0,0);save()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t)})}
+$('copy').addEventListener('click',async()=>{const t=[$('say').textContent,$('why').textContent,'',...[...A.fixes,...A.base].map(r=>`${nm(r)}: ${state(r)}, ${pars(r)}, 손실 ${num(r.loss)}`),'',`자료 ${D.length}개, F 검정 기준 5%`].join('\n');try{await navigator.clipboard.writeText(t);$('cmsg').textContent='복사했어요.'}catch{$('cmsg').textContent='복사하지 못했어요. 글을 직접 선택해 주세요.'}});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>scene());const mo=new MutationObserver(()=>scene());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const bar=(n,l,s)=>`<div class="bar"><p><span>${n}</span><b>${s}</b></p><div>${l.map(([p,c])=>`<i style="width:${p}%;background:${c}"></i>`).join('')}</div></div>`,B='var(--blue)',Bl='light-dark(#adc4ff,#43599c)';
+$('b1').innerHTML=[['추천한 두 곳을 잰 뒤',82.1,1],['아무 두 곳이나 잰 뒤',12.6],['추천한 세 곳을 잰 뒤',93.6,1],['아무 세 곳이나 잰 뒤',20.6]].map(([n,p,r])=>bar(n,[[p,r?B:'var(--mut)']],p+'%')).join('');
+$('b2').innerHTML=[['기질이 효소를 막음 (강함)',94.2,.4],['기질이 효소를 막음 (약함)',19,68.8],['효소의 50%만 작동함',57.2,37.2],['효소의 80%만 작동함',3.2,42.6],['기질이 함께 결합함 (강함)',94,0],['기질이 함께 결합함 (약함)',93.2,0]].map(([n,a,b])=>bar(n,[[a,B],[b,Bl]],a+'%')).join('');
+$('lim').innerHTML=["맞는 식을 틀렸다고 잘못 판정할 수 있어요. 시험에서는 3.2%였어요.", "숨은 원리의 영향이 약하면 놓칠 수 있어요. 효소의 80%만 작동하는 자료는 절반만 잡아냈어요.", "목록에 없는 원리는 찾아 주지 못해요. 세 가지로 시험했을 때 대부분 “맞는 식이 없다”고 했지만, 한 가지에서는 3.6%가 엉뚱한 식을 내놓았어요.", "같은 조건을 두 번 이상 재지 않으면 판정할 수 없고, 측정 오차가 조건마다 비슷하다고 가정해요."].map(t=>`<li>${t}</li>`).join('');
+const start=s=>{if(s?.st?.v===3){load(s.st.set);st=s.st;sd=s.sd;$('data').value=s.t;$('ps').value=s.a;$('pe').value=s.b;$('my').value=st.src;run()}else load(0)};
+const all=()=>({st,sd,t:$('data').value,a:$('ps').value,b:$('pe').value}),KEY='goru-formula';
+// 넣은 자료는 이 기기에만 저장해 새로고침해도 남게 함
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(all()))}catch{}};addEventListener('pagehide',keep);document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});
+const old=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}},safe=s=>{try{start(s)}catch{load(0)}};
+const hot=window.claude?.hot;hot?.snapshot?.(all);hot?.ready?hot.ready(d=>safe(d??old())):safe(hot?.data??old());
+let ow=0;const ro=new ResizeObserver(()=>{const w=innerWidth;if(Math.abs(w-ow)>2){ow=w;show()}});ro.observe(document.body);
+}
+</script></body></html>
