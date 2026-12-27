@@ -578,7 +578,7 @@ input[type=range]{padding:0;accent-color:var(--teal);border:0;background:none}
         <label class="wide">또는 문제 붙여넣기<textarea id="nstext" rows="4" maxlength="20000" placeholder="시험 문제를 붙여넣어도 돼요."></textarea></label>
         <div class="wide tbtns" style="margin:0"><button class="go" type="submit" style="padding:0 20px">시험지 저장</button></div>
       </form>
-      <p class="note">올린 파일은 내 보관함 → 내 자료 파일에도 들어가요. 시험지는 폰으로 찍은 사진이나 스캔 PDF면 돼요. 쪽마다 한 장씩, 그림자 없이 똑바로 찍으면 더 정확해요. 사진은 AI가 그림으로 읽어요 (Claude 안, 또는 개인 AI로 ChatGPT·Claude·Gemini 연결). 한글(.hwp) 파일은 PDF로 저장해서 올려 주세요.</p>
+      <p class="note">올린 파일은 내 보관함 → 내 자료 파일에도 들어가요. 시험지는 폰으로 찍은 사진이나 스캔 PDF면 돼요. 쪽마다 한 장씩, 그림자 없이 똑바로 찍으면 더 정확해요. 사진은 AI가 그림으로 읽어요 (Claude 안, 또는 개인 AI로 ChatGPT·Claude 연결). 한글(.hwp) 파일은 PDF로 저장해서 올려 주세요.</p>
     </div>
     <div class="news"><h3>2. 내 시험지와 출제 경향</h3>
       <div class="plist" id="nslist"></div>
@@ -1682,7 +1682,7 @@ body.xmon{overflow:hidden}
   <h3 class="bxh">자주 묻는 질문</h3>
   <dl class="faq">
     <dt>결제는 어떻게 하나요?</dt><dd>아직 결제를 받지 않아요. 플러스를 시작하면 이 페이지에서 먼저 알려 드려요. 만 19세 미만은 보호자 동의를 받아 결제하게 돼요.</dd>
-    <dt>무료로 AI 기능을 쓸 수는 없나요?</dt><dd>쓸 수 있어요. AI 단추를 누르면 질문을 복사해 평소 쓰는 AI에 묻고, 답을 붙여 넣어 이어서 쓰면 돼요. 매번 복사하기 번거로우면 채팅 탭의 '개인 AI 연결'에서 내 ChatGPT·Claude·Gemini 계정이나 API 키를 연결하면, 비용은 그쪽 계정 기준으로 나가고 고루는 따로 받지 않아요.</dd>
+    <dt>무료로 AI 기능을 쓸 수는 없나요?</dt><dd>쓸 수 있어요. AI 단추를 누르면 질문을 복사해 평소 쓰는 AI에 묻고, 답을 붙여 넣어 이어서 쓰면 돼요. 매번 복사하기 번거로우면 채팅 탭의 '개인 AI 연결'에서 내 Claude 계정이나 OpenAI·Anthropic API 키를 연결하면, 비용은 그쪽 계정 기준으로 나가고 고루는 따로 받지 않아요.</dd>
   </dl>
   <h3 class="bxh" id="privacy">내 정보는 어디에 저장되나요?</h3>
   <ul class="privacy"><li id="privsrv">로그인하지 않으면 기록이 <b>이 기기의 브라우저</b>에만 저장돼요. 로그인하면 <b>내 계정 칸</b>에도 저장돼서 다른 기기에서 볼 수 있어요. 구글 로그인은 Google Firebase에, Claude 안에서 쓸 때는 내 Claude 계정에 저장돼요.</li>
@@ -2316,20 +2316,19 @@ const HOW={
 
 /* 개인 AI 연결 (원하는 사람만) */
 const AIKEY='goru-ai-v1';
-let AI={mode:'basic'};try{const v=JSON.parse(localStorage.getItem(AIKEY)||'null');if(v&&v.mode)AI=v}catch(_){}
+let AI={mode:'basic'};try{const v=JSON.parse(localStorage.getItem(AIKEY)||'null');if(v&&v.mode==='gemini'){localStorage.removeItem(AIKEY);setTimeout(()=>saveBar('gmbar','구글 약관 때문에 Gemini 키 연결을 뺐어요. 이 기기에 있던 키는 지웠고, 이제 질문을 복사해서 물어보면 돼요.','알겠어요',()=>{const b=document.getElementById('gmbar');if(b)b.remove()}),1500)}else if(v&&v.mode)AI=v}catch(_){}
 const IN_CLAUDE=()=>!!(window.claude&&claude.use);
-const aiName=()=>({basic:'기본 챗봇',claude:'내 Claude 계정',openai:'내 OpenAI API',anthropic:'내 Anthropic API',gemini:'내 Gemini API'})[AI.mode]||'기본 챗봇 (베타)';
+const aiName=()=>({basic:'기본 챗봇',claude:'내 Claude 계정',openai:'내 OpenAI API',anthropic:'내 Anthropic API'})[AI.mode]||'기본 챗봇 (베타)';
 function saveAI(){try{localStorage.setItem(AIKEY,JSON.stringify(AI))}catch(_){}$('#aimode').textContent=aiName()}
 async function listModels(p,key){
   if(p==='openai'){const r=await fetch('https://api.openai.com/v1/models',{headers:{Authorization:'Bearer '+key}});if(!r.ok)throw new Error(r.status);const j=await r.json();return j.data.map(m=>m.id).filter(id=>/^(gpt|o\d|chatgpt)/.test(id)).sort()}
   if(p==='anthropic'){const r=await fetch('https://api.anthropic.com/v1/models',{headers:{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});if(!r.ok)throw new Error(r.status);const j=await r.json();return j.data.map(m=>m.id)}
-  if(p==='gemini'){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(key));if(!r.ok)throw new Error(r.status);const j=await r.json();return (j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''))}
   return [];
 }
 /* 사진은 긴 변 1600px JPEG로 줄여서 보냄 (폰 사진은 너무 커서) */
 async function shrinkImg(blob,max=1600){try{const bm=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||blob),'image/jpeg',.85))}catch(_){return blob}}
 const b64=blob=>new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.onerror=j;fr.readAsDataURL(blob)});
-const canSeeImg=()=>!!SAMPLE||['basic','openai','anthropic','gemini'].includes(AI.mode);
+const canSeeImg=()=>!!SAMPLE||['basic','openai','anthropic'].includes(AI.mode);
 /* ===== AI를 연결하지 않은 사람: 질문을 복사해 평소 쓰는 AI에 묻고, 답을 가져온다. 고루는 어디로도 보내지 않는다 ===== */
 const RLJ=t=>{const s=String(t||''),i=s.search(/[\[{]/);if(i<0)return null;const e=s[i]==='['?']':'}',j=s.lastIndexOf(e);if(j<=i)return null;const x=s.slice(i,j+1);for(const v of [x,x.replace(/[\u201c\u201d]/g,'"'),x.replace(/,\s*([\]}])/g,'$1')])try{JSON.parse(v);return v}catch(_){}return null};
 const RLO=[['ChatGPT','https://chatgpt.com/'],['Gemini','https://gemini.google.com/app'],['Claude','https://claude.ai/new']];
@@ -2364,7 +2363,6 @@ async function callLLM(system,msgs,onText,opt={}){
   const ims=opt.images&&opt.images.length?await Promise.all(opt.images.slice(0,8).map(async b=>b64(await shrinkImg(b)))):[];const li=msgs.length-1;
   if(AI.mode==='openai'){const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model,messages:[{role:'system',content:system},...msgs.map((m,i)=>i===li&&ims.length?{role:m.role,content:[{type:'text',text:m.content},...ims.map(d=>({type:'image_url',image_url:{url:'data:image/jpeg;base64,'+d}}))]}:m)]})});if(!r.ok)throw {message:'OpenAI 오류 '+r.status};const j=await r.json();return j.choices[0].message.content}
   if(AI.mode==='anthropic'){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:4096,system,messages:msgs.map((m,i)=>i===li&&ims.length?{role:m.role,content:[...ims.map(d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}})),{type:'text',text:m.content}]}:m)})});if(!r.ok)throw {message:'Anthropic 오류 '+r.status};const j=await r.json();return j.content.filter(b=>b.type==='text').map(b=>b.text).join('')}
-  if(AI.mode==='gemini'){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:msgs.map((m,i)=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content},...(i===li?ims.map(d=>({inline_data:{mime_type:'image/jpeg',data:d}})):[])]}))})});if(!r.ok)throw {message:'Gemini 오류 '+r.status};const j=await r.json();return ((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('')}
   throw {message:'알 수 없는 연결'};
 }
 
@@ -2593,13 +2591,13 @@ cur=[...convs].sort((a,b)=>b.updated-a.updated)[0];renderSide();renderLog();
 $('#ccontest').addEventListener('click',()=>setContest(CONTEST===false));
 $('#fcontest').addEventListener('change',e=>setContest(e.target.checked));
 $('#aimode').textContent=aiName();
-const AIOPT=[['basic','기본 챗봇 (베타)'],['claude','내 Claude 계정'],['openai','OpenAI API 키'],['anthropic','Anthropic API 키'],['gemini','Gemini API 키']];
-const KEYNOTE={openai:'ChatGPT Plus 구독과는 별개예요. platform.openai.com에서 만든 API 키가 필요하고, 쓴 만큼 요금이 나가요.',anthropic:'Claude Pro 구독과는 별개예요. console.anthropic.com에서 만든 API 키가 필요하고, 쓴 만큼 요금이 나가요. 만 18세 이상만 쓸 수 있어요.',gemini:'aistudio.google.com에서 키를 만들 수 있어요. 무료로 쓸 수 있는 양을 주는 경우가 많지만, 구글 약관에 따라 만 18세 이상만 만들 수 있어요.'};
+const AIOPT=[['basic','기본 챗봇 (베타)'],['claude','내 Claude 계정'],['openai','OpenAI API 키'],['anthropic','Anthropic API 키']];
+const KEYNOTE={openai:'ChatGPT Plus 구독과는 별개예요. platform.openai.com에서 만든 API 키가 필요하고, 쓴 만큼 요금이 나가요.',anthropic:'Claude Pro 구독과는 별개예요. console.anthropic.com에서 만든 API 키가 필요하고, 쓴 만큼 요금이 나가요. 만 18세 이상만 쓸 수 있어요.'};
 let aiSel=AI.mode;
 function drawAI(){
   const inC=IN_CLAUDE();
   $('#aiopts').innerHTML=AIOPT.map(([v,l])=>{const off=(v==='claude'&&!inC)||(v!=='basic'&&v!=='claude'&&inC);return `<label class="${off?'off':''}"><input type="radio" name="aiopt" value="${v}" ${aiSel===v?'checked':''} ${off?'disabled':''}>${l}</label>`}).join('');
-  const api=['openai','anthropic','gemini'].includes(aiSel);$('#aikeybox').hidden=!api;
+  const api=['openai','anthropic'].includes(aiSel);$('#aikeybox').hidden=!api;
   if(api){$('#aikeynote').textContent=KEYNOTE[aiSel]+' 키는 이 기기 브라우저에만 저장되고 다른 곳으로 보내지지 않아요. 공용 컴퓨터라면 다 쓴 뒤 [연결 끊기]를 누르세요.';if(AI.mode===aiSel&&AI.key){$('#aikey').value=AI.key;$('#aimodel').innerHTML=`<option>${esc(AI.model||'')}</option>`}}
   $('#aimsg').textContent=inC?'Claude 안에서는 보안상 외부 API 키 연결이 막혀 있어요. 키 연결은 GitHub 주소의 고루에서 쓸 수 있어요.':'내 Claude 계정 연결은 Claude 안에서 고루를 열었을 때만 쓸 수 있어요.';
 }
@@ -2610,7 +2608,7 @@ $('#aiload').addEventListener('click',async()=>{const k=$('#aikey').value.trim()
   try{const ms=await listModels(aiSel,k);if(!ms.length)throw new Error('없음');$('#aimodel').innerHTML=ms.map(m=>`<option>${esc(m)}</option>`).join('');$('#aimsg').textContent='모델을 고르고 저장을 누르세요.'}
   catch(err){$('#aimsg').textContent='키가 맞지 않거나 연결이 막혔어요. 키를 다시 확인해 주세요.'}});
 $('#aisave').addEventListener('click',()=>{
-  if(['openai','anthropic','gemini'].includes(aiSel)){const k=$('#aikey').value.trim(),m=$('#aimodel').value;if(!k||!m){$('#aimsg').textContent='키를 넣고 모델을 불러와서 골라 주세요.';return}AI={mode:aiSel,key:k,model:m}}
+  if(['openai','anthropic'].includes(aiSel)){const k=$('#aikey').value.trim(),m=$('#aimodel').value;if(!k||!m){$('#aimsg').textContent='키를 넣고 모델을 불러와서 골라 주세요.';return}AI={mode:aiSel,key:k,model:m}}
   else AI={mode:aiSel};
   saveAI();$('#aipanel').hidden=true;});
 $('#aioff').addEventListener('click',()=>{AI={mode:'basic'};try{localStorage.removeItem(AIKEY)}catch(_){}saveAI();aiSel='basic';$('#aikey').value='';drawAI();$('#aimsg').textContent='연결을 끊고 키를 지웠어요. 기본 챗봇으로 답해요.'});
@@ -7181,7 +7179,7 @@ JSON으로만 답해: {"passage":"세트 지문(세트가 아니면 빈 문자�
       if(im)im=await Promise.all(im.slice(0,8).map(b=>shrinkImg(b)));const o={modelTier:tier||'default'};if(im)o.images=im;return await SAMPLE.json(prompt,o)}
     return await askAI(prompt,images)}
   const errMsg=err=>err&&err.code==='rate_limited'?'잠시 후 다시 시도해 주세요.':err&&err.code==='not_granted'?'AI 사용이 허용되지 않았어요.':(err&&err.message)||'만들지 못했어요.';
-  async function analyze(x){const inp=await examInput(x);if(!inp.text&&!inp.images.length)throw {message:'시험지에서 읽을 글자가 없어요. 사진·스캔 시험지는 그림을 읽을 수 있는 AI가 있어야 읽어요. Claude 안에서 열거나, 채팅 탭의 개인 AI 연결에서 ChatGPT·Claude·Gemini를 연결해 주세요.'};
+  async function analyze(x){const inp=await examInput(x);if(!inp.text&&!inp.images.length)throw {message:'시험지에서 읽을 글자가 없어요. 사진·스캔 시험지는 그림을 읽을 수 있는 AI가 있어야 읽어요. Claude 안에서 열거나, 채팅 탭의 개인 AI 연결에서 ChatGPT나 Claude를 연결해 주세요.'};
     const P=`너는 한국 고등학교 내신 시험을 분석하는 선생님이야. 아래는 학생이 올린 학교 시험지야.
 [정보] 과목: ${x.sub} / 시험: ${exName(x)} / 출제 선생님: ${x.teacher||'모름'}
 [시험지 글자]${inp.text?'\n'+inp.text:' (글자가 없어서 첨부한 그림을 읽어)'}${inp.text&&inp.images.length?'\n(수식·그림은 첨부한 시험지 그림을 함께 봐)':''}
@@ -7243,7 +7241,7 @@ JSON만 출력: {"items":[{"no":번호,"q":"문제","choices":["보기 5개, 서
     const btn=e.target.querySelector('button.go');btn.disabled=true;NSSTOP=false;$('#nsstop').hidden=false;
     try{if(src.startsWith('e:')){const x=EXAMS.find(y=>y.id===src.slice(2));if(x){inp=await examInput(x);name=exName(x);sub=x.sub}}
       else if(src.startsWith('f:')){const r=MYFILES.find(y=>y.id===src.slice(2));if(r){inp=await fileForAI(r,{images:canSeeImg(),maxPages:6});inp.text=(inp.text||'').slice(0,20000);name=r.name}}
-      if(!inp.text&&!(inp.images&&inp.images.length))throw {message:src?'고른 자료에서 읽을 글자가 없어요. 사진·스캔 시험지는 그림을 읽을 수 있는 AI가 있어야 읽어요. Claude 안에서 열거나, 채팅 탭의 개인 AI 연결에서 ChatGPT·Claude·Gemini를 연결해 주세요.':'변형할 문제를 붙여넣거나 시험지를 골라 주세요.'};
+      if(!inp.text&&!(inp.images&&inp.images.length))throw {message:src?'고른 자료에서 읽을 글자가 없어요. 사진·스캔 시험지는 그림을 읽을 수 있는 AI가 있어야 읽어요. Claude 안에서 열거나, 채팅 탭의 개인 AI 연결에서 ChatGPT나 Claude를 연결해 주세요.':'변형할 문제를 붙여넣거나 시험지를 골라 주세요.'};
       const n=+$('#nsvn').value,how=$('#nsvhow').value;const bp=Array.from({length:n},(_,i)=>({no:i+1,type:'mc',pts:4,a:sub}));let firstImgs=inp.images||[];
       const mk=(ch,prev)=>`너는 ${sub} 내신 문제를 만드는 선생님이야. 아래 원본 문제들로 변형 문제를 만들어.
 [원본]${inp.text?'\n'+inp.text.slice(0,12000):' (첨부한 그림을 읽어)'}
