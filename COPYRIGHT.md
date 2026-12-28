@@ -17,4 +17,6 @@
 - `data.json`, `trends.json`에 적힌 서비스·기관의 이름과 상표: 각 운영 기관
 - `radio/c-*.m4a`: 저작권이 끝난 클래식 곡. 악보는 [Mutopia Project](https://www.mutopiaproject.org/)의 CC0 악보를 썼습니다.
 - `radio/`의 나머지 곡: AI로 만든 곡입니다. `study.m4a`는 ACE-Step, 나머지는 Claude로 만들었습니다.
+- `lecture/m/`: 강사 모델과 동작은 Microsoft Rocketbox (MIT, 같은 폴더의 license.txt 참고). 강의 목소리는 Supertonic으로 만든 AI 목소리입니다.
+- `lecture/lib/`: three.js (MIT)
 - 라디오 연주에 쓴 악기 소리: GeneralUser GS (S. Christian Collins)
