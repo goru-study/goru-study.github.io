@@ -7362,9 +7362,12 @@ if('serviceWorker' in navigator)addEventListener('load',async()=>{try{
   const reg=await navigator.serviceWorker.register('sw.js');let shown=false;
   const show=w=>{if(shown||!w||!navigator.serviceWorker.controller)return;shown=true;const bar=document.createElement('div');bar.className='upbar';bar.setAttribute('role','status');
     bar.innerHTML='새 버전이 있어요. <button type="button">바로 적용</button> <button type="button" class="x" aria-label="나중에">나중에</button>';document.body.appendChild(bar);
-    bar.querySelector('button').onclick=()=>{bar.querySelector('button').disabled=true;w.postMessage('skip')};bar.querySelector('.x').onclick=()=>bar.remove()};
-  if(reg.waiting)show(reg.waiting);
-  reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')show(w)})});
+    bar.querySelector('button').onclick=e=>{e.target.disabled=true;e.target.textContent='바꾸는 중…';(reg.waiting||w).postMessage('skip');setTimeout(()=>location.reload(),4000)};bar.querySelector('.x').onclick=()=>bar.remove()};
+  // 막 열었고 아직 아무것도 안 만졌으면 묻지 않고 바로 최신으로 바꿔요
+  const fresh=()=>{try{if(sessionStorage.getItem('goru-up')||performance.now()>8000||scrollY>40||document.activeElement!==document.body||document.querySelector('dialog[open]')||(window.GORU_DUEL&&GORU_DUEL()))return false;sessionStorage.setItem('goru-up','1');return true}catch(_){return false}};
+  const got=w=>{if(!w||!navigator.serviceWorker.controller)return;fresh()?w.postMessage('skip'):show(w)};
+  if(reg.waiting)got(reg.waiting);
+  reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')got(w)})});
   let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
 }catch(_){}});
