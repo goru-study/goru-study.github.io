@@ -1939,7 +1939,7 @@ input[type=file]{font-size:14px;color:var(--mute);max-width:100%}input[type=file
 /* 추천 묶음 */
 .combo h3{line-height:1.35}.combo .tag{color:var(--mute);font-weight:500;font-size:14.5px;margin-top:3px}.combo .items{gap:0}.combo .items li{padding:11px 0;border-top:1px solid var(--line)}.combo .items li:first-child{border-top:0;padding-top:2px}
 .combo .items .nm,.cex .items .nm{font-weight:800;font-size:16px;color:var(--ink);text-underline-offset:3px}.items .c{line-height:1.6}.items .p{font-size:14px;color:var(--teal)}.pdx{white-space:normal;color:var(--mute);font-size:13px;display:block}
-.items .cx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:13px;color:var(--mute)}.items .cx>span{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.items .cx .rplink{margin-left:0}
+.items .cx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:13px;color:var(--mute)}.items .cx>span:first-child{flex:1 1 9.2em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.items .cxb{display:flex;gap:12px;flex:none;white-space:nowrap}.items .cx .rplink{margin-left:0}
 .combo .why{margin-top:auto;line-height:1.6;font-size:14.5px}.total{align-items:center}.cbn{margin:14px 0 0}
 .cexs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}.cex{border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}.cex h3{font-size:17px;line-height:1.4;margin:0 0 4px}.cex .items{margin-top:10px;gap:12px}
 /* 칸 안의 칸 없애기 */
@@ -2314,7 +2314,7 @@ function combosHTML(B,P,R,T){
   const paid=L.some(c=>c.it.some(x=>x.c));
   return '<div class="combos">'+L.map(c=>{const sum=c.it.reduce((s,x)=>s+x.c,0);
     return `<article class="combo"><div><h3>${c.t}</h3><div class="tag">${c.k}</div></div>
-    <ul class="items">${c.it.map(x=>`<li><span>${safeUrl(x.url)?`<a class="nm" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${x.n} ↗</a>`:x.n}</span><span class="p">${price(x)}</span><span class="c">${x.d}${B>0&&x.paid&&!x.c?` <span class="pdx">더 쓰려면 ${x.paid}</span>`:''}</span><span class="cx"><span>${x.ck?x.ck+'일 전 확인':'오늘 확인'} · ${x.o}</span>${starBtn(x.n,'stool')}<button type="button" class="rplink" data-n="${esc(x.n)}">정보가 달라요</button></span></li>`).join('')}</ul>
+    <ul class="items">${c.it.map(x=>`<li><span>${safeUrl(x.url)?`<a class="nm" href="${safeUrl(x.url)}" target="_blank" rel="noopener">${x.n} ↗</a>`:x.n}</span><span class="p">${price(x)}</span><span class="c">${x.d}${B>0&&x.paid&&!x.c?` <span class="pdx">더 쓰려면 ${x.paid}</span>`:''}</span><span class="cx"><span>${x.ck?x.ck+'일 전 확인':'오늘 확인'} · ${x.o}</span><span class="cxb">${starBtn(x.n,'stool')}<button type="button" class="rplink" data-n="${esc(x.n)}">정보가 달라요</button></span></span></li>`).join('')}</ul>
     ${c.w?`<p class="why">${c.w}</p>`:''}
     <div class="total"><span>${sum?`첫 달 비용<br><span class="note">남는 예산 ${money(B-sum)}</span>`:'비용'}</span><b>${sum?money(sum):'무료'}</b></div></article>`}).join('')+'</div>'
     +(B>0&&!paid?`<p class="note cbn">${T==='o'?'한 번만 내면 되는 도구는 아직 없어요. 아래 대회 참가비 같은 데 쓸 수 있어요.':'이 목적에는 무료로도 충분해서 유료 도구를 넣지 않았어요.'}</p>`:'')+comboExtra(B,P,R,T);
