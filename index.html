@@ -1972,10 +1972,16 @@ footer .wrap{line-height:1.75}footer small{font-size:13px!important}
 #gcexam[hidden],#gcsub[hidden],#gcgo[hidden]{display:none!important}
 .qfind .note a{color:var(--teal);font-weight:700}
 .items.items .c{font-size:14px!important}
-.drow .t,.drow .dd{font-size:15px}.drow small{font-size:13px}.drow{gap:10px}.tli .k{font-size:13px}#wsplan span{font-size:13px}#lkscene small,.qres small{font-size:13px}
+.drow .t,.drow .dd{font-size:15px}.drow small{font-size:13px}.drow{gap:10px}.tli .k{font-size:13px}#wsplan span,#wsplan small{font-size:13px!important}#lkscene small,.qres small{font-size:13px}
 .qres>small,.qres p small{font-size:13px}
 @media(max-width:600px){.ttgrid{min-width:0;table-layout:fixed}.ttgrid tr>:first-child{width:26px}.ttgrid input{min-width:0;font-size:16px;letter-spacing:-.04em;padding:6px 0;text-overflow:ellipsis}.gsvg text,#st-mock svg text{font-size:19px}.drow{grid-template-columns:auto minmax(0,1fr) auto}}
 </style>
+<script>/* 옛 브라우저 색 */(function(){const ok=(p,v)=>window.CSS&&CSS.supports&&CSS.supports(p,v),L=ok('color','light-dark(#fff,#000)'),M=ok('color','color-mix(in srgb,#fff 50%,#000)');if(L&&M)return;
+const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),S=[...document.querySelectorAll('style')].map(e=>[e,e.textContent]).filter(x=>/light-dark\(|color-mix\(/.test(x[1]));
+const args=(t,i)=>{let d=0,p=i,a=[];for(let j=i-1;j<t.length;j++){const c=t[j];if(c==='(')d++;else if(c===')'){if(!--d){a.push(t.slice(p,j));return [a,j+1]}}else if(c===','&&d===1){a.push(t.slice(p,j));p=j+1}}return null};
+const sw=(t,n,f)=>{let i,g=0;while((i=t.lastIndexOf(n+'('))>=0&&g++<4000){const r=args(t,i+n.length+1);if(!r)break;t=t.slice(0,i)+f(r[0])+t.slice(r[1])}return t};
+function run(){const th=R.dataset.theme,dk=/^(space|neon)$/.test(R.dataset.skin||'')||(th?th==='dark':mq.matches);for(const [e,o] of S){let t=o;if(!L)t=sw(t,'light-dark',a=>(dk?a[1]:a[0]).trim());if(!M)t=sw(t,'color-mix',a=>{const x=a[1].trim().replace(/\s+[\d.]+%$/,''),y=(a[2]||a[1]).trim().replace(/\s+[\d.]+%$/,''),m=/([\d.]+)%\s*$/.exec(a[1].trim());return y==='transparent'?(m&&+m[1]<40?'transparent':x):m&&+m[1]<50?y:x});if(e.textContent!==t)e.textContent=t}}
+run();mq.addEventListener?mq.addEventListener('change',run):mq.addListener(run);new MutationObserver(run).observe(R,{attributes:true,attributeFilter:['data-theme','data-skin']})})();</script>
 <script>
 {
 /* ---------- 탭 ---------- */
