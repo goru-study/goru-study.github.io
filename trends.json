@@ -1,58 +1,121 @@
 {
- "updated": "2026-12-21",
+ "updated": "2027-01-01",
  "note": "고루가 기사·보고서를 읽고 직접 요약한 흐름이에요. 한 달에 한 번 고쳐요. 원문은 출처에서 확인하세요.",
  "fields": {
   "의약·생명": [
    {
-    "t": "지방 의대가 그 지역 학생을 뽑는 규모가 2027학년도 약 1700명에서 2028학년도 약 1800명으로 더 늘 전망이에요",
+    "t": "졸업 뒤 지역에서 일하는 '지역의사' 선발이 지방 의대에서 2027학년도 466명, 2028학년도 583명으로 늘어요",
+    "src": "https://www.etoday.co.kr/news/view/2634228"
+   },
+   {
+    "t": "2028학년도 지역의사전형은 610명 중 571명(93.6%)을 수시로 뽑아서 학생부와 면접 준비가 중요해요",
+    "src": "https://www.news1.kr/society/education/6165148"
+   },
+   {
+    "t": "2027년 바이오헬스 수출은 388억 달러로 역대 최대가 될 전망이고, 의약품은 약 8% 늘 것으로 보여요",
+    "src": "https://futurechosun.com/archives/169253"
+   },
+   {
+    "t": "지방 의대가 그 지역 학생을 뽑는 규모는 2027학년도 약 1700명에서 2028학년도 약 1800명으로 늘 것으로 추정돼요",
     "src": "https://www.metroseoul.co.kr/article/20260517500090"
    },
    {
-    "t": "졸업 뒤 지역에서 일하는 조건의 '지역의사' 선발이 2027학년도 466명에서 2028학년도 583명으로 늘어요",
-    "src": "https://www.metroseoul.co.kr/article/20261012500430"
-   },
-   {
-    "t": "지역의사전형은 대부분 수시로 뽑아서 학생부 관리와 면접 준비가 사실상 필수예요",
-    "src": "https://www.heraldk.com/article/2026051220450061653"
-   },
-   {
-    "t": "항암·면역·대사질환 치료제가 제약·바이오 성장을 이끌고, 국내에선 바이오의약품 수출이 크게 늘고 있어요",
-    "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"
+    "t": "2027년 제약·바이오는 비만·항암 치료제와 의약품 위탁개발생산(CDMO) 덕분에 전망이 밝은 편이에요",
+    "src": "https://view.asiae.co.kr/article/2026120209052787228"
    }
   ],
   "공학·AI": [
    {
-    "t": "2026년 하반기 제조업 가운데 반도체가 일자리 증가율과 증가 인원 모두 1위로 전망됐어요",
-    "src": "https://www.jobplanet.co.kr/contents/news-8408"
-   },
-   {
-    "t": "AI 서버·데이터센터 투자가 늘면서 반도체 고용도 계속 늘 것으로 보여요",
+    "t": "2026년 하반기 반도체 일자리는 AI 서버·데이터센터 투자 덕분에 1년 전보다 5.1% 늘 것으로 전망됐어요",
     "src": "https://eiec.kdi.re.kr/policy/materialView.do?num=285542"
    },
    {
-    "t": "AI 데이터센터와 전력망 투자 때문에 변압기·케이블이 부족할 만큼 전력·인프라 수요가 커요",
-    "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"
+    "t": "AI 데이터센터가 늘면서 전기를 만들고 보내는 전력·인프라 산업도 2027년 전망이 밝아요",
+    "src": "https://www.metroseoul.co.kr/article/20261202500158"
+   },
+   {
+    "t": "2027년 정부 연구개발 예산 가운데 AI에만 4조 원이 들어가요",
+    "src": "https://www.segye.com/newsView/20261203507589"
    }
   ],
   "자연과학": [
    {
-    "t": "전력 수요가 늘고 전력망을 새로 고치는 투자가 이어져 에너지·소재 연구가 중요해지고 있어요",
-    "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"
+    "t": "2027년 국가 연구개발 예산이 39조 4천억 원으로 11% 늘고, 이 중 기초연구에 3조 6천억 원을 써요",
+    "src": "https://www.hellodd.com/news/articleView.html?idxno=114115"
+   },
+   {
+    "t": "소형원자로·핵융합·양자·우주 같은 미래 기술 7대 과제의 2027년 예산이 1조 3천억 원으로 늘어요",
+    "src": "https://www.segye.com/newsView/20261203507589"
+   },
+   {
+    "t": "2026년 조사에서 '생명과학자·연구원'이 고등학생 희망 직업 4위(3.0%)였어요",
+    "src": "https://gosiweek.com/article/1065588790137641"
    }
   ],
-  "인문·사회": [],
+  "인문·사회": [
+   {
+    "t": "최근 대학·대학원 졸업자 취업률은 사회계열 71.7%, 인문계열 65.6%였어요. 전체 평균은 72.5%예요",
+    "src": "https://www.khan.co.kr/article/202612291220001/"
+   },
+   {
+    "t": "2027년 인문사회 분야 학술연구 지원 예산이 5,136억 원으로 1년 전보다 14.4% 늘어요",
+    "src": "https://www.ksw-news.com/news/articleView.html?idxno=3079558"
+   },
+   {
+    "t": "정부가 AI가 배울 인문학 자료를 모으는 '인문학 데이터 허브'를 만들 계획이에요",
+    "src": "https://www.fnnews.com/news/202612301144051567"
+   }
+  ],
   "경영·경제": [
    {
     "t": "2027년 전망에서는 반도체·조선·전력·제약바이오·화장품·은행·디지털자산이 '긍정'으로 꼽혔어요",
-    "src": "https://www.hankyung.com/article/202612023751r"
+    "src": "https://kpmg.com/kr/ko/insights/eri/2026/businessfocus-1201.html"
    },
    {
-    "t": "K-화장품 수출이 2026년 10월에 이미 지난해 1년 치를 넘을 만큼 최대 기록을 이어 가요",
-    "src": "https://kpmg.com/kr/ko/media/newsletter/202612/emerging-trends.html"
+    "t": "화장품 수출이 2026년 11월까지 131억 6천만 달러로, 이미 지난해 1년 치를 넘었어요",
+    "src": "https://www.foodtoday.or.kr/news/article.html?no=210635"
+   },
+   {
+    "t": "정부는 2027년 취업자가 22만 명 늘 것으로 보지만, 청년 고용률은 2026년 11월 43.2%로 낮아졌어요",
+    "src": "https://www.ajunews.com/view/20261228135519796"
    }
   ],
-  "교육": [],
-  "예체능·디자인": []
+  "교육": [
+   {
+    "t": "2027학년도 공립 초등교사 모집은 2,821명으로 1년 전보다 9.4% 줄었어요",
+    "src": "https://edujb.com/news/articleView.html?idxno=9104"
+   },
+   {
+    "t": "2027학년도 공립 중등교사 모집은 4,932명으로 1년 전보다 31% 줄었어요",
+    "src": "https://www.educhang.co.kr/news/articleView.html?idxno=10061"
+   },
+   {
+    "t": "교사는 2026년 조사에서도 고등학생 희망 직업 1위(8.5%)였어요",
+    "src": "https://www.educhang.co.kr/news/articleView.html?idxno=10517"
+   },
+   {
+    "t": "최근 교육계열 졸업자 취업률은 74.8%로 의약계열 다음으로 높았어요",
+    "src": "https://www.khan.co.kr/article/202612291220001/"
+   }
+  ],
+  "예체능·디자인": [
+   {
+    "t": "2026년 K-콘텐츠 매출은 약 174조 원, 수출은 약 155억 달러로 추정돼요",
+    "src": "https://www.ddaily.co.kr/page/view/2026121018554609261"
+   },
+   {
+    "t": "2026년 상반기 콘텐츠 분야는 영화·음악·게임이 크게 컸고, 방송영상과 애니메이션은 조금 줄었어요",
+    "src": "https://www.etoday.co.kr/news/view/2659554"
+   },
+   {
+    "t": "콘텐츠 회사의 45.6%가 생성형 AI를 쓰고 있어서, 사람의 감각과 협업 능력이 더 중요해진다는 전망이 나와요",
+    "src": "https://www.nc.press/news/articleView.html?idxno=633099"
+   },
+   {
+    "t": "뷰티디자이너가 2026년 조사에서 고등학생 희망 직업 3위(3.4%)에 올랐어요",
+    "src": "https://gosiweek.com/article/1065588790137641"
+   }
+  ]
  },
  "record": [
   {
@@ -60,12 +123,12 @@
    "src": "https://sgsg.hankyung.com/article/202611274288m"
   },
   {
-   "t": "서울대는 서류평가를 '종합역량평가'로 바꿔 비판적 사고, 지식을 잇고 넓히는 탐구, 소통·공감을 봐요",
-   "src": "https://www.localnaeil.com/News/View/652280"
+   "t": "서울대는 2028 정시 일반전형 2단계에서 수능 60%에 학생부를 보는 교과역량평가 40%를 더해 뽑아요",
+   "src": "https://www.hankyung.com/article/2026051066261"
   },
   {
-   "t": "수시 인재상의 핵심어는 진로, 선택과목, 심화·확장 탐구예요. 무엇을 골라 얼마나 깊게 팠는지가 중요해요",
-   "src": "https://www.localnaeil.com/News/View/652280"
+   "t": "서울대는 2028 수시 일반전형 면접을 주제 토론, 심층 문제 해결, 융합 과제 수행의 세 유형으로 바꿔요",
+   "src": "https://www.veritas-a.com/news/articleView.html?idxno=627078"
   },
   {
    "t": "서울대는 전공 권장과목을 이수했는지를 수시 서류평가와 정시 교과역량평가에 반영해요",
@@ -76,16 +139,20 @@
    "src": "https://www.sedaily.com/article/20042124"
   },
   {
-   "t": "교과전형에도 정성평가를 더하는 대학이 늘어요. 예: 경희대 교과전형은 학생부 70%와 교과종합평가 30%",
-   "src": "https://sanedu.com/%EC%9E%85%EC%8B%9C%EB%A6%AC%ED%8F%AC%ED%8A%B8-%EA%B2%BD%ED%9D%AC%EB%8C%80-2028%ED%95%99%EB%85%84%EB%8F%84-%EC%9E%85%ED%95%99%EC%A0%84%ED%98%95-%EC%A3%BC%EC%9A%94%EC%82%AC%ED%95%AD-%EB%B0%9C%ED%91%9C/"
+   "t": "고려대 학교추천전형은 의학과 말고는 수능 최저를 없애고 서류 비중을 10%에서 20%로 올렸어요",
+   "src": "https://www.kyobit.com/news/articleView.html?idxno=5440"
   },
   {
-   "t": "고려대 학교추천전형은 의학과 말고는 수능 최저를 없애고 서류 비중을 20%로 올렸어요",
-   "src": "https://m.sedaily.com/article/20042451"
+   "t": "2028학년도에는 전국 대학이 모집 인원의 80.8%를 수시로 뽑아서 내신과 학생부가 더 중요해졌어요",
+   "src": "https://www.kyobit.com/news/articleView.html?idxno=5288"
   },
   {
-   "t": "2028학년도 전국 수시 비율이 80%를 넘어 내신과 학생부 부담이 더 커졌어요",
-   "src": "https://heraldk.com/?p=2732622"
+   "t": "2029학년도부터 작은 학교 학생이 온라인학교·공동교육과정으로 과목을 들은 노력도 살펴보도록 대학에 권장해요",
+   "src": "https://www.newspim.com/news/view/20260827000089"
+  },
+  {
+   "t": "교육부 AI 안내서는 AI가 준 내용을 그대로 내거나 내가 한 것처럼 쓰지 않도록 주의하라고 해요",
+   "src": "https://www.lecturernews.com/news/articleView.html?idxno=216091"
   }
  ]
 }
